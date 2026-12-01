@@ -132,7 +132,7 @@ describe('라우트 보호', () => {
     expect(screen.getByRole('link', { name: '로그인' })).toBeInTheDocument();
   });
 
-  it('관리자로 로그인하면 메인 화면 사용자 메뉴에 닉네임·로그아웃·관리자 화면 링크가 보인다', () => {
+  it('관리자로 로그인해도 사용자 메뉴에 관리자 화면 링크가 없다', () => {
     // given
     setLoggedInUser({ ...PLAYER, nickname: '관리자', role: 'ADMIN' });
 
@@ -142,7 +142,7 @@ describe('라우트 보호', () => {
     // then
     const menu = screen.getByRole('navigation', { name: '사용자 메뉴' });
     expect(menu).toHaveTextContent('관리자');
-    expect(screen.getByRole('link', { name: '관리자 화면' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '로그아웃' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: '관리자 화면' })).not.toBeInTheDocument();
   });
 });
