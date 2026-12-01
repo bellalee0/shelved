@@ -3,6 +3,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ApiError } from '../../../shared/api/apiError';
 import { setConnectionId } from '../../../shared/api/client';
 import { EventBus } from '../../../game/EventBus';
 import { GameEvents } from '../../../game/events';
@@ -23,6 +24,7 @@ import type {
   RoomTimerResponse,
 } from '../types';
 import { useGameSession } from './useGameSession';
+import { useSaveAndExit } from './useSaveAndExit';
 
 vi.mock('../api', () => ({
   getRoomState: vi.fn(),
@@ -216,27 +218,35 @@ describe('useGameSession 입장 시 맵 조회 실패', () => {
   });
 });
 
-describe('useGameSession 채점 대기 중 하트비트', () => {
-  const INTERVAL_MS = 20;
-  const GRACE = timerOf({ status: 'IN_PROGRESS', remainingMs: 0, awaitingGrading: true });
-  const sleep = (ms: number) => act(() => new Promise((resolve) => setTimeout(resolve, ms)));
-  const beats = () => vi.mocked(heartbeat).mock.calls.length;
+const INTERVAL_MS = 20;
+const GRACE = timerOf({ status: 'IN_PROGRESS', remainingMs: 0, awaitingGrading: true });
+const sleep = (ms: number) => act(() => new Promise((resolve) => setTimeout(resolve, ms)));
 
-  /** 수사를 시작한 뒤, 상태 재조회가 유예 구간(진행 중 + 남은 시간 0 + 채점 대기)을 돌려준 화면 */
-  async function enterGracePeriod() {
-    vi.mocked(startRoom).mockResolvedValue({
-      connectionId: 'live-connection',
-      heartbeatIntervalMs: INTERVAL_MS,
-      timer: timerOf({ status: 'IN_PROGRESS' }),
-    });
-    vi.mocked(heartbeat).mockResolvedValue(GRACE);
-    const view = renderSession();
-    await waitFor(() => expect(view.result.current.phase).toBe('ready'));
-    await act(() => view.result.current.start());
-    vi.mocked(getRoomState).mockResolvedValue(stateOf(GRACE));
-    await act(() => view.result.current.checkState());
-    return view;
-  }
+/** 수사를 시작해 연결을 가진 화면 (playing) */
+async function enterPlaying() {
+  vi.mocked(startRoom).mockResolvedValue({
+    connectionId: 'live-connection',
+    heartbeatIntervalMs: INTERVAL_MS,
+    timer: timerOf({ status: 'IN_PROGRESS' }),
+  });
+  vi.mocked(heartbeat).mockResolvedValue(timerOf({ status: 'IN_PROGRESS' }));
+  const view = renderSession();
+  await waitFor(() => expect(view.result.current.phase).toBe('ready'));
+  await act(() => view.result.current.start());
+  return view;
+}
+
+/** 수사를 시작한 뒤, 상태 재조회가 유예 구간(진행 중 + 남은 시간 0 + 채점 대기)을 돌려준 화면 */
+async function enterGracePeriod() {
+  const view = await enterPlaying();
+  vi.mocked(heartbeat).mockResolvedValue(GRACE);
+  vi.mocked(getRoomState).mockResolvedValue(stateOf(GRACE));
+  await act(() => view.result.current.checkState());
+  return view;
+}
+
+describe('useGameSession 채점 대기 중 하트비트', () => {
+  const beats = () => vi.mocked(heartbeat).mock.calls.length;
 
   it('채점 대기 화면이어도 서버가 진행 중이면 연결을 유지하고 하트비트를 계속 보낸다', async () => {
     // given
@@ -312,5 +322,219 @@ describe('useGameSession 채점 대기 중 하트비트', () => {
     // then
     expect(result.current.hasConnection).toBe(false);
     expect(heartbeat).not.toHaveBeenCalled();
+  });
+});
+
+describe('useGameSession 유예 구간에 화면을 떠날 때', () => {
+  /** 입장 흐름의 pause는 빼고, 화면을 떠난 뒤 보낸 pause 횟수만 센다 */
+  function pausesAfterUnmount(unmount: () => void) {
+    vi.mocked(pauseRoom).mockClear();
+    unmount();
+    return vi.mocked(pauseRoom).mock.calls.length;
+  }
+
+  it('채점 대기 화면에서 서버가 진행 중일 때 떠나면 pause를 한 번 보낸다', async () => {
+    // given
+    const { result, unmount } = await enterGracePeriod();
+    expect(result.current.phase).toBe('awaitingGrading');
+    expect(result.current.hasConnection).toBe(true);
+
+    // when
+    const pauses = pausesAfterUnmount(unmount);
+
+    // then
+    expect(pauses).toBe(1);
+    expect(pauseRoom).toHaveBeenCalledWith(ROOM_ID);
+  });
+
+  it('수사 진행 중(playing)에 떠나면 pause를 보내지 않는다', async () => {
+    // given
+    const { result, unmount } = await enterPlaying();
+    expect(result.current.phase).toBe('playing');
+
+    // when
+    const pauses = pausesAfterUnmount(unmount);
+
+    // then
+    expect(pauses).toBe(0);
+  });
+
+  it.each<[string, RoomTimerResponse, string]>([
+    ['ready', timerOf(), 'ready'],
+    ['paused', timerOf({ status: 'PAUSED', remainingMs: 600_000 }), 'paused'],
+    ['ended', timerOf({ status: 'EXPIRED', remainingMs: 0 }), 'ended'],
+    [
+      '연결 없는 채점 대기',
+      timerOf({ status: 'PAUSED', remainingMs: 0, awaitingGrading: true }),
+      'awaitingGrading',
+    ],
+  ])('%s 화면에서 떠나면 pause를 보내지 않는다', async (_, timer, phase) => {
+    // given
+    vi.mocked(getRoomState).mockResolvedValue(stateOf(timer));
+    const { result, unmount } = renderSession();
+    await waitFor(() => expect(result.current.phase).toBe(phase));
+
+    // when
+    const pauses = pausesAfterUnmount(unmount);
+
+    // then
+    expect(pauses).toBe(0);
+  });
+
+  it('유예 구간에서 시작한 하트비트가 일시정지(채점 대기)를 확정해 연결을 지운 뒤 떠나면 pause를 보내지 않는다', async () => {
+    // given
+    const { result, unmount } = await enterGracePeriod();
+    vi.mocked(heartbeat).mockResolvedValue(
+      timerOf({ status: 'PAUSED', remainingMs: 0, awaitingGrading: true }),
+    );
+    await waitFor(() => expect(result.current.hasConnection).toBe(false));
+
+    // when
+    const pauses = pausesAfterUnmount(unmount);
+
+    // then
+    expect(pauses).toBe(0);
+  });
+
+  it('StrictMode의 개발용 이중 마운트에서 입장 직후 pause를 더 보내지 않는다', async () => {
+    // given
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter>{children}</MemoryRouter>
+      </QueryClientProvider>
+    );
+
+    // when
+    const { result, unmount } = renderHook(() => useGameSession(ROOM_ID, USER_ID), {
+      wrapper,
+      reactStrictMode: true,
+    });
+    await waitFor(() => expect(result.current.phase).toBe('ready'));
+
+    // then: 입장 흐름의 pause(헤더 없음)만 나간다. 첫 effect 정리에서 추가 pause가 없다
+    vi.mocked(pauseRoom).mock.calls.forEach(([roomId]) => expect(roomId).toBe(ROOM_ID));
+    expect(pausesAfterUnmount(unmount)).toBe(0);
+  });
+
+  it('저장 후 나가기로 이미 pause를 보낸 뒤 떠나면 pause를 더 보내지 않는다', async () => {
+    // given
+    vi.mocked(startRoom).mockResolvedValue({
+      connectionId: 'live-connection',
+      heartbeatIntervalMs: INTERVAL_MS,
+      timer: timerOf({ status: 'IN_PROGRESS' }),
+    });
+    vi.mocked(heartbeat).mockResolvedValue(GRACE);
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter>{children}</MemoryRouter>
+      </QueryClientProvider>
+    );
+    const { result, unmount } = renderHook(
+      () => {
+        const session = useGameSession(ROOM_ID, USER_ID);
+        const exit = useSaveAndExit({
+          roomId: ROOM_ID,
+          flushNote: () => Promise.resolve('NO_CHANGES'),
+          onLeave: session.disconnect,
+        });
+        return { session, exit };
+      },
+      { wrapper },
+    );
+    await waitFor(() => expect(result.current.session.phase).toBe('ready'));
+    await act(() => result.current.session.start());
+    vi.mocked(getRoomState).mockResolvedValue(stateOf(GRACE));
+    await act(() => result.current.session.checkState());
+    expect(result.current.session.phase).toBe('awaitingGrading');
+
+    // when: "나중에 다시 시도"와 같은 저장 후 나가기 흐름
+    vi.mocked(pauseRoom).mockClear();
+    vi.mocked(pauseRoom).mockResolvedValue(
+      timerOf({ status: 'PAUSED', remainingMs: 0, awaitingGrading: true }),
+    );
+    await act(() => result.current.exit.start());
+    unmount();
+
+    // then
+    expect(pauseRoom).toHaveBeenCalledTimes(1);
+  });
+
+  it.each<[string, Error]>([
+    [
+      '네트워크 오류',
+      new ApiError({
+        status: null,
+        message: '네트워크 오류',
+        code: null,
+        detail: null,
+        isNetworkError: true,
+      }),
+    ],
+    [
+      '409',
+      new ApiError({
+        status: 409,
+        message: '상태 충돌',
+        code: 'ROOM_NOT_IN_PROGRESS',
+        detail: null,
+        isNetworkError: false,
+      }),
+    ],
+  ])('떠날 때 보낸 pause가 %s로 실패해도 오류를 내지 않는다', async (_, error) => {
+    // given
+    const { unmount } = await enterGracePeriod();
+    vi.mocked(pauseRoom).mockRejectedValue(error);
+
+    // when
+    const pauses = pausesAfterUnmount(unmount);
+    // 거부된 요청이 처리되도록 한 틱 기다린다 (처리하지 않은 거부가 있으면 Vitest가 실패시킨다)
+    await sleep(0);
+
+    // then
+    expect(pauses).toBe(1);
+  });
+
+  it('떠날 때 보낸 pause가 실패(네트워크 오류·409)해도 오류 표시·예외 없이 끝난다', async () => {
+    // given
+    const errors = [
+      new ApiError({
+        status: null,
+        message: '네트워크 오류',
+        code: null,
+        detail: null,
+        isNetworkError: true,
+      }),
+      new ApiError({
+        status: 409,
+        message: '상태 충돌',
+        code: 'ROOM_NOT_IN_PROGRESS',
+        detail: null,
+        isNetworkError: false,
+      }),
+    ];
+    const consoleError = vi.spyOn(console, 'error');
+
+    for (const error of errors) {
+      // 회차마다 입장 흐름의 응답을 처음 상태(READY)로 되돌린다
+      vi.mocked(pauseRoom).mockResolvedValue(timerOf());
+      vi.mocked(getRoomState).mockResolvedValue(stateOf(timerOf()));
+      const { result, unmount } = await enterGracePeriod();
+      vi.mocked(pauseRoom).mockClear();
+      vi.mocked(pauseRoom).mockRejectedValue(error);
+
+      // when
+      unmount();
+      // 거부된 요청이 처리되도록 한 틱 기다린다 (처리하지 않은 거부가 있으면 Vitest가 실패시킨다)
+      await sleep(0);
+
+      // then
+      expect(pauseRoom).toHaveBeenCalledTimes(1);
+      expect(result.current.actionError).toBeNull();
+      expect(result.current.phase).toBe('awaitingGrading');
+    }
+    expect(consoleError).not.toHaveBeenCalled();
+    consoleError.mockRestore();
   });
 });
