@@ -8,10 +8,11 @@ const LINK_CLASS_NAME = 'rounded-md px-3 py-2 text-sm hover:bg-line/40';
 
 /**
  * 상단 사용자 메뉴 (와이어프레임 ② 사용자 메뉴의 최소 형태).
- * 로그인 상태면 닉네임·닉네임 변경·로그아웃, 관리자면 관리자 화면 링크를, 비로그인이면 로그인 링크를 보여준다.
+ * 로그인 상태면 닉네임·닉네임 변경·로그아웃을, 비로그인이면 로그인 링크를 보여준다.
+ * 관리자 화면 링크는 관리자 기능이 MVP에서 빠져 두지 않는다(/admin 라우트는 남아 있다).
  */
 export function UserMenu() {
-  const { user, isAdmin } = useAuth();
+  const { user } = useAuth();
   const { logout, isPending } = useLogout();
   const location = useLocation();
   const navigate = useNavigate();
@@ -37,11 +38,6 @@ export function UserMenu() {
       <Link to="/nickname" className={LINK_CLASS_NAME}>
         닉네임 변경
       </Link>
-      {isAdmin && (
-        <Link to="/admin" className={LINK_CLASS_NAME}>
-          관리자 화면
-        </Link>
-      )}
       <Button variant="ghost" isLoading={isPending} onClick={handleLogout}>
         로그아웃
       </Button>

@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useAuth } from '../features/auth/hooks/useAuth';
 import { createAuthRedirectState } from '../features/auth/redirect';
-import { UserMenu } from '../features/auth/components/UserMenu';
 import { CaseCardSection } from '../features/cases/components/CaseCardSection';
 import { useCases } from '../features/cases/hooks/useCases';
 import {
@@ -57,10 +56,6 @@ export function CaseListPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-6 pb-16">
-      <header className="flex items-center justify-between py-4">
-        <span className="text-lg font-bold">Shelved</span>
-        <UserMenu />
-      </header>
       <main className="flex flex-col gap-10 py-8">
         {isLoggedIn && (
           <ActiveRoomSection
