@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { shouldIgnoreGameKeys } from './keyboardFocus';
+import { releaseTextEntryFocus, shouldIgnoreGameKeys } from './keyboardFocus';
 
 function focusNew<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -59,5 +59,30 @@ describe('shouldIgnoreGameKeys', () => {
     expect(shouldIgnoreGameKeys(disabledEditor)).toBe(false);
     expect(shouldIgnoreGameKeys(document.body)).toBe(false);
     expect(shouldIgnoreGameKeys(null)).toBe(false);
+  });
+});
+
+describe('releaseTextEntryFocus', () => {
+  it('글자 입력창에 있던 포커스를 빼서 게임 키가 다시 동작하게 한다', () => {
+    // given
+    const textarea = focusNew('textarea');
+
+    // when
+    releaseTextEntryFocus();
+
+    // then
+    expect(document.activeElement).not.toBe(textarea);
+    expect(shouldIgnoreGameKeys()).toBe(false);
+  });
+
+  it('글자 입력창이 아닌 요소(버튼)의 포커스는 건드리지 않는다', () => {
+    // given
+    const button = focusNew('button');
+
+    // when
+    releaseTextEntryFocus();
+
+    // then
+    expect(document.activeElement).toBe(button);
   });
 });

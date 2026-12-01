@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useReducer } from 'react';
 import {
   gameWindowsReducer,
-  hasOpenGameWindow,
+  hasMovementBlockingWindow,
   INITIAL_GAME_WINDOWS,
   type RightPanel,
 } from '../gameWindows';
@@ -34,7 +34,7 @@ export function useGameWindows(escapeBlocked: boolean) {
     panel: state.panel,
     panelOpenCount: state.panelOpenCount,
     noteOpen: state.noteOpen,
-    hasOpenWindow: hasOpenGameWindow(state),
+    hasBlockingWindow: hasMovementBlockingWindow(state),
     openPanel,
     closePanel,
     openNote,

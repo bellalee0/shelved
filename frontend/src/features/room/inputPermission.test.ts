@@ -5,7 +5,7 @@ const ALLOWED: InputConditions = {
   mapReady: true,
   hasConnection: true,
   connectionReplaced: false,
-  hasOpenWindow: false,
+  hasBlockingWindow: false,
   hasOverlay: false,
   status: 'IN_PROGRESS',
   displayRemainingMs: 60_000,
@@ -28,7 +28,7 @@ describe('canMoveOnMap', () => {
     ['MAP_READY 전', { mapReady: false }],
     ['연결 없음', { hasConnection: false }],
     ['연결 교체됨', { connectionReplaced: true }],
-    ['열린 창 있음', { hasOpenWindow: true }],
+    ['이동을 막는 창 있음', { hasBlockingWindow: true }],
     ['오버레이 표시 중', { hasOverlay: true }],
     ['READY', { status: 'READY' }],
     ['PAUSED', { status: 'PAUSED' }],
@@ -50,9 +50,9 @@ describe('canMoveOnMap', () => {
 });
 
 describe('canOperateSession', () => {
-  it('노트 창 등 창이 열려 있거나 맵이 준비 전이어도 세션 조작(노트 저장)은 허용한다', () => {
+  it('패널 등 창이 열려 있거나 맵이 준비 전이어도 세션 조작(노트 저장)은 허용한다', () => {
     // given
-    const conditions = { ...ALLOWED, hasOpenWindow: true, mapReady: false };
+    const conditions = { ...ALLOWED, hasBlockingWindow: true, mapReady: false };
 
     // when
     const result = canOperateSession(conditions);

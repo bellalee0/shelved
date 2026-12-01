@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   gameWindowsReducer,
-  hasOpenGameWindow,
+  hasMovementBlockingWindow,
   INITIAL_GAME_WINDOWS,
   type GameWindowsAction,
 } from './gameWindows';
@@ -39,7 +39,7 @@ describe('gameWindowsReducer', () => {
     // then
     expect(state.panel).toEqual({ kind: 'BRIEFING' });
     expect(state.noteOpen).toBe(true);
-    expect(hasOpenGameWindow(state)).toBe(true);
+    expect(hasMovementBlockingWindow(state)).toBe(true);
   });
 
   it('CLOSE_LATEST는 가장 최근에 연 창 하나만 닫는다', () => {
@@ -57,7 +57,7 @@ describe('gameWindowsReducer', () => {
     expect(once.panel).toBeNull();
     expect(once.noteOpen).toBe(true);
     expect(twice.noteOpen).toBe(false);
-    expect(hasOpenGameWindow(twice)).toBe(false);
+    expect(hasMovementBlockingWindow(twice)).toBe(false);
   });
 
   it('패널을 바꿔 열면 그 패널이 가장 최근 창이 된다', () => {
@@ -94,5 +94,34 @@ describe('gameWindowsReducer', () => {
 
     // then
     expect(state).toBe(INITIAL_GAME_WINDOWS);
+  });
+});
+
+describe('hasMovementBlockingWindow', () => {
+  it('노트 창만 열려 있으면 이동을 막지 않는다', () => {
+    // given
+    const state = reduce([{ type: 'OPEN_NOTE' }]);
+
+    // when
+    const result = hasMovementBlockingWindow(state);
+
+    // then
+    expect(result).toBe(false);
+  });
+
+  it('오른쪽 패널이 열려 있으면 이동을 막는다', () => {
+    // given
+    const state = reduce([{ type: 'OPEN_PANEL', panel: { kind: 'HINT' } }]);
+
+    // when
+    const result = hasMovementBlockingWindow(state);
+
+    // then
+    expect(result).toBe(true);
+  });
+
+  it('아무 창도 없으면 이동을 막지 않는다', () => {
+    // given, when, then
+    expect(hasMovementBlockingWindow(INITIAL_GAME_WINDOWS)).toBe(false);
   });
 });
