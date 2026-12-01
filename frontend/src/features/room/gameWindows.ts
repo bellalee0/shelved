@@ -75,6 +75,11 @@ export function gameWindowsReducer(
   }
 }
 
-export function hasOpenGameWindow(state: GameWindowsState): boolean {
-  return state.openOrder.length > 0;
+/**
+ * 맵 이동을 막는 창이 열려 있는지. 오른쪽 패널만 이동을 막는다.
+ * 노트 창은 열어 둔 채 걸어 다니며 적을 수 있어야 하므로 막지 않는다
+ * (노트에 글을 쓰는 중에는 keyboardFocus가 게임 키를 무시한다).
+ */
+export function hasMovementBlockingWindow(state: GameWindowsState): boolean {
+  return state.panel !== null;
 }

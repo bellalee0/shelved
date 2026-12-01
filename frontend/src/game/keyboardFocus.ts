@@ -35,6 +35,16 @@ export function isTextEntryElement(element: Element | null): boolean {
   );
 }
 
+/**
+ * 글자 입력창에 있는 포커스를 뺀다. 노트를 연 채 맵을 누르면 바로 이동할 수 있게 하려고 쓴다.
+ * Phaser는 맵 클릭의 기본 동작을 막아(preventDefault) 브라우저가 스스로 포커스를 옮기지 않기 때문이다.
+ */
+export function releaseTextEntryFocus(activeElement: Element | null = document.activeElement) {
+  if (isTextEntryElement(activeElement) && activeElement instanceof HTMLElement) {
+    activeElement.blur();
+  }
+}
+
 /** 게임이 키보드 입력을 무시해야 하는지. 기본값은 현재 문서의 포커스 요소 */
 export function shouldIgnoreGameKeys(activeElement: Element | null = document.activeElement) {
   return isTextEntryElement(activeElement);

@@ -427,7 +427,7 @@ describe('게임 화면 개인 노트', () => {
     expect(inputEvents.at(-1)).toBe(true);
   });
 
-  it('노트 창이 열려 있으면 이동은 막히고 노트 자동 저장은 된다', async () => {
+  it('노트 창이 열려 있어도 이동할 수 있고 노트 자동 저장은 된다', async () => {
     // given
     vi.useFakeTimers({ shouldAdvanceTime: true });
     const { room, user } = await startPlaying();
@@ -439,11 +439,51 @@ describe('게임 화면 개인 노트', () => {
     await act(() => vi.advanceTimersByTimeAsync(3000));
 
     // then
-    expect(inputEvents.at(-1)).toBe(false);
+    expect(inputEvents.at(-1)).toBe(true);
     await waitFor(() =>
       expect(findMockRoom(room.roomId, user.userId)?.note.content).toBe('9시 15분 메모가 수상하다'),
     );
     expect(screen.getByRole('region', { name: '개인 노트' })).toBeInTheDocument();
+  });
+
+  it('노트와 오른쪽 패널이 함께 열려 있으면 이동을 막는다', async () => {
+    // given
+    await startPlaying();
+    fireEvent.click(screen.getByRole('button', { name: '노트' }));
+
+    // when
+    fireEvent.click(screen.getByRole('button', { name: '사전 정보' }));
+
+    // then
+    expect(inputEvents.at(-1)).toBe(false);
+  });
+
+  it('노트에 쓰다가 맵을 누르면 입력창 포커스가 빠져 바로 이동할 수 있다', async () => {
+    // given
+    await startPlaying();
+    fireEvent.click(screen.getByRole('button', { name: '노트' }));
+    const textarea = await screen.findByLabelText('노트 내용');
+    textarea.focus();
+
+    // when
+    fireEvent.pointerDown(screen.getByTestId('phaser-game-mock'));
+
+    // then
+    expect(document.activeElement).not.toBe(textarea);
+  });
+
+  it('노트 창 안을 눌러도 입력창 포커스는 그대로다', async () => {
+    // given
+    await startPlaying();
+    fireEvent.click(screen.getByRole('button', { name: '노트' }));
+    const textarea = await screen.findByLabelText('노트 내용');
+    textarea.focus();
+
+    // when
+    fireEvent.pointerDown(textarea);
+
+    // then
+    expect(document.activeElement).toBe(textarea);
   });
 
   it('저장 후 나가기에서 노트 저장이 실패하면 다시 시도 / 그래도 나가기를 보여 준다', async () => {

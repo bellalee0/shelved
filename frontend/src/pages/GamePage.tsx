@@ -31,6 +31,7 @@ import type {
   RoomMapResponse,
   RoomStateResponse,
 } from '../features/room/types';
+import { releaseTextEntryFocus } from '../game/keyboardFocus';
 import { parsePositiveInt } from '../shared/utils/parsePositiveInt';
 
 // Phaser는 용량이 커서 게임 화면에 들어올 때만 따로 내려받는다
@@ -141,7 +142,7 @@ function GameScreen({ roomId, userId }: GameScreenProps) {
     mapReady: map.status === 'ready',
     hasConnection: session.hasConnection,
     connectionReplaced: session.phase === 'replaced',
-    hasOpenWindow: windows.hasOpenWindow,
+    hasBlockingWindow: windows.hasBlockingWindow,
     hasOverlay,
     status: session.roomState?.timer.status ?? null,
     displayRemainingMs: session.displayRemainingMs,
@@ -162,8 +163,8 @@ function GameScreen({ roomId, userId }: GameScreenProps) {
   const exit = useSaveAndExit({ roomId, flushNote: note.flush, onLeave: handleLeave });
   const mapInputEnabled = canMoveOnMap({
     ...baseConditions,
-    // 나가기 진행 창도 열린 창으로 본다 (그동안 이동하지 않게)
-    hasOpenWindow: baseConditions.hasOpenWindow || exit.step !== 'idle',
+    // 나가기 진행 창도 이동을 막는 창으로 본다 (그동안 이동하지 않게)
+    hasBlockingWindow: baseConditions.hasBlockingWindow || exit.step !== 'idle',
   });
 
   useMapInputSync(baseConditions.mapReady, mapInputEnabled);
@@ -199,11 +200,14 @@ function GameScreen({ roomId, userId }: GameScreenProps) {
       <div className="flex min-h-0 flex-1">
         <div className="relative min-w-0 flex-1 bg-ink">
           {showMap && session.mapData && (
-            <Suspense fallback={null}>
-              <PhaserGame key={map.gameKey} mapData={session.mapData} />
-            </Suspense>
+            // 노트에 쓰다가 맵을 누르면 입력창 포커스를 빼서 바로 이동할 수 있게 한다
+            <div className="h-full w-full" onPointerDown={() => releaseTextEntryFocus()}>
+              <Suspense fallback={null}>
+                <PhaserGame key={map.gameKey} mapData={session.mapData} />
+              </Suspense>
+            </div>
           )}
-          {/* 노트 창은 맵 위에 떠서 오른쪽 패널과 동시에 열 수 있다 */}
+          {/* 노트 창은 맵 위에 떠서 오른쪽 패널과 동시에 열 수 있고, 열어 둔 채 이동할 수 있다 */}
           {windows.noteOpen && (
             <div className="absolute top-4 left-4 z-10 max-h-[calc(100%-2rem)] overflow-y-auto">
               <NoteWindow note={note} onClose={windows.closeNote} />

@@ -38,7 +38,7 @@ describe('useGameWindows', () => {
 
     // then
     expect(result.current.panel).toEqual({ kind: 'BRIEFING' });
-    expect(result.current.hasOpenWindow).toBe(true);
+    expect(result.current.hasBlockingWindow).toBe(true);
   });
 
   it('언마운트하면 Esc 구독을 해제한다', () => {

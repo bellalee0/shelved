@@ -9,8 +9,8 @@ export type InputConditions = {
   hasConnection: boolean;
   /** 다른 화면에서 이어하기를 해서 이 화면의 연결이 무효가 됐다 */
   connectionReplaced: boolean;
-  /** 오른쪽 패널·노트 창·나가기 확인 창 중 하나라도 열려 있다 */
-  hasOpenWindow: boolean;
+  /** 이동을 막는 창(오른쪽 패널·나가기 확인 창)이 열려 있다. 노트 창은 이동을 막지 않는다 */
+  hasBlockingWindow: boolean;
   /** 시작·이어하기·연결 교체·채점 대기·오류 오버레이가 떠 있다 */
   hasOverlay: boolean;
   status: RoomStatus | null;
@@ -35,7 +35,7 @@ export function canOperateSession(conditions: InputConditions): boolean {
   );
 }
 
-/** 맵에서 이동·상호작용(SET_INPUT_ENABLED)을 허용하는지. 세션 조작 조건 + 맵 준비 + 열린 창 없음 */
+/** 맵에서 이동·상호작용(SET_INPUT_ENABLED)을 허용하는지. 세션 조작 조건 + 맵 준비 + 이동을 막는 창 없음 */
 export function canMoveOnMap(conditions: InputConditions): boolean {
-  return conditions.mapReady && !conditions.hasOpenWindow && canOperateSession(conditions);
+  return conditions.mapReady && !conditions.hasBlockingWindow && canOperateSession(conditions);
 }
