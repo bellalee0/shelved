@@ -57,7 +57,8 @@ const INITIAL_SESSION: SessionData = {
  * 개인 노트는 useNote가, 힌트·지목 기록은 각 창(HintPanel·AccusationPanel)이 열 때 불러온다.
  * 처리 중·실패 지목은 state.aiRequests·pendingAccusation으로 게임 화면의 useAccusation이 복원한다.
  * - start·resume은 사용자 버튼으로만 보낸다 (StrictMode에서 effect가 두 번 돌아도 한 번만 나가게)
- * - 페이지를 떠날 때 pause를 보내지 않는다. 하트비트를 멈추고 connectionId만 지운다 (탭 닫기는 서버 이탈 감지가 처리)
+ * - 페이지를 떠날 때는 하트비트를 멈추고 connectionId를 지운다. pause는 채점 대기 화면의 유예 구간(연결 유지 중)에서만
+ *   응답을 기다리지 않고 보낸다. 그 외(진행 중 이탈, 탭 닫기·새로고침)는 서버 이탈 감지가 처리한다
  * - connectionId는 메모리(setConnectionId)에만 둔다
  * - 연결을 잃었다가 다시 연결하면(재입장, 하트비트 PAUSED 뒤 이어하기) reconnectKey를 올려 노트를 다시 받게 한다
  */
@@ -83,6 +84,8 @@ export function useGameSession(roomId: number, userId: number) {
 
   // 현재 연결. 응답 처리 중 최신 값을 동기적으로 보려고 상태와 함께 ref에도 둔다
   const connectionRef = useRef<Connection | null>(null);
+  // 마지막으로 받은 서버 타이머. 화면을 떠날 때(언마운트 정리) 유예 구간인지 판단한다
+  const timerRef = useRef<RoomTimerResponse | null>(null);
 
   const updateConnection = useCallback((connection: Connection | null) => {
     if (connectionRef.current !== null && connection === null) {
@@ -106,6 +109,7 @@ export function useGameSession(roomId: number, userId: number) {
         timer,
       );
       phaseRef.current = phase;
+      timerRef.current = timer;
       // PAUSED 전환·종료·다른 화면 진행이면 하트비트를 멈추도록 연결을 지운다
       const nextConnection = keepsConnection(phase, timer) ? connection : null;
       updateConnection(nextConnection);
@@ -187,9 +191,23 @@ export function useGameSession(roomId: number, userId: number) {
     void runEntry(run);
     return () => {
       runRef.current += 1;
+      // 채점 대기 화면의 유예 구간(서버 진행 중 + 남은 시간 0)에 떠나면, 하트비트만 멈출 경우 서버가 이탈 기준 뒤
+      // 마지막 접속 확인 시각까지만 누적해 남은 몇 초의 PAUSED가 될 수 있다. 명시적 pause는 접수 시각까지
+      // 정산하므로 남은 시간이 0이 된다 (docs/api/room.md POST pause).
+      // 연결이 있을 때만 보낸다: 입장 직후(StrictMode 이중 마운트 포함)·저장 후 나가기 뒤에는 연결이 없다
+      const timer = timerRef.current;
+      const leavingGracePeriod =
+        connectionRef.current !== null &&
+        timer !== null &&
+        phaseRef.current === 'awaitingGrading' &&
+        keepsConnection(phaseRef.current, timer);
       updateConnection(null);
+      if (leavingGracePeriod) {
+        // 화면 이동을 막지 않도록 응답을 기다리지 않는다. 실패하면 서버 이탈 감지가 처리한다
+        pauseRoom(roomId).catch(() => undefined);
+      }
     };
-  }, [runEntry, updateConnection]);
+  }, [roomId, runEntry, updateConnection]);
 
   /** 재접속 흐름을 처음부터 다시 한다 ("이 화면에서 계속하기", 입장 실패 후 다시 시도) */
   const reenter = useCallback(() => {
