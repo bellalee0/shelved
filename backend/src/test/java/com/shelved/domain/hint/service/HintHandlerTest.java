@@ -21,6 +21,7 @@ import com.shelved.common.exception.ErrorCode;
 import com.shelved.domain.airequest.service.AiRequestCommand;
 import com.shelved.domain.cases.repository.CaseTrickElementRepository;
 import com.shelved.domain.cases.repository.EvidenceRepository;
+import com.shelved.common.entity.Suspect;
 import com.shelved.domain.cases.repository.SuspectRepository;
 import com.shelved.domain.evidence.repository.EvidenceInspectionRepository;
 import com.shelved.domain.hint.repository.HintRepository;
@@ -121,6 +122,25 @@ class HintHandlerTest {
         assertThat(context.conversationList().getFirst().messageList())
                 .containsExactly(new HintContext.Message(true, "집사 질문"), new HintContext.Message(false, "집사 답변"));
         assertThat(context.question()).isEqualTo("질문");
+    }
+
+    @Test
+    void prepare_인물목록에대화가능여부를담는다() {
+
+        // given: 해리스는 대화 가능, 엘리스는 대화 불가
+        given(mysteryCase.getId()).willReturn(CASE_ID);
+        given(hintUsageCounter.countHintUsage(ROOM_ID, Difficulty.HARD)).willReturn(new RoomUsageCount(1, 0L, 0L));
+        given(suspectRepository.findAllByMysteryCaseIdOrderByIdAsc(CASE_ID)).willReturn(List.of(
+                new Suspect(mysteryCase, "해리스", null, null, "저택의 집사", false, true),
+                new Suspect(mysteryCase, "엘리스", null, null, "주치의", false, false)));
+
+        // when
+        HintContext context = handler.prepare(room, command());
+
+        // then
+        assertThat(context.caseInfo().suspectList()).containsExactly(
+                new HintContext.SuspectInfo("해리스", "저택의 집사", true),
+                new HintContext.SuspectInfo("엘리스", "주치의", false));
     }
 
     @Test
