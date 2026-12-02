@@ -97,7 +97,7 @@ class RoomIntegrationTest extends IntegrationTestSupport {
         Long roomId = readRoomId(result);
         transactionTemplate.executeWithoutResult(status -> {
             Room room = entityManager.find(Room.class, roomId);
-            assertThat(room.getTimeLimitSec()).isEqualTo(1200);
+            assertThat(room.getTimeLimitSec()).isEqualTo(1800);
             assertThat(room.isTest()).isFalse();
             assertThat(room.getHostUser().getId()).isEqualTo(user.getId());
 
