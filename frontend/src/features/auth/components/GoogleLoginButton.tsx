@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ErrorMessage } from '../../../shared/components/ErrorMessage';
 import { LoadingIndicator } from '../../../shared/components/LoadingIndicator';
+import { getGoogleClientId } from '../../../shared/config/runtimeConfig';
 import { isGoogleClientIdConfigured, loadGoogleIdentity } from '../googleIdentity';
 
 type GoogleLoginButtonProps = {
@@ -8,23 +9,22 @@ type GoogleLoginButtonProps = {
   onCredential: (idToken: string) => void;
 };
 
-const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
-
 /**
  * Google Identity Services가 그리는 "Google 계정으로 로그인" 버튼.
- * VITE_GOOGLE_CLIENT_ID가 비어 있거나 .env.example 예시 값이면 버튼 대신 설정 안내를 보여준다.
+ * 클라이언트 ID(실행 시 설정 → VITE_GOOGLE_CLIENT_ID)가 비어 있거나 .env.example 예시 값이면 버튼 대신 설정 안내를 보여준다.
  */
 export function GoogleLoginButton({ onCredential }: GoogleLoginButtonProps) {
-  if (!isGoogleClientIdConfigured(GOOGLE_CLIENT_ID)) {
+  const clientId = getGoogleClientId();
+  if (!isGoogleClientIdConfigured(clientId)) {
     return (
       <p className="rounded-md border border-line bg-surface px-4 py-3 text-sm text-muted">
-        Google 로그인이 설정되지 않았습니다. <code>frontend/.env.local</code>의{' '}
-        <code>VITE_GOOGLE_CLIENT_ID</code>에 Google OAuth 클라이언트 ID를 넣은 뒤 개발 서버를 다시
-        실행해 주세요.
+        Google 로그인이 설정되지 않았습니다. 개발 서버는 <code>frontend/.env.local</code>의{' '}
+        <code>VITE_GOOGLE_CLIENT_ID</code>, Docker 실행은 <code>.env</code>의{' '}
+        <code>GOOGLE_CLIENT_ID</code>에 Google OAuth 클라이언트 ID를 넣은 뒤 다시 실행해 주세요.
       </p>
     );
   }
-  return <GoogleButtonSlot clientId={GOOGLE_CLIENT_ID} onCredential={onCredential} />;
+  return <GoogleButtonSlot clientId={clientId} onCredential={onCredential} />;
 }
 
 type GoogleButtonSlotProps = GoogleLoginButtonProps & {

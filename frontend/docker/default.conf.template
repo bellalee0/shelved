@@ -1,0 +1,47 @@
+# Shelved 웹 nginx 설정 템플릿. 컨테이너 시작 때 envsubst가 ${...}을 환경 변수 값으로 바꾼다.
+# SHELVED_BACKEND_URL: 백엔드 주소 (기본 http://backend:8080, compose 서비스 이름)
+
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+
+    # 업로드 한도(백엔드 multipart max-request-size 6MB)보다 조금 크게
+    client_max_body_size 8m;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    # 백엔드가 다시 만들어져 IP가 바뀌어도 이름을 다시 찾도록 변수 + resolver로 넘긴다
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=10s ipv6=off;
+    set $shelved_backend ${SHELVED_BACKEND_URL};
+
+    location /api/ {
+        proxy_pass $shelved_backend;
+        # 브라우저가 보낸 Host를 그대로 넘긴다. 백엔드가 Origin과 같은 출처로 판단해 CORS 검사 대상이 아니게 된다.
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # AI 호출 시간 제한(게임 60s, 제작 채팅 300s) + 여유
+        proxy_read_timeout 360s;
+    }
+
+    # 실행 시 설정과 index.html은 캐시하지 않는다 (설정·배포 변경이 바로 반영되게)
+    location = /config.js {
+        add_header Cache-Control "no-cache";
+    }
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+    }
+
+    # 빌드 산출물·정적 에셋: 없는 파일은 index.html 대신 404
+    location /assets/ {
+        try_files $uri =404;
+    }
+
+    # SPA 라우팅: 새로고침한 /cases/1/ranking 등도 index.html로
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

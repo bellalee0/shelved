@@ -68,6 +68,95 @@
 
 <br>
 
+## Docker로 실행해 보기
+
+빌드된 이미지를 받아 내 컴퓨터에서 게임 전체(웹·백엔드·DB)를 띄웁니다. Java·Node.js 설치가 필요 없습니다.
+
+| 서비스 | 이미지 | 역할 |
+|---|---|---|
+| `web` | `bellalee0/shelved-web` | 빌드한 프론트엔드 + nginx. `/api/` 요청을 백엔드로 넘깁니다(같은 출처라 CORS 설정 불필요) |
+| `backend` | `bellalee0/shelved-backend` | Spring Boot 서버 (`local` 프로필) |
+| `db` | `postgres:17-alpine` | PostgreSQL. 데이터는 이름 있는 볼륨에 저장됩니다 |
+
+호스트에는 웹 포트 하나만 열리고, 백엔드·DB는 compose 내부 네트워크에서만 접근합니다.
+
+### 1. 필요한 것
+
+- Docker (Compose v2 포함, `docker compose version`으로 확인)
+- 저장소의 [`compose.yaml`](compose.yaml)과 [`.env.docker.example`](.env.docker.example) 두 파일 (저장소를 클론하지 않았다면 두 파일만 같은 폴더에 받아도 됩니다)
+
+### 2. Google OAuth client ID 만들기
+
+로그인은 Google 계정으로만 합니다. 실행하는 사람이 직접 OAuth 클라이언트를 만들어 ID를 넣습니다.
+
+1. [Google Cloud 콘솔](https://console.cloud.google.com/) → API 및 서비스 → 사용자 인증 정보 → **OAuth 클라이언트 ID 만들기** → 애플리케이션 유형 **웹 애플리케이션**
+2. **승인된 JavaScript 출처**에 `http://localhost:8080`을 넣습니다. 웹 포트(`SHELVED_WEB_PORT`)를 바꿨다면 그 포트로 넣습니다. 리디렉션 URI는 필요 없습니다.
+3. OAuth 동의 화면이 **테스트** 상태면, 로그인할 Google 계정을 **테스트 사용자**로 추가해야 로그인됩니다.
+4. 만들어진 클라이언트 ID(`....apps.googleusercontent.com`)를 다음 단계의 `GOOGLE_CLIENT_ID`에 넣습니다. 클라이언트 보안 비밀번호는 쓰지 않습니다.
+
+client ID는 이미지에 들어 있지 않고 컨테이너가 시작할 때 환경 변수로 주입됩니다(웹은 `/config.js`, 백엔드는 ID 토큰 대상 검증). 비워 두면 서버는 뜨지만 로그인 화면에 버튼 대신 설정 안내가 보입니다.
+
+### 3. `.env` 만들기
+
+`compose.yaml`과 같은 폴더에서 `.env.docker.example`을 `.env`로 복사해 값을 채웁니다. `docker compose`가 이 파일을 자동으로 읽습니다. `.env`는 Git에서 제외됩니다.
+
+```bash
+cp .env.docker.example .env
+openssl rand -base64 48   # JWT_SECRET_KEY에 넣을 임의 값 만들기
+```
+
+| 이름 | 필수 | 용도 |
+|---|---|---|
+| `SHELVED_IMAGE_NAMESPACE` | 필수 | 이미지 이름 앞부분(Docker Hub 계정). 받은 이미지로 실행하면 `bellalee0`, 저장소에서 직접 빌드하면 아무 이름(예: `local`) |
+| `DB_PASSWORD` | 필수 | compose 안 PostgreSQL 비밀번호 (임의 값) |
+| `JWT_SECRET_KEY` | 필수 | 액세스 토큰 서명 키 (UTF-8 32바이트 이상). 없으면 실행되지 않습니다 |
+| `GOOGLE_CLIENT_ID` | 로그인에 필요 | 2단계에서 만든 OAuth 클라이언트 ID |
+| `SHELVED_WEB_PORT` | 선택 | 브라우저로 접속할 포트. 기본값 `8080` |
+| `SHELVED_TAG` | 선택 | 이미지 태그. 기본값 `latest` |
+| `DB_NAME`, `DB_USERNAME` | 선택 | DB 이름·사용자. 기본값 모두 `shelved` |
+| `SHELVED_LLM_PROVIDER` | 선택 | 기본값 `fake`. 아래 "AI 응답" 참고 |
+| `CLAUDE_API_KEY`, `CLAUDE_MODEL`, `CLAUDE_FILTER_MODEL` | `claude`일 때 필수 | Claude API 키, 본 응답용 모델, 질문 분류용 작은 모델 |
+
+변수 이름과 뜻은 아래 "로컬 실행 > 백엔드 > 환경 변수"와 같습니다. 백엔드의 `DB_HOST`·`DB_PORT`·`SPRING_PROFILES_ACTIVE`는 compose가 정하므로 `.env`에 넣지 않습니다.
+
+### 4. 실행
+
+```bash
+docker compose pull        # 이미지 받기
+docker compose up -d       # 백그라운드 실행 (DB가 준비된 뒤 백엔드가 뜹니다)
+docker compose logs -f backend   # 기동 로그 확인 (Ctrl+C로 빠져나와도 서버는 계속 실행)
+```
+
+브라우저에서 http://localhost:8080 (또는 `SHELVED_WEB_PORT`)을 엽니다.
+
+저장소를 클론했다면 이미지를 받지 않고 직접 빌드해 실행할 수도 있습니다. `docker compose up -d --build`
+
+### 5. AI 응답
+
+- 기본값 `SHELVED_LLM_PROVIDER=fake`: 실제 AI를 호출하지 않고 NPC 대화·힌트·채점이 고정 문장으로 응답합니다. 비용이 들지 않으며 화면 흐름을 확인하는 용도입니다.
+- 실제 Claude로 플레이하려면 `.env`에 `SHELVED_LLM_PROVIDER=claude`와 `CLAUDE_API_KEY`·`CLAUDE_MODEL`·`CLAUDE_FILTER_MODEL`을 모두 넣고 `docker compose up -d`로 다시 띄웁니다. **질문·힌트·채점마다 본인 API 키로 비용이 발생합니다.** 키는 이미지에 들어 있지 않습니다.
+
+### 6. 사건 시드
+
+백엔드 이미지에 포함된 사건이 처음 기동할 때 자동으로 등록됩니다(`local` 프로필의 개발용 시드 로더). 이미 등록된 사건은 다시 기동해도 중복으로 들어가지 않습니다.
+
+### 7. 종료와 정리
+
+```bash
+docker compose down      # 컨테이너 종료 (DB 데이터는 볼륨에 남아 다음 실행 때 이어집니다)
+docker compose down -v   # 컨테이너와 DB 데이터(볼륨)까지 모두 삭제
+```
+
+`down -v`는 플레이 기록·계정까지 지우므로 처음부터 다시 시작하고 싶을 때만 사용합니다.
+
+### 참고
+
+- 프로필: compose의 DB는 새로 만든(버려도 되는) DB이므로 백엔드는 `local` 프로필(스키마 자동 생성·갱신, 시드 자동 등록)로 실행합니다. Swagger UI는 백엔드 포트를 열지 않으므로 이 구성에서는 볼 수 없습니다.
+- 관리자 계정이 필요하면 "로컬 실행 > 백엔드 > 관리자 계정 만들기"와 같이 DB에서 역할을 바꿉니다. DB 접속은 `docker compose exec db psql -U shelved -d shelved`입니다.
+- 정적 에셋(맵·타일셋·스프라이트)과 라이선스 고지(`assets/CREDITS.md`, `assets/licenses/`)는 웹 이미지에 함께 들어 있습니다.
+
+<br>
+
 ## 로컬 실행
 
 ### 백엔드
@@ -234,6 +323,8 @@ npm run format          # Prettier로 코드 정렬
 
 `VITE_`로 시작하는 변수는 빌드 결과에 그대로 포함되어 누구나 볼 수 있으므로, 공개해도 되는 값만 넣습니다.
 
+Docker 웹 이미지는 이 값을 빌드에 넣지 않고, 컨테이너 시작 때 환경 변수로 `/config.js`(`window.__SHELVED_CONFIG__`)를 만들어 API 기준 주소·Google client ID를 주입합니다(`frontend/docker/`). 앱은 `src/shared/config/runtimeConfig.ts`에서 이 값이 있으면 그것을, 없으면 `VITE_` 값을 씁니다. 개발 서버에서는 `public/config.js`가 빈 객체라 지금처럼 `.env.local` 값을 씁니다.
+
 #### 목(MSW) 모드
 
 백엔드 없이 사전 설계 명세(`docs/api/`)대로 가짜 응답을 받아 개발할 때 사용합니다.
@@ -295,3 +386,18 @@ NPC 질문 목은 약 1초 뒤 중립적인 문장으로 답합니다. 지목 �
 | 유효하지 않은 토큰 | API가 `401 INVALID_TOKEN`·`LOGIN_REQUIRED`이면 재발급하지 않고 로그아웃과 같이 정리한 뒤 로그인 화면으로 보냅니다. 동시에 여러 요청이 받아도 정리는 한 번만 합니다 |
 | 여러 탭 조정 | 토큰 저장·재발급·로그아웃은 Web Locks(`shelved-auth` 잠금)로 탭 간 순서를 맞추고, 다른 탭의 로그아웃과 다른 계정 로그인은 `storage` 이벤트로 반영합니다 |
 | 로그아웃 | `POST /api/auth/logout` 후 메모리·`localStorage` 토큰과 TanStack Query 캐시를 지웁니다. 요청이 실패해도 이 브라우저의 로그인 상태는 정리합니다 |
+
+<br>
+
+## 이미지 배포 (관리자용)
+
+Docker Hub에 이미지를 올리는 절차입니다. 저장소 루트에서 `docker login` 후 실행합니다. 두 이미지 모두 `linux/amd64`·`linux/arm64`로 함께 빌드합니다(Intel·Apple Silicon 모두 실행 가능). 백엔드 이미지는 표지 이미지를 함께 넣기 위해 **저장소 루트를 빌드 컨텍스트**로 씁니다(`-f backend/Dockerfile .`, 넣는 파일은 루트 `.dockerignore`가 정함). 빌드 시점의 `backend/src/main/resources/dev-data/` 시드와 `frontend/public/assets/covers/` 표지(이미지 안 `/app/assets/covers/`, `shelved.assets.base-path=/app/assets`)가 그대로 들어갑니다.
+
+```bash
+NS=bellalee0
+VERSION=0.1.0
+docker buildx build --platform linux/amd64,linux/arm64 -f backend/Dockerfile \
+  -t $NS/shelved-backend:$VERSION -t $NS/shelved-backend:latest --push .
+docker buildx build --platform linux/amd64,linux/arm64 \
+  -t $NS/shelved-web:$VERSION -t $NS/shelved-web:latest --push ./frontend
+```
