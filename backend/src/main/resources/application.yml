@@ -1,0 +1,194 @@
+# 공통 설정. 프로필별 설정은 application-{local,demo}.yml, 테스트는 src/test/resources/application-test.yml
+# 프로필은 환경 변수 SPRING_PROFILES_ACTIVE로 지정한다 (.env.example 참고).
+spring:
+  application:
+    name: shelved
+
+  autoconfigure:
+    # 로그인은 JWT로만 하므로 Spring Security 기본 사용자(임시 비밀번호를 로그에 출력)를 만들지 않는다
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+
+  datasource:
+    hikari:
+      data-source-properties:
+        # PostgreSQL 오류의 Detail(제약 위반 키 값 등)을 예외 메시지에 넣지 않는다 (common.md 비밀 값 및 로그 관리).
+        # 모든 프로필(Testcontainers 포함)에 적용되도록 공통 설정에 둔다.
+        logServerErrorDetail: false
+
+  jpa:
+    # 외부 AI 호출 중 DB 커넥션을 붙잡지 않도록 끈다 (backend.md 13). 지연 로딩은 트랜잭션 안에서만 사용한다.
+    open-in-view: false
+    hibernate:
+      # 프로필에서 덮어쓴다. 프로필이 없으면 스키마를 바꾸지 않는 validate
+      ddl-auto: validate
+    # SQL 로그는 기본적으로 끈다. 바인딩 값 로그는 아래 logging.level에서 OFF로 고정한다.
+    show-sql: false
+    properties:
+      hibernate:
+        jdbc:
+          # 서버 기준 시간대 (Asia/Seoul)
+          time_zone: Asia/Seoul
+        type:
+          # jsonb 컬럼 변환에 Jackson 3을 쓴다. springdoc이 Jackson 2를 함께 가져오면 Hibernate가 Jackson 2를 먼저 고르므로 명시한다.
+          # Spring의 JsonMapper 빈과 별개이므로 요청 본문 trim 등 웹 설정은 DB 저장값에 적용되지 않는다.
+          json_format_mapper: jackson3
+
+  jackson:
+    # 서버 기준 시간대 (Asia/Seoul). LocalDateTime은 오프셋 없는 ISO-8601 문자열로 직렬화한다.
+    time-zone: Asia/Seoul
+    mapper:
+      # Jackson 3 기본값(알파벳순) 대신 필드 선언 순서로 직렬화한다 (명세의 success·message·data·timestamp 순서)
+      sort-properties-alphabetically: false
+    datatype:
+      datetime:
+        write-dates-as-timestamps: false
+    deserialization:
+      # 정수 필드에 소수(1.5)가 오면 잘라내지 않고 400으로 거부한다 (docs/api/README.md 공통 규칙)
+      accept-float-as-int: false
+
+  servlet:
+    multipart:
+      # 업로드 한도 중 가장 큰 값(shelved.casebuilder.source-text-max-size, cover-image-max-size)과 맞춘다.
+      # 파일별 한도 검사는 각 업로드 API에서 다시 한다.
+      max-file-size: 5MB
+      # 파일 1개 + multipart 경계 등 여유분
+      max-request-size: 6MB
+
+  mvc:
+    # 요청 파라미터·헤더를 디버그 로그에 남기지 않는다 (common.md 비밀 값 및 로그 관리)
+    log-request-details: false
+
+server:
+  tomcat:
+    # 한도를 넘은 업로드에도 연결을 끊지 않고 FILE_TOO_LARGE 응답을 돌려줄 수 있도록 남은 본문을 읽어 버리는 한도
+    max-swallow-size: 10MB
+
+# Swagger UI는 local 프로필에서만 연다 (application-local.yml)
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+shelved:
+  game:
+    # 난이도별 제한시간 — 사건 B 플레이테스트(2026-12-02)로 쉬움 20m→30m, 보통 25m→40m 조정. 어려움 35m→55m, 보통보다 길게 비례 조정
+    time-limit:
+      easy: 30m
+      normal: 40m
+      hard: 55m
+    # 난이도별 힌트 횟수 — 잠정, 사건 A 플레이테스트(W4) 후 조정
+    hint-limit:
+      easy: 5
+      normal: 3
+      hard: 1
+    # 지목 기회 — 잠정, 사건 A 플레이테스트(W4) 후 조정
+    accusation-limit: 3
+    # 하트비트 간격 / 이탈 판정 — 잠정, 사건 A 플레이테스트(W4) 후 조정
+    heartbeat-interval: 5s
+    heartbeat-timeout: 15s
+    # 이탈 감지 스케줄러 점검 주기 (하트비트 미수신 세션 일시정지) — 잠정
+    disconnect-check-interval: 5s
+    # 채점 재시도 최소 간격 — 잠정, 사건 A 플레이테스트(W4) 후 조정
+    grading-retry-min-interval: 10s
+    # 지목 판정 규칙
+    grading:
+      # 핵심 요소마다 충족(MET) 항목이 ceil(항목 수 × 이 값) 이상이어야 정답 (0 초과 1 이하) — 잠정
+      element-pass-ratio: 0.5
+
+  note:
+    # 개인 노트 최대 글자 수 (UTF-16 코드 단위) — 잠정, 사건 A 플레이테스트(W4) 후 조정
+    max-length: 5000
+
+  npc:
+    # NPC 프롬프트에 넣는 대화 이력의 최대 메시지 수(질문·답변 각각 1개, 최근 것부터) — 잠정, 사건 A 플레이테스트(W4) 후 조정
+    history-message-limit: 30
+
+  hint:
+    # 힌트 프롬프트에 넣는 NPC별 대화 원문의 최대 메시지 수(질문·진술 각각 1개, 최근 것부터) — 잠정, INT-3·W4 플레이테스트 후 조정
+    npc-message-limit: 20
+    # 힌트 프롬프트에 넣는 이전 힌트(질문·답변 쌍)의 최대 개수(최근 것부터) — 잠정, INT-3·W4 플레이테스트 후 조정
+    history-limit: 10
+
+  llm:
+    # LLM 호출 제공자: fake(기본값, 실제 API를 호출하지 않고 고정 문장을 돌려줌) / claude(실제 Claude API 호출).
+    # 기본은 fake이며, 실제 호출(비용 발생)은 저장소 소유자가 환경 변수 SHELVED_LLM_PROVIDER=claude로 지정할 때만 한다.
+    provider: ${SHELVED_LLM_PROVIDER:fake}
+    # 비밀 값과 모델명은 환경 변수로만 주입한다. provider=fake면 비어 있어도 기동되고, provider=claude면 비어 있을 때 기동에 실패한다.
+    api-key: ${CLAUDE_API_KEY:}
+    # 본 응답용 모델 (NPC 대화·힌트·채점·사건 제작)
+    model: ${CLAUDE_MODEL:}
+    # 직접적인 정답 요구 차단 판정용 작은 모델 (QUESTION_FILTER)
+    filter-model: ${CLAUDE_FILTER_MODEL:}
+    # 게임플레이 AI 호출 시간 제한 — 잠정, 사건 A 플레이테스트(W4) 후 조정
+    game-timeout: 60s
+    # 관리자 제작 채팅 시간 제한 — 잠정, W5 실측 후 조정
+    casebuilder-chat-timeout: 300s
+    # PROCESSING 요청 복구 기준 = 각 시간 제한 + 이 값 — 잠정
+    processing-recovery-margin: 60s
+    # 오래된 PROCESSING 요청을 실패로 정리하는 점검 주기 — 잠정
+    processing-recovery-interval: 30s
+    # 호출 1회의 입력 토큰 상한. 넘으면 잘라 보내지 않고 LLM_INPUT_TOO_LARGE — 잠정, W5 실측 후 확정
+    max-input-tokens: 150000
+    # 호출 1회의 출력 토큰 상한 — 잠정, W5 실측 후 확정
+    max-output-tokens: 8192
+    # 지목 채점 호출 (모델은 본 응답 모델 model을 쓴다) — 모두 잠정, R3(INT-4) 지연·품질 실측 후 조정
+    grading:
+      # 생각: model-default(본 응답과 같이 모델 기본값) / adaptive / disabled(Opus 5.5·Sonnet 5.5에서는 400)
+      thinking: model-default
+      # effort: 비우면 모델 기본값 (low / medium / high / xhigh / max)
+      effort:
+      # 채점 호출 1회의 최대 출력 토큰(생각 포함). 위 max-output-tokens를 넘으면 그 값으로 줄어든다
+      max-output-tokens: 8192
+      # 피드백 글자 수 상한. 넘으면 채점 실패(형식 오류)
+      feedback-max-length: 1500
+
+  casebuilder:
+    # 원문(.txt) 업로드 크기 한도 — 잠정, W5 실측 후 확정
+    source-text-max-size: 5MB
+    # 표지 이미지 크기 한도 — 잠정
+    cover-image-max-size: 5MB
+    # 표지 이미지 저장 경로 (서버 로컬 디스크, 실행 위치 기준 상대 경로 가능)
+    cover-image-dir: ./data/cover-images
+
+  jwt:
+    # 액세스 토큰 서명 키. 환경 변수로만 주입하며, 없거나 32바이트 미만이면 서버가 기동하지 않는다
+    secret-key: ${JWT_SECRET_KEY:}
+    access-token-ttl: 1h
+    refresh-token-ttl: 14d
+
+  google:
+    # Google ID 토큰의 대상(aud) 검증용 OAuth 클라이언트 ID. 비어 있으면 기동은 되고 로그인 요청만 GOOGLE_TOKEN_INVALID로 실패한다
+    client-id: ${GOOGLE_CLIENT_ID:}
+
+  cors:
+    # 브라우저에서 API를 호출할 수 있는 출처. 여러 개면 쉼표로 구분 (환경 변수 SHELVED_CORS_ALLOWED_ORIGINS로 덮어쓸 수 있다)
+    allowed-origins: http://localhost:5173
+
+  assets:
+    # 프론트엔드 정적 에셋 폴더. 맵·스프라이트 검증에 사용 (docs/api/admin-casebuilder.md 맵·좌표)
+    base-path: ../frontend/public/assets
+
+logging:
+  level:
+    # SQL 바인딩 값(토큰 해시·원문·노트 등)이 로그에 남지 않도록 고정 (common.md 비밀 값 및 로그 관리)
+    org.hibernate.orm.jdbc.bind: OFF
+    org.hibernate.orm.jdbc.extract: OFF
+    # JDBC 오류(SQL 상태·DB 오류 상세)를 따로 출력하는 Hibernate 로거. 처리되지 않은 예외는 GlobalExceptionHandler가 ERROR로 남긴다
+    org.hibernate.orm.jdbc.error: OFF
+    # HTTP 클라이언트 요청·응답 본문·헤더(API 키) 로그 차단 (W3 Claude API 연동 대비)
+    org.apache.hc.client5.http.wire: OFF
+    org.apache.hc.client5.http.headers: OFF
+    # 요청·응답 본문을 남기는 디버그 로그를 켜지 않는다
+    org.springframework.web: INFO
+
+---
+# 로컬·시연 DB 접속 정보. 테스트 프로필은 Testcontainers가 접속 정보를 주입한다.
+spring:
+  config:
+    activate:
+      on-profile: local | demo
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}

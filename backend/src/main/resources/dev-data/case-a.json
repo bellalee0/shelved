@@ -1,0 +1,1434 @@
+{
+  "schemaVersion": 1,
+  "coverImagePath": "covers/case-a.webp",
+  "card": {
+    "displayTitle": "새벽 세 시의 비명",
+    "difficulty": "EASY",
+    "keywordTags": [
+      "밀실",
+      "의문의 목소리",
+      "파리"
+    ]
+  },
+  "source": {
+    "novelTitle": "The Murders in the Rue Morgue",
+    "novelAuthor": "Edgar Allan Poe",
+    "novelIntro": "1841년에 발표된 에드거 앨런 포의 단편 소설로, 흔히 근대 추리소설의 출발점으로 꼽힙니다. 탐정 오귀스트 뒤팽이 처음 등장하며, 안에서 잠긴 방이라는 수수께끼를 관찰과 추론으로 푸는 이야기입니다. 이후 수많은 밀실 미스터리와 명탐정 캐릭터의 원형이 되었습니다.",
+    "coverImagePath": "covers/source-a.webp"
+  },
+  "briefing": {
+    "introduction": "새벽 세 시경, 파리 생로슈 구역의 한 건물 4층에서 끔찍한 비명이 터져 나왔다. 이웃들이 대문을 부수고 올라가 보니 4층 뒷방은 안쪽에서 문이 잠겨 있었고, 방 안에는 목이 졸린 채 굴뚝에 거꾸로 처박힌 딸의 시신이 있었다. 어머니는 건물 뒤뜰에서 목이 거의 잘린 채 발견되었다. 경찰은 단서를 찾지 못한 채 은행 점원 르 봉을 체포했다.",
+    "investigationGoal": "범인과 범행 방법을 밝혀라.",
+    "backgroundKnowledge": "1800년대 파리. 피해자는 두 모녀로, 조용히 살며 하인도 두지 않았다. 사건 사흘 전 어머니가 은행에서 큰돈을 찾아 갔다. 현장은 4층 뒷방으로, 방문은 안쪽에서 잠겨 있었고 창문 두 개도 안에서 잠긴 채였다. 이웃들은 서로 다투는 듯한 두 목소리를 들었다. 굵은 목소리는 프랑스인의 것으로 들렸지만, 날카로운 목소리의 정체는 알 수 없었다. 건물 뒤편에는 피뢰침이 서 있다."
+  },
+  "suspects": [
+    {
+      "key": "sus-1",
+      "entityId": null,
+      "name": "이름 모를 사내",
+      "role": "파리에 사는 프랑스인 선원. 보르네오에서 데려온 오랑우탄을 집에 몰래 가둬 길렀다. 사건 당일 새벽 오랑우탄을 놓쳐 뒤쫓다가 현장을 목격했다",
+      "publicIntro": "이 구역 주변에서 모습을 보이는 파리 시민이다.",
+      "canConverse": true,
+      "isCulprit": false,
+      "spriteKey": "npc-workman-01",
+      "persona": {
+        "speechStyle": "거칠고 투박한 파리 억양으로 짧게 말한다. 겁을 먹으면 말수가 줄고 시선을 피한다",
+        "knownFacts": [
+          {
+            "text": "인도양 군도로 항해를 다녀왔고, 보르네오에서 동료와 함께 오랑우탄을 붙잡아 왔다",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "He had lately made a voyage to the Indian Archipelago."
+              }
+            ]
+          },
+          {
+            "text": "오랑우탄을 팔 생각으로 이웃의 눈을 피해 집에 몰래 가둬 길렀다",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "he kept it carefully secluded"
+              }
+            ]
+          },
+          {
+            "text": "오랑우탄은 채찍을 무서워해서, 사나울 때도 채찍으로 달랠 수 있었다",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "He had been accustomed, however, to quiet the creature, even in its fiercest moods, by the use of a whip"
+              }
+            ]
+          },
+          {
+            "text": "그날 새벽 오랑우탄이 면도칼을 든 채 달아나 거리를 뛰어다녔고, 자신은 그것을 쫓아갔다",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "The Frenchman followed in despair"
+              }
+            ]
+          },
+          {
+            "text": "피뢰침을 타고 올라가 4층 방 안을 들여다보았고, 끔찍한 광경에 거의 떨어질 뻔했다",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "At this glimpse he nearly fell from his hold through excess of horror."
+              }
+            ]
+          },
+          {
+            "text": "겁에 질려 피뢰침을 타고 내려와 곧장 집으로 도망쳤다",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "hurried at once home—dreading the consequences of the butchery"
+              }
+            ]
+          },
+          {
+            "text": "오랑우탄이 방 안에서 노부인의 머리채를 잡고 면도하는 시늉으로 면도칼을 얼굴 가까이 휘둘렀다.",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "flourishing the razor about her face, in imitation of the motions of a barber"
+              }
+            ]
+          },
+          {
+            "text": "노부인이 비명을 지르며 발버둥 치자 오랑우탄이 화가 나서 한 번에 팔을 휘둘러 노부인의 목을 베어 머리가 몸에서 거의 떨어질 정도였다.",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "With one determined sweep of its muscular arm it nearly severed her head from her body."
+              }
+            ]
+          },
+          {
+            "text": "피를 본 오랑우탄이 날뛰며 기절해 있던 딸에게 달려들어 목을 움켜쥔 채 숨질 때까지 놓지 않았다.",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "it flew upon the body of the girl, and imbedded its fearful talons in her throat, retaining its grasp until she expired."
+              }
+            ]
+          },
+          {
+            "text": "오랑우탄이 창밖에서 들여다보는 주인의 얼굴을 보고 겁에 질렸다.",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "Its wandering and wild glances fell at this moment upon the head of the bed, over which the face of its master, rigid with horror, was just discernible."
+              }
+            ]
+          },
+          {
+            "text": "겁에 질린 오랑우탄이 가구를 부수며 날뛰다가 딸의 시신을 굴뚝에 밀어 넣고 노부인의 시신은 창밖으로 던졌다.",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "it seized first the corpse of the daughter, and thrust it up the chimney, as it was found; then that of the old lady, which it immediately hurled through the window headlong."
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "경찰이 현장에서 무엇을 조사했고 누구를 체포했는지 모른다",
+            "sourceRefs": []
+          },
+          {
+            "text": "목격자들이 계단에서 들은 목소리가 각각 어느 나라 말처럼 들렸다고 증언했는지 모른다",
+            "sourceRefs": []
+          },
+          {
+            "text": "오랑우탄이 창을 어떻게 닫고 빠져나갔는지 모른다",
+            "sourceRefs": []
+          },
+          {
+            "text": "누군가 자신을 의심하거나 추적하고 있는지 모른다",
+            "sourceRefs": []
+          },
+          {
+            "text": "르 봉이라는 사람이 이 사건으로 체포되어 갇혀 있다는 사실을 알지 못한다.",
+            "sourceRefs": []
+          }
+        ],
+        "statements": [
+          {
+            "text": "최근 항해를 다녀온 선원이라고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "He had lately made a voyage to the Indian Archipelago."
+              }
+            ]
+          },
+          {
+            "text": "그날 밤 동료 선원들과 어울려 놀다가 새벽에 집에 돌아왔다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "Returning home from some sailors’ frolic the night, or rather in the morning of the murder"
+              }
+            ]
+          },
+          {
+            "text": "이 사건은 자신과 상관없는 일이라며 말려들고 싶지 않다고 말한다.",
+            "sourceRefs": []
+          }
+        ],
+        "hiddenFacts": [
+          {
+            "text": "그 오랑우탄이 자기 소유라는 것",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "His ultimate design was to sell it."
+              }
+            ]
+          },
+          {
+            "text": "사건 직전까지 오랑우탄을 쫓아 현장 뒤편 피뢰침까지 갔고, 살인 장면을 직접 보았다는 것",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "At this glimpse he nearly fell from his hold through excess of horror."
+              }
+            ]
+          },
+          {
+            "text": "면도칼을 든 채 달아난 오랑우탄을 쫓아 새벽 거리를 달렸다.",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "Razor in hand, and fully lathered, it was sitting before a looking-glass"
+              }
+            ]
+          },
+          {
+            "text": "창밖에서 모녀가 해를 입는 것을 보고도 아무에게도 알리지 않고 집으로 달아났다.",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "hurried at once home—dreading the consequences of the butchery"
+              }
+            ]
+          }
+        ],
+        "lies": [],
+        "silenceTopics": [
+          {
+            "text": "집에서 기르던 동물의 존재와 그 행방",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "he kept it carefully secluded"
+              }
+            ]
+          }
+        ],
+        "pressureResponse": "처음에는 겁을 먹고 말을 아끼거나 돌려 말한다. 결백을 인정받고 무고한 사람이 갇혀 있음을 알게 되면 자신이 목격한 경위를 숨김없이 진술한다.",
+        "statementChanges": [
+          {
+            "condition": "플레이어가 선원을 해칠 뜻이 없음을 밝히고, 무고한 사람이 구금되어 있다고 알려 줄 때",
+            "change": "오랑우탄이 자기 소유임을 인정하고, 그날 새벽 쫓아가 본 일을 모두 진술한다",
+            "sourceRefs": [
+              {
+                "location": "마지막 부분, 선원의 진술 요약",
+                "quote": "I will tell you all I know about this affair"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "sus-2",
+      "entityId": null,
+      "name": "아돌프 르 봉",
+      "role": "은행가 미뇨의 은행 점원. 사건 사흘 전 피해자의 돈을 집까지 들어다 주었고, 지금은 아무 증거도 없이 체포되어 갇혀 있다",
+      "publicIntro": "피해자 모녀와 거래하던 은행의 점원이다.",
+      "canConverse": true,
+      "isCulprit": false,
+      "spriteKey": "npc-young-man-01",
+      "persona": {
+        "speechStyle": "예의 바르고 차분하게 말하지만, 체포된 억울함이 말끝에 묻어난다",
+        "knownFacts": [
+          {
+            "text": "사건 사흘 전 정오쯤 레스파네 부인을 따라 집까지 가서 금화 4000프랑을 전달했다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 르 봉 증언",
+                "quote": "Upon the door being opened, Mademoiselle L. appeared and took from his hands one of the bags, while the old lady relieved him of the other."
+              }
+            ]
+          },
+          {
+            "text": "돈 가방을 넘기고 인사한 뒤 곧바로 돌아갔다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 르 봉 증언",
+                "quote": "He then bowed and departed."
+              }
+            ]
+          },
+          {
+            "text": "그 골목은 한적한 뒷길이다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 르 봉 증언",
+                "quote": "It is a by-street—very lonely."
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "범인이 누구인지, 새벽에 현장에서 무슨 일이 있었는지 모른다",
+            "sourceRefs": []
+          },
+          {
+            "text": "계단에서 들린 목소리들의 정체를 모른다",
+            "sourceRefs": []
+          },
+          {
+            "text": "자신이 체포된 뒤 수사가 어떻게 진행됐는지 모른다",
+            "sourceRefs": []
+          }
+        ],
+        "statements": [
+          {
+            "text": "집 앞에서 돈을 건넨 것이 마지막이었고, 그 뒤 모녀를 보지 못했다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 르 봉 증언",
+                "quote": "Did not see any person in the street at the time."
+              }
+            ]
+          },
+          {
+            "text": "사건 사흘 전 정오쯤 노부인을 따라 집까지 가서 금화를 전달했다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 르 봉 증언",
+                "quote": "about noon, he accompanied"
+              }
+            ]
+          },
+          {
+            "text": "금화 4000프랑은 두 자루에 담겨 있었고, 모녀가 각각 한 자루씩 받았다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 르 봉 증언",
+                "quote": "with the 4000 francs, put up in two bags."
+              }
+            ]
+          },
+          {
+            "text": "자신은 아무 죄가 없는데 증거 없이 체포되었다고 호소한다.",
+            "sourceRefs": [
+              {
+                "location": "Gazette 저녁판 후기",
+                "quote": "although nothing appeared to criminate him, beyond the facts already detailed"
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [],
+        "lies": [],
+        "silenceTopics": [],
+        "pressureResponse": "의심을 받으면 결백을 호소하며 아는 것을 차분히 되풀이한다",
+        "statementChanges": []
+      }
+    },
+    {
+      "key": "sus-3",
+      "entityId": null,
+      "name": "이지도르 뮈제",
+      "role": "현장에 가장 먼저 출동한 경찰관(헌병). 대문을 열고 계단에서 두 목소리를 들었다",
+      "publicIntro": "이 구역을 담당하는 경찰관이다.",
+      "canConverse": true,
+      "isCulprit": false,
+      "spriteKey": "npc-gentleman-01",
+      "persona": {
+        "speechStyle": "공무원답게 사실만 또박또박 보고하듯 말한다",
+        "knownFacts": [
+          {
+            "text": "새벽 세 시경 호출을 받고 갔을 때 대문 앞에 이삼십 명이 모여 있었다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뮈제 증언",
+                "quote": "found some twenty or thirty persons at the gateway, endeavoring to gain admittance."
+              }
+            ]
+          },
+          {
+            "text": "대문은 총검으로 열었고, 쇠지레는 쓰지 않았다. 대문은 접이식이라 쉽게 열렸다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뮈제 증언",
+                "quote": "Forced it open, at length, with a bayonet—not with a crowbar."
+              }
+            ]
+          },
+          {
+            "text": "첫 층계참에서 굵은 목소리와 훨씬 날카로운 낯선 목소리가 다투는 것을 들었다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뮈제 증언",
+                "quote": "heard two voices in loud and angry contention—the one a gruff voice, the other much shriller—a very strange voice."
+              }
+            ]
+          },
+          {
+            "text": "굵은 목소리는 프랑스인의 것이었다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뮈제 증언",
+                "quote": "Could distinguish some words of the former, which was that of a Frenchman."
+              }
+            ]
+          },
+          {
+            "text": "날카로운 목소리는 외국인의 것이었고, 스페인어처럼 들렸지만 남자인지 여자인지는 확신하지 못했다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뮈제 증언",
+                "quote": "The shrill voice was that of a foreigner."
+              }
+            ]
+          },
+          {
+            "text": "굵은 목소리가 프랑스어로 'sacré'와 'diable'이라고 외치는 것을 알아들었다.",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뮈제 증언",
+                "quote": "Could distinguish the words ‘sacré’ and ‘diable.’"
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "범인이 누구인지, 어떻게 방을 빠져나갔는지 모른다",
+            "sourceRefs": []
+          },
+          {
+            "text": "다른 증인들이 날카로운 목소리를 어느 나라 말로 들었는지 상세히 모른다",
+            "sourceRefs": []
+          },
+          {
+            "text": "날카로운 목소리가 남자의 것인지 여자의 것인지 확신하지 못하고, 그 목소리의 단어와 뜻도 알아듣지 못했다.",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뮈제 증언",
+                "quote": "Could not be sure whether it was the voice of a man or of a woman."
+              }
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "text": "비명은 대문이 열릴 때까지 이어지다가 갑자기 멎었고, 괴로움에 찬 길게 늘어진 소리였다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뮈제 증언",
+                "quote": "The shrieks were continued until the gate was forced—and then suddenly ceased."
+              }
+            ]
+          },
+          {
+            "text": "4층 뒷방 문은 안쪽에서 열쇠가 꽂힌 채 잠겨 있어 부수고 열었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "Gazette 1일차 기사, 현장 묘사",
+                "quote": "being found locked, with the key inside, was forced open"
+              }
+            ]
+          },
+          {
+            "text": "두 번째 층계참에 오르자 다투는 소리가 멎고 사방이 조용했다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "Gazette 1일차 기사, 현장 묘사",
+                "quote": "As the second landing was reached, these sounds, also, had ceased and everything remained perfectly quiet."
+              }
+            ]
+          },
+          {
+            "text": "현장과 시신의 상태는 신문에 보도된 그대로라고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뮈제 증언",
+                "quote": "The state of the room and of the bodies was described by this witness as we described them yesterday."
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [],
+        "lies": [],
+        "silenceTopics": [],
+        "pressureResponse": "모르는 것은 모른다고 답하고, 수사 중인 사항은 말을 아낀다",
+        "statementChanges": []
+      }
+    },
+    {
+      "key": "sus-4",
+      "entityId": null,
+      "name": "앙리 뒤발",
+      "role": "이웃의 은세공사. 현장에 처음 들어간 일행 중 한 명이며 두 모녀와 자주 말을 나눈 사이다",
+      "publicIntro": "같은 동네에 사는 은세공사이다.",
+      "canConverse": true,
+      "isCulprit": false,
+      "spriteKey": "npc-old-man-01",
+      "persona": {
+        "speechStyle": "점잖고 신중하게 말하며, 확실하지 않은 것은 단정하지 않는다",
+        "knownFacts": [
+          {
+            "text": "처음 들어간 일행의 한 명이었고, 문을 다시 닫아 몰려드는 군중을 막았다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤발 증언",
+                "quote": "As soon as they forced an entrance, they reclosed the door, to keep out the crowd"
+              }
+            ]
+          },
+          {
+            "text": "피해자 모녀를 알고 있고 자주 대화를 나눴다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤발 증언",
+                "quote": "Had conversed with both frequently."
+              }
+            ]
+          },
+          {
+            "text": "날카로운 목소리는 이탈리아인의 것 같았다고 생각한다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤발 증언",
+                "quote": "The shrill voice, this witness thinks, was that of an Italian."
+              }
+            ]
+          },
+          {
+            "text": "프랑스어는 분명히 아니었다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤발 증언",
+                "quote": "Was certain it was not French."
+              }
+            ]
+          },
+          {
+            "text": "그 목소리는 죽은 두 사람의 것이 아니었다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤발 증언",
+                "quote": "Was sure that the shrill voice was not that of either of the deceased."
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "이탈리아어를 모르기 때문에 목소리가 한 말의 내용을 알지 못한다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤발 증언",
+                "quote": "Was not acquainted with the Italian language."
+              }
+            ]
+          },
+          {
+            "text": "범인의 정체와 범행 방법을 모른다",
+            "sourceRefs": []
+          },
+          {
+            "text": "날카로운 목소리가 남자의 것인지 여자의 것인지 확신하지 못한다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤발 증언",
+                "quote": "Could not be sure that it was a man’s voice."
+              }
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "text": "자신은 목소리를 말투(억양)로 이탈리아인이라 판단했을 뿐 단어는 알아듣지 못했다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤발 증언",
+                "quote": "but was convinced by the intonation that the speaker was an Italian."
+              }
+            ]
+          },
+          {
+            "text": "뮈제 헌병의 진술이 대체로 맞다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤발 증언",
+                "quote": "Corroborates the testimony of Musèt in general."
+              }
+            ]
+          },
+          {
+            "text": "피해자 모녀를 평소 잘 알아서, 날카로운 목소리가 두 사람의 것이 아니라고 단언한다.",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤발 증언",
+                "quote": "Knew Madame L. and her daughter."
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [],
+        "lies": [],
+        "silenceTopics": [],
+        "pressureResponse": "모르는 것은 모른다고 답하며, 추측과 사실을 구분해서 말한다",
+        "statementChanges": []
+      }
+    },
+    {
+      "key": "sus-5",
+      "entityId": null,
+      "name": "윌리엄 버드",
+      "role": "파리에 온 지 2년 된 영국인 재단사. 현장에 일찍 올라간 일행 중 한 명이다",
+      "publicIntro": "파리에 머무는 영국인 재단사이다.",
+      "canConverse": true,
+      "isCulprit": false,
+      "spriteKey": "npc-young-man-01",
+      "persona": {
+        "speechStyle": "프랑스어가 서툴러 간결하게 말하고, 자기가 확실히 들은 것만 이야기한다",
+        "knownFacts": [
+          {
+            "text": "영국인이며 파리에서 산 지 2년이 되었다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 버드 증언",
+                "quote": "Is an Englishman. Has lived in Paris two years."
+              }
+            ]
+          },
+          {
+            "text": "계단을 일찍 올라가며 다투는 두 목소리를 들었고, 굵은 목소리는 프랑스인의 것이었다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 버드 증언",
+                "quote": "Heard the voices in contention. The gruff voice was that of a Frenchman."
+              }
+            ]
+          },
+          {
+            "text": "그때 여러 사람이 몸싸움하는 듯한 긁고 끌리는 소리가 났다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 버드 증언",
+                "quote": "There was a sound at the moment as if of several persons struggling—a scraping and scuffling sound."
+              }
+            ]
+          },
+          {
+            "text": "날카로운 목소리는 굵은 목소리보다 훨씬 컸고, 영국인의 목소리는 아니었으며 독일인 같았다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 버드 증언",
+                "quote": "The shrill voice was very loud—louder than the gruff one."
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "독일어를 모르므로 그 목소리가 한 말의 뜻을 알지 못한다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 버드 증언",
+                "quote": "Does not understand German."
+              }
+            ]
+          },
+          {
+            "text": "목소리의 주인이 남자인지 여자인지 확신하지 못한다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 버드 증언",
+                "quote": "Might have been a woman’s voice."
+              }
+            ]
+          },
+          {
+            "text": "범인의 정체와 범행 방법을 모른다",
+            "sourceRefs": []
+          }
+        ],
+        "statements": [
+          {
+            "text": "날카로운 목소리는 독일인의 것 같았다고 판단하지만 확신은 없다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 버드 증언",
+                "quote": "Appeared to be that of a German."
+              }
+            ]
+          },
+          {
+            "text": "굵은 목소리가 프랑스어로 몇 마디 했지만 전부는 기억나지 않는다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 버드 증언",
+                "quote": "Could make out several words, but cannot now remember all."
+              }
+            ]
+          },
+          {
+            "text": "날카로운 목소리는 영국인의 것이 아니라고 확신한다.",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 버드 증언",
+                "quote": "Is sure that it was not the voice of an Englishman."
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [],
+        "lies": [],
+        "silenceTopics": [],
+        "pressureResponse": "모르는 것은 모른다고 솔직하게 답한다",
+        "statementChanges": []
+      }
+    },
+    {
+      "key": "sus-6",
+      "entityId": null,
+      "name": "폴 뒤마",
+      "role": "동틀 무렵 시신을 살핀 의사",
+      "publicIntro": "파리에서 일하는 의사이다.",
+      "canConverse": true,
+      "isCulprit": false,
+      "spriteKey": "npc-gentleman-01",
+      "persona": {
+        "speechStyle": "의학 용어를 섞어 건조하고 정확하게 말한다",
+        "knownFacts": [
+          {
+            "text": "딸의 시신은 멍과 긁힌 상처투성이였고, 굴뚝에 밀어 넣어진 탓에 생긴 상처가 상당하다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤마 증언",
+                "quote": "The corpse of the young lady was much bruised and excoriated."
+              }
+            ]
+          },
+          {
+            "text": "딸의 목에는 턱 밑의 깊은 긁힘과 손가락으로 눌린 자국이 있었다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤마 증언",
+                "quote": "There were several deep scratches just below the chin, together with a series of livid spots which were evidently the impression of fingers."
+              }
+            ]
+          },
+          {
+            "text": "명치에는 무릎으로 누른 듯한 큰 멍이 있었다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤마 증언",
+                "quote": "A large bruise was discovered upon the pit of the stomach, produced, apparently, by the pressure of a knee."
+              }
+            ]
+          },
+          {
+            "text": "어머니의 몸은 뼈가 여러 곳 부서질 만큼 처참했고, 매우 힘센 남자가 둔중한 도구를 휘둘러야 가능한 상처였으며 여자의 힘으로는 불가능하다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤마 증언",
+                "quote": "No woman could have inflicted the blows with any weapon."
+              }
+            ]
+          },
+          {
+            "text": "어머니의 목은 매우 날카로운 도구, 아마도 면도칼로 베어졌다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤마 증언",
+                "quote": "The throat had evidently been cut with some very sharp instrument—probably with a razor."
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "범인이 누구이며 사람이 아닐 가능성은 생각해 본 적이 없어 모른다",
+            "sourceRefs": []
+          },
+          {
+            "text": "어머니의 상처가 구체적으로 어떤 도구로 생겼는지 단정하지 못한다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤마 증언",
+                "quote": "It was not possible to say how the injuries had been inflicted."
+              }
+            ]
+          },
+          {
+            "text": "범인이 방을 어떻게 드나들었는지 모른다",
+            "sourceRefs": []
+          }
+        ],
+        "statements": [
+          {
+            "text": "딸은 한 명 또는 여러 명의 알 수 없는 사람에게 목이 졸려 숨졌다고 본다",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤마 증언",
+                "quote": "throttled to death by some person or persons unknown"
+              }
+            ]
+          },
+          {
+            "text": "동틀 무렵 불려 가 두 시신을 살폈다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤마 증언",
+                "quote": "called to view the bodies about day-break"
+              }
+            ]
+          },
+          {
+            "text": "딸의 얼굴은 심하게 변색되고 혀가 일부 물려 있었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤마 증언",
+                "quote": "The tongue had been partially bitten through."
+              }
+            ]
+          },
+          {
+            "text": "어머니의 머리는 몸에서 완전히 떨어져 심하게 부서져 있었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "Gazette 2일차 기사, 뒤마 증언",
+                "quote": "The head of the deceased, when seen by witness, was entirely separated from the body, and was also greatly shattered."
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [],
+        "lies": [],
+        "silenceTopics": [],
+        "pressureResponse": "의학적으로 확인한 사실만 답하고, 추측은 하지 않겠다고 선을 긋는다",
+        "statementChanges": []
+      }
+    },
+    {
+      "key": "sus-7",
+      "entityId": null,
+      "name": "오덴하이머",
+      "role": "암스테르담 출신의 식당 주인. 사건 당시 집 앞을 지나가다 비명을 들었다",
+      "publicIntro": "암스테르담 출신의 식당 주인이다.",
+      "canConverse": false,
+      "isCulprit": false,
+      "spriteKey": null,
+      "persona": null
+    },
+    {
+      "key": "sus-8",
+      "entityId": null,
+      "name": "알폰소 가르시오",
+      "role": "모르그 가에 사는 스페인 출신 장의사",
+      "publicIntro": "모르그 가에 사는 스페인 출신 장의사이다.",
+      "canConverse": false,
+      "isCulprit": false,
+      "spriteKey": null,
+      "persona": null
+    },
+    {
+      "key": "sus-9",
+      "entityId": null,
+      "name": "알베르토 몬타니",
+      "role": "이탈리아 출신 과자 장수. 계단을 일찍 오른 일행 중 한 명",
+      "publicIntro": "이탈리아 출신 과자 장수이다.",
+      "canConverse": false,
+      "isCulprit": false,
+      "spriteKey": null,
+      "persona": null
+    },
+    {
+      "key": "sus-10",
+      "entityId": null,
+      "name": "쥘 미뇨",
+      "role": "피해자가 예금하던 미뇨 은행의 노(老) 은행가",
+      "publicIntro": "피해자가 예금하던 은행의 은행가이다.",
+      "canConverse": false,
+      "isCulprit": false,
+      "spriteKey": null,
+      "persona": null
+    },
+    {
+      "key": "sus-11",
+      "entityId": null,
+      "name": "정체불명의 존재",
+      "role": "선원이 보르네오에서 데려와 기르던 대형 유인원(오랑우탄). 사건의 직접 가해자",
+      "publicIntro": "신원이 알려지지 않았다.",
+      "canConverse": false,
+      "isCulprit": true,
+      "spriteKey": null,
+      "persona": null
+    }
+  ],
+  "evidences": [
+    {
+      "key": "evi-1",
+      "entityId": null,
+      "name": "피 묻은 면도칼",
+      "description": "4층 뒷방 의자 위에 놓여 있던 면도칼. 칼날에 피가 흥건히 묻어 있다.",
+      "sourceRefs": [
+        {
+          "location": "Gazette 1일차 기사, 현장 묘사",
+          "quote": "On a chair lay a razor, besmeared with blood."
+        }
+      ]
+    },
+    {
+      "key": "evi-2",
+      "entityId": null,
+      "name": "움켜쥔 털 뭉치",
+      "description": "숨진 노부인의 굳게 쥔 손가락 사이에서 빼낸 누르스름한 갈색 털 한 줌. 굵고 뻣뻣하며 사람의 머리카락과는 느낌이 다르다.",
+      "sourceRefs": [
+        {
+          "location": "뒤팽의 설명, 털 뭉치 장면",
+          "quote": "this hair is most unusual—this is no human hair."
+        }
+      ]
+    },
+    {
+      "key": "evi-3",
+      "entityId": null,
+      "name": "목에 남은 손가락 자국",
+      "description": "딸의 목에 깊이 박힌 손가락 자국을 종이에 옮겨 그린 스케치. 각 손가락이 한번 쥔 뒤 미끄러진 흔적 없이 단단히 파고들었다. 자국에 사람의 손가락을 맞춰 보려 하지만 길이와 간격이 맞지 않는다.",
+      "sourceRefs": [
+        {
+          "location": "뒤팽의 설명, 손가락 자국 스케치 장면",
+          "quote": "this drawing gives the idea of a firm and fixed hold."
+        }
+      ]
+    },
+    {
+      "key": "evi-4",
+      "entityId": null,
+      "name": "뒤쪽 창과 부러진 못",
+      "description": "침대 머리 쪽 뒷창. 안쪽에서 잠겨 있고 창틀에 못이 박혀 있는 것처럼 보이지만, 손을 대 보면 못 머리가 떨어져 나온다. 부러진 자리는 녹이 슬어 오래되어 보이며, 창틀 어딘가에 숨은 용수철이 있다.",
+      "sourceRefs": [
+        {
+          "location": "뒤팽의 설명, 창과 못 장면",
+          "quote": "The fracture was an old one (for its edges were incrusted with rust)"
+        }
+      ]
+    },
+    {
+      "key": "evi-5",
+      "entityId": null,
+      "name": "기름때 묻은 리본",
+      "description": "건물 뒤편 피뢰침 아래에서 주운 낡은 리본. 기름때가 절었고, 선원들이 땋은 머리를 묶을 때 쓰는 특이한 매듭으로 묶여 있다. 피해자 모녀의 것은 아니다.",
+      "sourceRefs": [
+        {
+          "location": "뒤팽의 설명, 리본 장면",
+          "quote": "I picked the ribbon up at the foot of the lightning-rod."
+        }
+      ]
+    },
+    {
+      "key": "evi-6",
+      "entityId": null,
+      "name": "뒤편의 피뢰침과 덧문",
+      "description": "4층 뒷창 가까이 서 있는 피뢰침. 창 옆의 격자 덧문은 활짝 젖히면 피뢰침 가까이까지 닿는다. 보통 사람이 건너뛰기에는 매우 위험하고 아찔한 거리다.",
+      "sourceRefs": [
+        {
+          "location": "뒤팽의 설명, 피뢰침과 덧문 장면",
+          "quote": "About five feet and a half from the casement in question there runs a lightning-rod."
+        }
+      ]
+    },
+    {
+      "key": "evi-7",
+      "entityId": null,
+      "name": "바닥의 금화 가방",
+      "description": "방 바닥에 그대로 놓여 있던 금화 자루 두 개. 사흘 전 은행에서 찾은 돈으로, 4천 프랑 가까이가 손대지 않은 채 남아 있다.",
+      "sourceRefs": [
+        {
+          "location": "Gazette 1일차 기사, 현장 묘사",
+          "quote": "two bags, containing nearly four thousand francs in gold."
+        }
+      ]
+    }
+  ],
+  "trick": {
+    "summary": "범인은 사람이 아니라 선원이 몰래 기르던 오랑우탄이다. 오랑우탄이 주인의 집에서 달아나 피뢰침과 덧문을 타고 4층 뒷창으로 들어가 두 모녀를 해쳤고, 창은 용수철로 저절로 잠겨 안에서 잠긴 방처럼 보였다.",
+    "elements": [
+      {
+        "key": "trk-1",
+        "entityId": null,
+        "orderIndex": 1,
+        "description": "사건을 일으킨 존재는 사람이 아니라 보르네오산 오랑우탄(대형 유인원)이다.",
+        "rubric": {
+          "items": [
+            {
+              "itemId": "trk-1-i1",
+              "label": "행위자",
+              "criterion": "직접 두 모녀를 해친 존재가 사람이 아니라 오랑우탄(대형 유인원)임을 밝힘",
+              "acceptExamples": [
+                "오랑우탄",
+                "커다란 유인원",
+                "원숭이 종류의 큰 동물"
+              ],
+              "rejectExamples": [
+                "미친 사람이 저질렀다",
+                "힘센 강도의 소행이다",
+                "외국인 남자가 범인이다"
+              ]
+            },
+            {
+              "itemId": "trk-1-i2",
+              "label": "근거",
+              "criterion": "사람의 것이 아닌 털, 사람 손과 맞지 않는 손가락 자국, 사람의 힘을 넘는 괴력·민첩함, 말이 아닌 목소리 중 하나 이상을 근거로 듦",
+              "acceptExamples": [
+                "손에 쥔 털이 사람 머리카락이 아니다",
+                "목의 손가락 자국이 사람 손에 맞지 않는다",
+                "증인들이 아무도 그 목소리를 알아듣지 못했다"
+              ],
+              "rejectExamples": [
+                "그냥 그럴 것 같다",
+                "범인이 외국인이라서"
+              ]
+            }
+          ],
+          "easyFeedback": {
+            "guideQuestion": "여러 나라 사람이 한결같이 낯설다고 한 목소리와, 노부인이 움켜쥐고 있던 털은 정말 사람의 것일까요?",
+            "evidenceKeys": [
+              "evi-2",
+              "evi-3"
+            ],
+            "suspectKeys": [
+              "sus-3",
+              "sus-4",
+              "sus-5"
+            ]
+          }
+        },
+        "supportingClues": [
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-2",
+            "note": "사람의 머리카락이 아닌 털"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-3",
+            "note": "사람 손과 맞지 않는 손가락 자국"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-4",
+            "note": "날카로운 목소리를 이탈리아인이라 했지만 단어는 알아듣지 못함"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-5",
+            "note": "같은 목소리를 독일인 같다고 했지만 증인마다 달랐음"
+          }
+        ]
+      },
+      {
+        "key": "trk-2",
+        "entityId": null,
+        "orderIndex": 2,
+        "description": "범인은 피뢰침과 덧문을 타고 뒤쪽 4층 창으로 드나들었고, 창은 숨은 용수철 때문에 저절로 잠겼다.",
+        "rubric": {
+          "items": [
+            {
+              "itemId": "trk-2-i1",
+              "label": "드나든 곳",
+              "criterion": "건물 뒤쪽 4층 뒷창으로 드나들었음을 밝힘",
+              "acceptExamples": [
+                "뒷창으로 들어왔다",
+                "뒤쪽 창문으로 드나들었다"
+              ],
+              "rejectExamples": [
+                "굴뚝으로 드나들었다",
+                "문 열쇠를 가지고 있었다",
+                "비밀 통로가 있다"
+              ]
+            },
+            {
+              "itemId": "trk-2-i2",
+              "label": "접근 수단",
+              "criterion": "뒷창까지 피뢰침과 덧문을 이용해 접근했음을 밝힘",
+              "acceptExamples": [
+                "피뢰침을 타고 올라가 덧문을 잡고 창으로 들어갔다",
+                "피뢰침과 덧문을 이용했다"
+              ],
+              "rejectExamples": [
+                "사다리를 썼다",
+                "앞문으로 들어왔다"
+              ]
+            },
+            {
+              "itemId": "trk-2-i3",
+              "label": "창이 잠긴 원리",
+              "criterion": "창에 숨은 용수철이 있어 닫히면 저절로 잠김을 밝힘",
+              "acceptExamples": [
+                "창에 용수철이 있어 닫으면 저절로 잠긴다"
+              ],
+              "rejectExamples": [
+                "범인이 나가면서 안쪽에서 잠갔다",
+                "창은 원래 열려 있었다"
+              ]
+            },
+            {
+              "itemId": "trk-2-i4",
+              "label": "못의 상태",
+              "criterion": "창틀의 못이 이미 부러져 있어 멀쩡한 못처럼 보였을 뿐임을 밝힘",
+              "acceptExamples": [
+                "못이 이미 부러져 있었는데 멀쩡한 것처럼 보였다"
+              ],
+              "rejectExamples": [
+                "범인이 나가면서 못을 박았다"
+              ]
+            }
+          ],
+          "easyFeedback": {
+            "guideQuestion": "방문과 굴뚝으로 오갈 수 없었다면, 창에 박힌 못을 직접 만져 보면 무엇을 알 수 있을까요?",
+            "evidenceKeys": [
+              "evi-4",
+              "evi-6"
+            ],
+            "suspectKeys": []
+          }
+        },
+        "supportingClues": [
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-4",
+            "note": "녹슨 부러진 못과 숨은 용수철"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-6",
+            "note": "덧문과 피뢰침으로 창에 닿을 수 있는 거리"
+          }
+        ]
+      },
+      {
+        "key": "trk-3",
+        "entityId": null,
+        "orderIndex": 3,
+        "description": "금품이 목적이 아니었고, 면도칼을 든 짐승의 광포한 행동이 비인간적인 학살로 이어졌다.",
+        "rubric": {
+          "items": [
+            {
+              "itemId": "trk-3-i1",
+              "label": "동기",
+              "criterion": "금품을 노린 범행이 아니었음을 밝힘(방 안에 돈이 고스란히 남아 있음)",
+              "acceptExamples": [
+                "돈이 그대로 남아 있으니 강도가 아니다",
+                "동기가 없는 범행이다"
+              ],
+              "rejectExamples": [
+                "돈을 노린 강도 살인이다",
+                "원한 때문이다"
+              ]
+            },
+            {
+              "itemId": "trk-3-i2",
+              "label": "범행 양상",
+              "criterion": "사람의 상식으로는 이해되지 않는 잔혹함과 괴력(시신을 굴뚝에 거꾸로 밀어 넣음, 머리카락을 뿌리째 뽑음 등)이 짐승의 행동이었음을 설명",
+              "acceptExamples": [
+                "굴뚝에 시신을 밀어 넣는 건 사람의 방식이 아니다",
+                "엄청난 힘으로 머리카락을 뽑았다"
+              ],
+              "rejectExamples": [
+                "인간 범인이 수사를 교란하려고 동물의 소행처럼 꾸몄다"
+              ]
+            }
+          ],
+          "easyFeedback": {
+            "guideQuestion": "방에 금화가 그대로 있는데, 이렇게까지 잔인하게 해친 이유는 무엇이었을까요?",
+            "evidenceKeys": [
+              "evi-1",
+              "evi-7"
+            ],
+            "suspectKeys": [
+              "sus-6"
+            ]
+          }
+        },
+        "supportingClues": [
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-7",
+            "note": "손대지 않은 금화"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-1",
+            "note": "의자 위에 놓인 피 묻은 면도칼"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-6",
+            "note": "사람의 힘으로는 어려운 상처라는 의견"
+          }
+        ]
+      },
+      {
+        "key": "trk-4",
+        "entityId": null,
+        "orderIndex": 4,
+        "description": "오랑우탄은 선원의 소유였고, 선원은 달아난 오랑우탄을 쫓다가 현장을 목격했다. 그는 직접 가해자가 아니다.",
+        "rubric": {
+          "items": [
+            {
+              "itemId": "trk-4-i1",
+              "label": "연루자",
+              "criterion": "오랑우탄을 소유하던 선원이 사건과 관련되어 있음을 밝힘(직접 가해자는 아님)",
+              "acceptExamples": [
+                "동물의 주인인 선원",
+                "오랑우탄을 기르던 사내"
+              ],
+              "rejectExamples": [
+                "르 봉이 범인이다",
+                "목격자 중 한 명이 범인이다"
+              ]
+            },
+            {
+              "itemId": "trk-4-i2",
+              "label": "추론 근거",
+              "criterion": "피뢰침 아래에서 발견된 선원식으로 묶은 리본을 근거로 선원임을 추론",
+              "acceptExamples": [
+                "리본이 선원이 머리를 묶는 방식이다"
+              ],
+              "rejectExamples": [
+                "그냥 의심스러워서"
+              ]
+            }
+          ],
+          "easyFeedback": {
+            "guideQuestion": "피뢰침 아래에 떨어져 있던 물건의 주인은 어떤 직업이었을까요?",
+            "evidenceKeys": [
+              "evi-5"
+            ],
+            "suspectKeys": [
+              "sus-1"
+            ]
+          }
+        },
+        "supportingClues": [
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-5",
+            "note": "선원식으로 묶은 기름때 묻은 리본"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-6",
+            "note": "피뢰침 근처에서 발견됨"
+          }
+        ]
+      }
+    ]
+  },
+  "revealExplanation": "새벽에 모녀를 해친 것은 사람이 아니라 선원이 보르네오에서 데려와 몰래 기르던 오랑우탄이었습니다. 선원이 놀다 돌아온 새벽, 집 안에 가둬 둔 오랑우탄이 빠져나와 주인의 면도하는 모습을 흉내 내며 면도칼을 들고 있었고, 선원이 채찍을 꺼내자 거리로 달아났습니다. 선원이 뒤쫓는 사이 오랑우탄은 피뢰침을 타고 올라가 활짝 젖혀진 덧문을 잡고 4층 뒷창으로 들어갔습니다. 노부인의 머리를 잡고 면도하는 시늉을 하다가 노부인이 소리치자 화를 내며 목을 베었고, 딸의 목을 졸라 숨지게 한 뒤 주인의 얼굴이 창밖에 보이자 겁에 질려 시신을 굴뚝과 창밖으로 던져 감추려 했습니다. 창은 닫히면 숨은 용수철로 저절로 잠기고, 못은 이미 부러져 있어서 안에서 잠긴 방처럼 보였습니다. 계단에서 들린 굵은 목소리는 선원이 놀라 외친 프랑스어였고, 날카로운 목소리는 오랑우탄의 울음이어서 어느 나라 사람도 알아듣지 못했습니다. 돈이 그대로 남은 것도 금품이 목적이 아니었기 때문입니다. 선원은 직접 가해자가 아니며, 오랑우탄의 주인이자 현장 목격자였습니다. 그의 증언으로 억울하게 갇혔던 르 봉이 풀려났습니다.",
+  "glossary": [
+    {
+      "original": "Auguste Dupin",
+      "korean": "오귀스트 뒤팽",
+      "note": "탐정"
+    },
+    {
+      "original": "Madame L’Espanaye",
+      "korean": "레스파네 부인",
+      "note": "피해자(어머니)"
+    },
+    {
+      "original": "Camille L’Espanaye",
+      "korean": "카미유 레스파네",
+      "note": "피해자(딸)"
+    },
+    {
+      "original": "Rue Morgue",
+      "korean": "모르그 가",
+      "note": "지명"
+    },
+    {
+      "original": "Quartier St. Roch",
+      "korean": "생로슈 구역",
+      "note": "지명"
+    },
+    {
+      "original": "Faubourg St. Germain",
+      "korean": "포부르 생제르맹",
+      "note": "지명"
+    },
+    {
+      "original": "Bois de Boulogne",
+      "korean": "불로뉴 숲",
+      "note": "지명"
+    },
+    {
+      "original": "Jardin des Plantes",
+      "korean": "식물원",
+      "note": "지명"
+    },
+    {
+      "original": "Isidore Musèt",
+      "korean": "이지도르 뮈제",
+      "note": "헌병"
+    },
+    {
+      "original": "Henri Duval",
+      "korean": "앙리 뒤발",
+      "note": "은세공사"
+    },
+    {
+      "original": "William Bird",
+      "korean": "윌리엄 버드",
+      "note": "재단사"
+    },
+    {
+      "original": "Adolphe Le Bon",
+      "korean": "아돌프 르 봉",
+      "note": "은행 점원"
+    },
+    {
+      "original": "Paul Dumas",
+      "korean": "폴 뒤마",
+      "note": "의사"
+    },
+    {
+      "original": "Alexandre Etienne",
+      "korean": "알렉상드르 에티엔",
+      "note": "외과의"
+    },
+    {
+      "original": "Odenheimer",
+      "korean": "오덴하이머",
+      "note": "식당 주인"
+    },
+    {
+      "original": "Alfonzo Garcio",
+      "korean": "알폰소 가르시오",
+      "note": "장의사"
+    },
+    {
+      "original": "Alberto Montani",
+      "korean": "알베르토 몬타니",
+      "note": "과자 장수"
+    },
+    {
+      "original": "Jules Mignaud",
+      "korean": "쥘 미뇨",
+      "note": "은행가"
+    },
+    {
+      "original": "Ourang-Outang",
+      "korean": "오랑우탄",
+      "note": "동물"
+    },
+    {
+      "original": "Gazette des Tribunaux",
+      "korean": "법정 신문",
+      "note": "신문 이름"
+    }
+  ],
+  "map": {
+    "mapUrl": "/assets/maps/townhouse-quarter.json",
+    "spawnX": 624,
+    "spawnY": 752,
+    "collisionLayer": "collision",
+    "interactionRadiusPx": 48,
+    "hotspots": [
+      {
+        "type": "SUSPECT",
+        "key": "sus-1",
+        "x": 752,
+        "y": 752
+      },
+      {
+        "type": "SUSPECT",
+        "key": "sus-2",
+        "x": 144,
+        "y": 528
+      },
+      {
+        "type": "SUSPECT",
+        "key": "sus-3",
+        "x": 656,
+        "y": 592
+      },
+      {
+        "type": "SUSPECT",
+        "key": "sus-4",
+        "x": 368,
+        "y": 400
+      },
+      {
+        "type": "SUSPECT",
+        "key": "sus-5",
+        "x": 688,
+        "y": 400
+      },
+      {
+        "type": "SUSPECT",
+        "key": "sus-6",
+        "x": 240,
+        "y": 144
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-1",
+        "x": 656,
+        "y": 144
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-2",
+        "x": 944,
+        "y": 336
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-3",
+        "x": 464,
+        "y": 240
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-4",
+        "x": 784,
+        "y": 144
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-5",
+        "x": 1008,
+        "y": 528
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-6",
+        "x": 1072,
+        "y": 400
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-7",
+        "x": 784,
+        "y": 272
+      }
+    ]
+  }
+}

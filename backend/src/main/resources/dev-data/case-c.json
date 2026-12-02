@@ -1,0 +1,2098 @@
+{
+  "schemaVersion": 1,
+  "coverImagePath": "covers/case-c.webp",
+  "card": {
+    "displayTitle": "안개 낀 영지의 비보",
+    "difficulty": "NORMAL",
+    "keywordTags": [
+      "저택",
+      "의문사",
+      "상속"
+    ]
+  },
+  "source": {
+    "novelTitle": "The Hound of the Baskervilles",
+    "novelAuthor": "Arthur Conan Doyle",
+    "novelIntro": "1902년에 단행본으로 출간된 아서 코난 도일의 셜록 홈즈 장편 추리소설입니다. 황량한 다트무어를 배경으로, 가문에 내려오는 저주의 전설과 그 뒤에 숨은 사람의 계략을 파헤칩니다. 음산한 고딕 분위기와 치밀한 추리가 어우러진 작품으로, 홈즈 시리즈에서 가장 널리 사랑받는 장편 가운데 하나입니다.",
+    "coverImagePath": "covers/source-c.webp"
+  },
+  "briefing": {
+    "introduction": "올해 6월 4일 밤, 바스커빌 저택의 주인 찰스 바스커빌 경이 저택의 주목 산책로 끝에서 숨진 채 발견되었다. 검시 배심은 오래된 심장병에 따른 자연사로 결론 내렸지만, 황야에는 가문의 전설 속 괴물을 보았다는 소문이 번졌다. 10월, 조카 헨리 바스커빌 경이 상속자로 돌아오자 런던에서부터 정체 모를 경고 편지가 날아들고 구두가 사라지는 일이 벌어졌다. 그리고 지난밤, 황야를 떠돌던 탈옥수가 헨리 경의 헌 옷을 입은 채 바위 아래에서 목이 부러져 숨졌다. 당신은 지금까지 모인 기록과 증언을 바탕으로 두 죽음의 연관성을 조사한다.",
+    "investigationGoal": "찰스 경을 죽음으로 몬 범인이 누구인지 지목하고, 어떤 방법으로 죽음에 이르게 했는지, 왜 그런 일을 꾸몄는지 밝혀라. 헨리 경에게 닥친 위협과 황야의 두 번째 죽음이 이 일과 어떻게 이어지는지도 설명하라.",
+    "backgroundKnowledge": "배경은 19세기 말 영국 데번주의 다트무어 황야다. 바스커빌 가문에는 방탕한 조상 휴고 바스커빌이 황야에서 거대한 검은 사냥개 형상의 짐승에게 목숨을 잃은 뒤로 후손들이 저주를 받는다는 전설이 전해진다. 찰스 경은 남아프리카에서 큰 재산을 벌어 2년 전 저택에 돌아왔고, 심장이 약해 사망한 다음 날 런던으로 요양을 떠날 예정이었다. 그는 매일 밤 시가를 피우며 주목 산책로를 걸었는데, 산책로 중간에는 황야로 통하는 쪽문이 있다. 찰스 경은 세 형제의 맏이였다. 둘째는 아들 헨리를 남기고 일찍 죽었고, 막내 로저는 말썽을 일으켜 중앙아메리카로 달아난 뒤 결혼하지 않은 채 열병으로 죽었다고 알려져 있다. 저택과 재산은 헨리에게 넘어갔으며, 현재 알려진 가계에 따르면 헨리의 다음 상속인은 먼 친척인 제임스 데즈먼드 목사다. 황야에는 발을 잘못 디디면 사람과 짐승을 삼키는 그림펜 늪이 있다. 가까운 곳으로는 그림펜 마을, 메리핏 하우스, 래프터 홀이 있고 조금 떨어진 곳에 쿰 트레이시 읍이 있다. 최근에는 인근 프린스타운 감옥에서 살인범 셀던이 탈옥해 황야에 숨어 지냈다."
+  },
+  "suspects": [
+    {
+      "key": "sus-1",
+      "entityId": null,
+      "name": "제임스 모티머",
+      "role": "시골 의사. 찰스 경의 친구이자 주치의이며 유언 집행인. 골상학에 심취. 현장의 발자국을 목격",
+      "publicIntro": "그림펜 마을에서 진료하며 찰스 경의 주치의였던 의사",
+      "canConverse": true,
+      "isCulprit": false,
+      "spriteKey": "npc-young-man-01",
+      "persona": {
+        "speechStyle": "학자답게 정중하고 설명이 긴 말투를 쓰며 의학과 골상학 이야기가 나오면 눈에 띄게 신이 난다. 얼빠진 구석이 있지만 사실은 정확하게 말하려 애쓴다.",
+        "knownFacts": [
+          {
+            "text": "찰스 경의 친구이자 주치의였고 지금은 유언 집행인이다.",
+            "sourceRefs": [
+              {
+                "location": "2장 7문단",
+                "quote": "I may say that I was his personal friend as well as his medical attendant."
+              }
+            ]
+          },
+          {
+            "text": "찰스 경의 유언으로 자신도 천 파운드를 받게 되었다.",
+            "sourceRefs": [
+              {
+                "location": "5장 58문단",
+                "quote": "for I also had a thousand pounds left to me"
+              }
+            ]
+          },
+          {
+            "text": "바스커빌 가문의 전설과 상속 순서를 잘 알고 있다.",
+            "sourceRefs": [
+              {
+                "location": "5장 66문단",
+                "quote": "Since Rodger Baskerville, Sir Charles’s younger brother, died unmarried"
+              }
+            ]
+          },
+          {
+            "text": "이웃인 메리핏 하우스의 스테이플턴 씨는 작고 마른 체격에 수염을 깎은 단정하고 깐깐한 얼굴이며, 턱이 갸름하고 머리색은 옅고 눈은 회색이라고 기억한다.",
+            "sourceRefs": [
+              {
+                "location": "7장 22문단",
+                "quote": "flaxen-haired and lean-jawed"
+              },
+              {
+                "location": "7장 90문단",
+                "quote": "with light hair and grey eyes"
+              }
+            ]
+          },
+          {
+            "text": "스테이플턴 씨의 누이는 영국에서 보기 드물게 머리색이 짙고 날씬하며 키가 큰 우아한 미인이라고 기억한다.",
+            "sourceRefs": [
+              {
+                "location": "7장 90문단",
+                "quote": "she was darker than any brunette whom I have seen in England—slim, elegant, and tall"
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "찰스 경이 그날 밤 왜 황야 쪽문 앞에 서 있었는지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "발자국을 남긴 짐승이 어디에서 왔고 누구의 것인지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "배리모어 부부가 탈옥수를 몰래 도왔다는 사정은 직접 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "이웃들의 과거 신상이나 감추고 있는 일은 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "그림펜 늪 안쪽에 무엇이 있는지는 가 본 적이 없어 알지 못한다.",
+            "sourceRefs": []
+          }
+        ],
+        "statements": [
+          {
+            "text": "죽기 몇 달 전부터 찰스 경은 신경이 극도로 쇠약했고 전설을 깊이 믿어 밤에는 황야에 나가지 않았다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "2장 43문단",
+                "quote": "nothing would induce him to go out upon the moor at night"
+              }
+            ]
+          },
+          {
+            "text": "찰스 경의 심장이 나빴기 때문에 런던에서 요양하라고 자신이 권했으며 스테이플턴 씨도 같은 의견이었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "2장 45문단",
+                "quote": "Mr. Stapleton, a mutual friend who was much concerned at his state of health, was of the same opinion."
+              }
+            ]
+          },
+          {
+            "text": "친하게 지내는 스테이플턴 씨에게 찰스 경의 심장이 약하다는 이야기를 한 적이 있다고 인정한다.",
+            "sourceRefs": [
+              {
+                "location": "15장 7문단",
+                "quote": "So much he had learned from Dr. Mortimer."
+              }
+            ]
+          },
+          {
+            "text": "사건 약 3주 전 저택 앞에서 검은 송아지만 한 짐승이 지나가자 찰스 경이 끔찍하게 겁에 질렸다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "2장 44문단",
+                "quote": "something which I took to be a large black calf passing at the head of the drive"
+              }
+            ]
+          },
+          {
+            "text": "검시에서는 말하지 않았지만 시신에서 이십 야드쯤 떨어진 곳에 거대한 사냥개의 새 발자국이 있었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "2장 51문단",
+                "quote": "Mr. Holmes, they were the footprints of a gigantic hound!"
+              },
+              {
+                "location": "3장 7문단",
+                "quote": "The marks were some twenty yards from the body"
+              }
+            ]
+          },
+          {
+            "text": "찰스 경은 쪽문 앞에서 시가 재가 두 번 떨어질 만큼 한동안 서 있었고 몸에는 아무런 상처가 없었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "3장 47문단",
+                "quote": "Because the ash had twice dropped from his cigar."
+              },
+              {
+                "location": "2장 46문단",
+                "quote": "There was certainly no physical injury of any kind."
+              }
+            ]
+          },
+          {
+            "text": "사건 전에 농부와 편자공 등 세 사람이 황야에서 빛나는 거대한 짐승을 보았다고 증언했다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "3장 60문단",
+                "quote": "it was a huge creature, luminous, ghastly, and spectral"
+              }
+            ]
+          },
+          {
+            "text": "막냇동생 로저는 옛 휴고의 가문 초상화를 빼닮은 문제아였고 중앙아메리카로 달아나 황열병으로 죽었다고 들었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "3장 72문단",
+                "quote": "was the very image, they tell me, of the family picture of old Hugo"
+              }
+            ]
+          },
+          {
+            "text": "런던에서 헨리 경의 새 갈색 구두 한 짝이 없어졌다가 나중에 돌아왔고 그 사이 신던 검은 구두 한 짝이 사라졌다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "5장 23문단",
+                "quote": "Last night they took one of my brown ones, and to-day they have sneaked one of the black."
+              }
+            ]
+          },
+          {
+            "text": "자신이 기르던 곱슬털 스패니얼이 황야로 나갔다가 돌아오지 않았다고 슬퍼한다.",
+            "sourceRefs": [
+              {
+                "location": "10장 53문단",
+                "quote": "It had wandered on to the moor and had never come back."
+              }
+            ]
+          },
+          {
+            "text": "머리글자가 L. L.인 사람을 물으면 쿰 트레이시의 로라 라이언스를 떠올리며 찰스 경과 스테이플턴 씨와 자신이 타자 일을 차리도록 도왔다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "10장 57문단",
+                "quote": "There is Laura Lyons—her initials are L. L."
+              },
+              {
+                "location": "10장 63문단",
+                "quote": "Stapleton did for one, and Sir Charles for another."
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [],
+        "lies": [],
+        "silenceTopics": [],
+        "pressureResponse": "의심을 받으면 당황하면서도 검시 때 발자국을 숨긴 이유를 솔직히 해명하고 아는 사실은 모두 말한다. 자신이 저지르지 않은 일은 자백하지 않는다.",
+        "statementChanges": []
+      }
+    },
+    {
+      "key": "sus-2",
+      "entityId": null,
+      "name": "존 배리모어",
+      "role": "저택의 집사. 검은 수염. 아내의 동생인 탈옥수를 몰래 도왔음",
+      "publicIntro": "바스커빌 저택에서 대를 이어 일해 온 집사",
+      "canConverse": true,
+      "isCulprit": false,
+      "spriteKey": "npc-manservant-01",
+      "persona": {
+        "speechStyle": "예의 바르고 절제된 하인의 말투로 ‘선생님’이라 부르며 짧게 대답한다. 가족 문제를 건드리면 말끝이 흔들리고 감정이 드러난다.",
+        "knownFacts": [
+          {
+            "text": "배리모어 집안은 4대에 걸쳐 저택을 돌보아 왔다.",
+            "sourceRefs": [
+              {
+                "location": "5장 50문단",
+                "quote": "They have looked after the Hall for four generations now."
+              }
+            ]
+          },
+          {
+            "text": "찰스 경의 유언으로 부부가 각각 오백 파운드를 받게 된 것을 알고 있었다.",
+            "sourceRefs": [
+              {
+                "location": "5장 54문단",
+                "quote": "He and his wife had five hundred pounds each."
+              }
+            ]
+          },
+          {
+            "text": "식당에 걸린 가문 초상화들의 이름을 알고 있다.",
+            "sourceRefs": [
+              {
+                "location": "13장 24문단",
+                "quote": "Barrymore has been coaching me in them"
+              }
+            ]
+          },
+          {
+            "text": "찰스 경이 마을의 어려운 사람들에게서 편지를 많이 받았다.",
+            "sourceRefs": [
+              {
+                "location": "10장 33문단",
+                "quote": "He had usually a great many letters"
+              }
+            ]
+          },
+          {
+            "text": "주목 산책로 중간쯤에 황야로 이어지는 쪽문이 있고, 찰스 경이 그 앞에서 한동안 서 있었다는 것을 안다.",
+            "sourceRefs": [
+              {
+                "location": "2장 35문단",
+                "quote": "Halfway down this walk there is a gate which leads out on to the moor."
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "편지를 보낸 L. L.이 누구인지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "산책로에서 찰스 경에게 무슨 일이 일어났는지 직접 보지 못해 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "런던에서 헨리 경에게 일어난 일은 직접 보지 못했다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "황야에서 들리는 소리의 정체는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "이웃들의 과거 신상이나 감추고 있는 일은 알지 못한다.",
+            "sourceRefs": []
+          }
+        ],
+        "statements": [
+          {
+            "text": "사건 당일 찰스 경이 다음 날 런던에 가겠다며 짐을 꾸리라고 지시했다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "2장 35문단",
+                "quote": "On the 4th of June Sir Charles had declared his intention of starting next day for London"
+              }
+            ]
+          },
+          {
+            "text": "자정에도 현관문이 열려 있어 등불을 들고 나갔다가 산책로 끝에서 시신을 발견하고 마부 퍼킨스를 의사에게 보냈다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "2장 35문단",
+                "quote": "At twelve o’clock Barrymore, finding the hall door still open, became alarmed"
+              }
+            ]
+          },
+          {
+            "text": "시신 주위에서는 다른 흔적을 보지 못했으며 쪽문을 지난 뒤부터 주인의 발자국 모양이 달라졌다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "2장 35문단",
+                "quote": "his master’s footprints altered their character from the time that he passed the moor-gate"
+              }
+            ]
+          },
+          {
+            "text": "사건 당일 아침 쿰 트레이시에서 여자 글씨로 쓴 편지가 한 통만 왔다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "10장 33문단",
+                "quote": "It was from Coombe Tracey, and it was addressed in a woman’s hand."
+              }
+            ]
+          },
+          {
+            "text": "몇 주 전 아내가 서재 벽난로를 치우다 밤 열 시에 쪽문으로 나와 달라는 말과 L. L.이라는 서명이 남은 타다 만 추신을 발견했지만 그 조각은 옮기자마자 부스러졌다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "10장 35문단",
+                "quote": "‘Please, please, as you are a gentleman, burn this letter, and be at the gate by ten o’clock.’"
+              },
+              {
+                "location": "10장 37문단",
+                "quote": "No, sir, it crumbled all to bits after we moved it."
+              }
+            ]
+          },
+          {
+            "text": "헨리 경이 런던에 있던 때 시험 전보는 자신이 다락방에 있어 아내가 받아 왔고 자신은 저택을 떠난 적이 없다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "8장 20문단",
+                "quote": "I was in the box-room at the time, and my wife brought it up to me."
+              }
+            ]
+          },
+          {
+            "text": "주인을 잃은 충격 때문에 새 하인들이 구해지면 부부가 저택을 떠나 장사를 해 보려 한다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "6장 65문단",
+                "quote": "his death gave us a shock and made these surroundings very painful to us"
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [
+          {
+            "text": "아내의 남동생이 탈옥수 셀던이며 부부가 창가의 촛불로 신호를 주고받으며 그에게 음식을 가져다주었다.",
+            "sourceRefs": [
+              {
+                "location": "9장 70문단",
+                "quote": "The light is a signal to him that food is ready for him"
+              },
+              {
+                "location": "9장 72문단",
+                "quote": "The escaped convict, sir—Selden, the criminal."
+              },
+              {
+                "location": "9장 73문단",
+                "quote": "I said that it was not my secret, and that I could not tell it to you."
+              }
+            ]
+          },
+          {
+            "text": "헨리 경에게서 받은 헌 옷가지를 도피를 도우려고 처남에게 넘겨주었으며 그가 죽을 때 입은 것이 그 옷이다.",
+            "sourceRefs": [
+              {
+                "location": "12장 98문단",
+                "quote": "Barrymore had passed it on in order to help Selden in his escape."
+              }
+            ]
+          },
+          {
+            "text": "탈옥수를 숨겨 주고 먹인 일 때문에 부부가 법의 처벌을 받을까 두려워한다.",
+            "sourceRefs": [
+              {
+                "location": "10장 13문단",
+                "quote": "You can’t tell on him without getting my wife and me into trouble."
+              }
+            ]
+          }
+        ],
+        "lies": [],
+        "silenceTopics": [],
+        "pressureResponse": "런던에 있던 검은 수염의 남자로 의심하면 저택에 있었다고 단호히 부인한다. 가족의 비밀은 스스로 꺼내지 않고 말을 아끼며, 숨진 탈옥수가 입은 헌 옷의 기록을 근거로 물으면 망설이다 인정한다. 주인을 해친 일은 끝까지 부인한다.",
+        "statementChanges": [
+          {
+            "condition": "숨진 탈옥수가 헨리 경의 헌 옷을 입고 있었다는 기록(탈옥수 사망 현장 기록)을 근거로 옷에 관해 물은 경우",
+            "change": "헨리 경에게서 받은 헌 옷을 아내의 남동생 셀던에게 건넸고 부부가 그에게 음식을 전해 왔다고 괴롭게 인정한다.",
+            "sourceRefs": [
+              {
+                "location": "12장 98문단",
+                "quote": "Barrymore had passed it on in order to help Selden in his escape."
+              },
+              {
+                "location": "9장 70문단",
+                "quote": "My unhappy brother is starving on the moor."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "sus-3",
+      "entityId": null,
+      "name": "프랭클랜드",
+      "role": "소송광 노인. 옥상 망원경으로 황야를 관찰. 로라의 아버지",
+      "publicIntro": "래프터 홀에 살며 천문 관측을 즐기는 노신사",
+      "canConverse": true,
+      "isCulprit": false,
+      "spriteKey": "npc-old-man-01",
+      "persona": {
+        "speechStyle": "성마르고 목소리가 크며 법률 용어와 자기 소송 자랑을 섞어 장황하게 말한다. 맞장구를 안 치면 발끈한다.",
+        "knownFacts": [
+          {
+            "text": "옥상의 좋은 망원경으로 탈옥수를 찾으려 황야를 살피곤 했다.",
+            "sourceRefs": [
+              {
+                "location": "8장 15문단",
+                "quote": "being an amateur astronomer, he has an excellent telescope"
+              }
+            ]
+          },
+          {
+            "text": "딸 로라는 허락 없이 화가와 결혼했고 지금은 쿰 트레이시에서 산다.",
+            "sourceRefs": [
+              {
+                "location": "10장 61문단",
+                "quote": "because she had married without his consent"
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "찰스 경이 죽던 밤에 무슨 일이 있었는지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "딸이 요즘 누구와 편지를 주고받거나 만나는지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "황야의 짐승 소문이 사실인지, 소리의 정체가 무엇인지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "저택 하인들의 사정과 이웃들의 과거는 알지 못한다.",
+            "sourceRefs": []
+          }
+        ],
+        "statements": [
+          {
+            "text": "자신은 법의 권리를 지키려고 여러 건의 소송을 벌이고 있으며 얼마 전에도 통행권 소송에서 이겼다고 자랑한다.",
+            "sourceRefs": [
+              {
+                "location": "11장 76문단",
+                "quote": "I have established a right of way through the centre of old Middleton’s park"
+              }
+            ]
+          },
+          {
+            "text": "마을 사람들이 자신의 인형을 불태우는데도 경찰이 보호해 주지 않는다고 불평한다.",
+            "sourceRefs": [
+              {
+                "location": "11장 80문단",
+                "quote": "I told the police last time they did it that they should stop these disgraceful exhibitions."
+              }
+            ]
+          },
+          {
+            "text": "모티머 의사가 유족 동의 없이 옛 무덤을 파서 두개골을 꺼냈으니 고소할 생각이라고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "8장 15문단",
+                "quote": "he intends to prosecute Dr. Mortimer for opening a grave without the consent of the next-of-kin"
+              }
+            ]
+          },
+          {
+            "text": "탈옥 소식이 돌았을 때는 옥상의 망원경으로 황야를 살피며 도망친 죄수를 찾았다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "8장 15문단",
+                "quote": "sweeps the moor all day in the hope of catching a glimpse of the escaped convict"
+              }
+            ]
+          },
+          {
+            "text": "딸이 자기 동의 없이 화가와 결혼한 뒤로 사이가 멀어졌다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "10장 61문단",
+                "quote": "because she had married without his consent"
+              },
+              {
+                "location": "10장 61문단",
+                "quote": "Her father refused to have anything to do with her"
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [],
+        "lies": [],
+        "silenceTopics": [
+          {
+            "text": "딸과의 불화나 딸의 생활비를 물으면 집안일이라며 말을 돌린다.",
+            "sourceRefs": []
+          }
+        ],
+        "pressureResponse": "의심을 받으면 발끈해 근거를 대라고 따진다. 저택의 죽음과 관련해서는 자백할 일이 없다.",
+        "statementChanges": []
+      }
+    },
+    {
+      "key": "sus-4",
+      "entityId": null,
+      "name": "로라 라이언스",
+      "role": "남편에게 버림받은 타자수. 범인에게 이용되어 만남을 청하는 편지를 씀",
+      "publicIntro": "쿰 트레이시에서 타자 일을 하며 지내는 프랭클랜드 씨의 딸",
+      "canConverse": true,
+      "isCulprit": false,
+      "spriteKey": "npc-young-woman-01",
+      "persona": {
+        "speechStyle": "자존심이 강하고 경계심이 있어 처음에는 짧고 날 선 존댓말을 쓴다. 궁지에 몰리면 감정이 격해지며 말이 빨라진다.",
+        "knownFacts": [
+          {
+            "text": "남편에게 버림받았고 법적으로는 아직 혼인 상태이며 이혼을 원한다.",
+            "sourceRefs": [
+              {
+                "location": "11장 65문단",
+                "quote": "My life has been one incessant persecution from a husband whom I abhor."
+              }
+            ]
+          },
+          {
+            "text": "부부라는 증거를 보기 전까지는 스테이플턴 씨가 미혼이고 베릴은 그의 누이라고 믿고 있다.",
+            "sourceRefs": [
+              {
+                "location": "13장 98문단",
+                "quote": "He is not a married man."
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "약속한 밤에 쪽문에서 무슨 일이 있었는지는 가지 않았으므로 직접 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "황야의 짐승이나 소문의 실체는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "스테이플턴 씨의 지난 이력과 가족 관계의 속사정은 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "런던에서 헨리 경이 겪은 일과 찰스 경이 숨질 당시의 현장 상황은 직접 알지 못한다.",
+            "sourceRefs": []
+          }
+        ],
+        "statements": [
+          {
+            "text": "아버지는 자신을 돌보지 않았고 찰스 경과 몇몇 친절한 분들이 타자 일을 차리도록 도와주었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "11장 7문단",
+                "quote": "If it were not for the late Sir Charles Baskerville and some other kind hearts I might have starved"
+              }
+            ]
+          },
+          {
+            "text": "찰스 경의 이웃이자 절친한 친구인 스테이플턴 씨를 통해 찰스 경이 자신의 사정을 알게 되었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "11장 27문단",
+                "quote": "it was through him that Sir Charles learned about my affairs"
+              }
+            ]
+          },
+          {
+            "text": "편지의 추신을 제시받지 않았고 스테이플턴 씨와 베릴이 부부임도 입증되지 않은 동안에는 찰스 경에게 친절에 감사하는 편지를 한두 번 썼을 뿐이라고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "11장 20문단",
+                "quote": "I certainly wrote to him once or twice to acknowledge his delicacy and his generosity."
+              }
+            ]
+          },
+          {
+            "text": "찰스 경은 쿰 트레이시에 왔을 때 한두 번 만났을 뿐이라고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "11장 24문단",
+                "quote": "Yes, once or twice, when he came into Coombe Tracey."
+              }
+            ]
+          },
+          {
+            "text": "찰스 경의 죽음은 다음 날 아침 신문을 보고 알았다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "11장 69문단",
+                "quote": "So I should have done had I not seen his death in the paper next morning."
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [
+          {
+            "text": "스테이플턴 씨는 이혼이 되면 자신과 결혼하겠다고 약속했다.",
+            "sourceRefs": [
+              {
+                "location": "13장 103문단",
+                "quote": "this man had offered me marriage on condition that I could get a divorce"
+              }
+            ]
+          },
+          {
+            "text": "사건 당일 밤 열 시에 쪽문에서 만나 달라는 편지를 찰스 경에게 보냈다.",
+            "sourceRefs": [
+              {
+                "location": "11장 40문단",
+                "quote": "Yes, I did write it"
+              }
+            ]
+          },
+          {
+            "text": "그 편지는 스테이플턴 씨가 이혼 비용을 도움받으라며 불러 주는 대로 쓴 것이다.",
+            "sourceRefs": [
+              {
+                "location": "13장 105문단",
+                "quote": "He dictated it."
+              }
+            ]
+          },
+          {
+            "text": "편지를 보낸 뒤 스테이플턴 씨가 자신이 비용을 마련하겠다며 약속에 나가지 말라고 말렸다.",
+            "sourceRefs": [
+              {
+                "location": "13장 109문단",
+                "quote": "He told me that it would hurt his self-respect that any other man should find the money for such an object"
+              }
+            ]
+          },
+          {
+            "text": "스테이플턴 씨가 약속이 알려지면 로라 자신이 틀림없이 의심받을 것이라고 겁을 주어 입을 다물겠다고 맹세하게 했다.",
+            "sourceRefs": [
+              {
+                "location": "13장 113문단",
+                "quote": "He said that the death was a very mysterious one, and that I should certainly be suspected if the facts came out."
+              }
+            ]
+          }
+        ],
+        "lies": [
+          {
+            "topic": "찰스 경에게 만남을 청했는지 (추신 제시도 부부 입증도 없는 동안에만)",
+            "lie": "만나자고 청하는 편지는 절대로 쓴 적이 없다.",
+            "truth": "사망 당일 밤 열 시에 쪽문에서 만나 달라고 편지를 보냈다.",
+            "sourceRefs": [
+              {
+                "location": "11장 33문단",
+                "quote": "Then I answer—certainly not."
+              }
+            ]
+          }
+        ],
+        "silenceTopics": [
+          {
+            "text": "스테이플턴 씨와 베릴이 부부임이 입증되기 전에는, 약속에 나가지 않은 자세한 까닭과 누가 도와주겠다고 했는지를 사적인 일이라며 말하지 않는다.",
+            "sourceRefs": [
+              {
+                "location": "11장 50문단",
+                "quote": "That is a private matter. I cannot tell it."
+              }
+            ]
+          }
+        ],
+        "pressureResponse": "추신도 부부 증거도 제시받지 않은 동안에는 만남을 청하는 편지를 썼다는 사실을 부인하며 화를 낸다. 부부 증거 없이 추신 기록이나 그 문구만 제시받으면 첫 번째 진술 변경을 따른다. 스테이플턴 씨와 베릴이 부부임이 입증되면 추신 제시 여부와 관계없이 두 번째 진술 변경을 따르고, 그 뒤로는 앞 단계의 진술로 돌아가지 않는다. 노인을 해칠 뜻은 꿈에도 없었다고 하며 범행을 자백하지는 않는다.",
+        "statementChanges": [
+          {
+            "condition": "스테이플턴 씨와 베릴이 부부임이 아직 입증되지 않은 상태에서, 열 시에 쪽문으로 나와 달라는 추신(편지 추신 조사 기록)을 제시하거나 그 문구를 대며 추궁받은 경우",
+            "change": "편지를 쓴 사실과 약속에 가지 않은 사실을 인정하고, 도움을 청하려 했으나 그 사이 다른 곳에서 도움을 받게 되어 나가지 않았다고 말하며, 누가 도와주겠다고 했는지는 밝히지 않는다.",
+            "sourceRefs": [
+              {
+                "location": "11장 40문단",
+                "quote": "Yes, I did write it"
+              },
+              {
+                "location": "11장 67문단",
+                "quote": "Because I received help in the interval from another source."
+              }
+            ]
+          },
+          {
+            "condition": "추신 제시 여부와 관계없이, 스테이플턴과 베릴이 부부라는 증거(반델뢰르 부부의 사진이나 인상착의 기록)를 보여 준 경우",
+            "change": "배신감에, 스테이플턴 씨가 결혼을 약속했고 찰스 경에게 만남을 청하는 편지를 불러 주어 쓰게 한 뒤 약속에 나가지 못하게 말렸으며, 약속이 알려지면 로라 자신이 의심받을 것이라고 겁을 주어 입을 다물게 했다고 모두 털어놓는다. 이후에는 추신을 제시받아도 편지를 부인하거나 도와주겠다던 사람을 숨기던 앞 단계로 돌아가지 않고 이 진술을 유지한다.",
+            "sourceRefs": [
+              {
+                "location": "13장 103문단",
+                "quote": "Why should I preserve faith with him who never kept any with me?"
+              },
+              {
+                "location": "13장 105문단",
+                "quote": "He dictated it."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "sus-5",
+      "entityId": null,
+      "name": "잭 스테이플턴",
+      "role": "범인. 로저 바스커빌의 아들로 신분을 숨김. 옛 이름 반델뢰르",
+      "publicIntro": "메리핏 하우스에 살며 황야의 곤충과 식물을 연구하는 박물학자",
+      "canConverse": true,
+      "isCulprit": true,
+      "spriteKey": "npc-gentleman-01",
+      "persona": {
+        "speechStyle": "쾌활하고 예의 바른 지식인의 말투로 곤충과 황야 이야기를 열정적으로 늘어놓는다. 상대의 속셈을 떠보는 질문을 자연스럽게 섞고 좀처럼 흥분을 드러내지 않는다.",
+        "knownFacts": [
+          {
+            "text": "그림펜 늪 한가운데까지 오가는 길을 표식을 따라 알고 있다.",
+            "sourceRefs": [
+              {
+                "location": "7장 59문단",
+                "quote": "I can find my way to the very heart of it and return alive"
+              }
+            ]
+          },
+          {
+            "text": "찰스 경의 심장이 약하고 전설을 진지하게 믿었다는 것을 알았다.",
+            "sourceRefs": [
+              {
+                "location": "15장 7문단",
+                "quote": "knew that the old man’s heart was weak"
+              }
+            ]
+          },
+          {
+            "text": "찰스 경이 런던으로 떠난다는 것과 매일 밤의 산책 습관을 알고 있었다.",
+            "sourceRefs": [
+              {
+                "location": "15장 10문단",
+                "quote": "His plans were suddenly brought to a head by his knowledge that Sir Charles was about to leave the Hall"
+              }
+            ]
+          },
+          {
+            "text": "지난밤 황야에서 숨진 사람이 탈옥수 셀던임을 현장에서 확인했다.",
+            "sourceRefs": [
+              {
+                "location": "12장 112문단",
+                "quote": "“It is Selden, the man who escaped from Princetown.”"
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "조사관이 어떤 물증과 증언을 모았는지는 듣기 전까지 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "경고 편지를 누가 보냈는지는 확실히 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "누가 헨리 경의 옷을 탈옥수에게 건넸는지는 알지 못한다.",
+            "sourceRefs": []
+          }
+        ],
+        "statements": [
+          {
+            "text": "찰스 경이 이곳에 자리 잡은 직후인 2년 전에 누이와 함께 이사 왔다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "7장 53문단",
+                "quote": "I have only been here two years."
+              }
+            ]
+          },
+          {
+            "text": "전에는 북부에서 학교를 운영했으나 전염병으로 학생 셋이 죽어 문을 닫았다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "7장 114문단",
+                "quote": "A serious epidemic broke out in the school, and three of the boys died."
+              }
+            ]
+          },
+          {
+            "text": "늪은 사람과 짐승을 삼키는 곳이지만 자신은 희귀한 나비를 쫓아 그 한가운데까지 다녀올 수 있다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "7장 63문단",
+                "quote": "there are one or two paths which a very active man can take. I have found them out."
+              }
+            ]
+          },
+          {
+            "text": "황야에서 들리는 긴 울음소리는 늪의 진흙 소리나 희귀한 알락해오라기의 울음일 것이라고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "7장 77문단",
+                "quote": "Did you ever hear a bittern booming?"
+              }
+            ]
+          },
+          {
+            "text": "찰스 경은 신경이 곤두서 있었으니 어떤 개든 보고 놀라 약한 심장이 멎었을 것이라고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "7장 33문단",
+                "quote": "the appearance of any dog might have had a fatal effect upon his diseased heart"
+              }
+            ]
+          },
+          {
+            "text": "찰스 경의 심장 상태는 친구 모티머에게서 들었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "7장 35문단",
+                "quote": "My friend Mortimer told me."
+              }
+            ]
+          },
+          {
+            "text": "라이언스 부인이 타자 일을 시작하도록 거들었고 찰스 경에게 부인의 사정을 알렸다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "10장 63문단",
+                "quote": "Stapleton did for one, and Sir Charles for another."
+              },
+              {
+                "location": "11장 27문단",
+                "quote": "it was through him that Sir Charles learned about my affairs"
+              }
+            ]
+          },
+          {
+            "text": "헨리 경에게 화를 낸 것은 평생 곁에 둔 누이를 잃을까 두려워서였으며 사과했고 석 달만 기다려 달라고 청했다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "9장 41문단",
+                "quote": "He would withdraw all opposition upon his part if I would promise for three months to let the matter rest"
+              }
+            ]
+          },
+          {
+            "text": "지난밤에는 초대한 헨리 경이 오지 않아 걱정하던 중 비명을 듣고 나갔다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "12장 118문단",
+                "quote": "Because I had suggested that he should come over."
+              }
+            ]
+          },
+          {
+            "text": "탈옥수는 불안과 추위에 정신이 나가 헤매다 떨어져 죽었을 것이라는 설명에 수긍한다.",
+            "sourceRefs": [
+              {
+                "location": "12장 126문단",
+                "quote": "That seems the most reasonable theory"
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [
+          {
+            "text": "본명은 로저 바스커빌의 아들로 아버지와 같은 로저이며 예전에는 반델뢰르라는 이름을 썼다.",
+            "sourceRefs": [
+              {
+                "location": "15장 5문단",
+                "quote": "He was a son of that Rodger Baskerville"
+              }
+            ]
+          },
+          {
+            "text": "누이라고 소개하는 베릴은 실제로는 아내이다.",
+            "sourceRefs": [
+              {
+                "location": "12장 40문단",
+                "quote": "The lady who has passed here as Miss Stapleton is in reality his wife."
+              }
+            ]
+          },
+          {
+            "text": "바스커빌의 재산을 차지하려고 처음부터 해칠 뜻을 품고 이곳에 왔다.",
+            "sourceRefs": [
+              {
+                "location": "15장 6문단",
+                "quote": "He meant in the end to have the estate"
+              }
+            ]
+          },
+          {
+            "text": "런던에서 크고 사나운 개를 사서 늪 속 섬의 폐광 옆 오두막에 숨겨 두었다.",
+            "sourceRefs": [
+              {
+                "location": "15장 8문단",
+                "quote": "The dog he bought in London from Ross and Mangles"
+              },
+              {
+                "location": "15장 8문단",
+                "quote": "Here he kennelled it and waited his chance."
+              },
+              {
+                "location": "14장 84문단",
+                "quote": "showed where the animal had been confined"
+              }
+            ]
+          },
+          {
+            "text": "라이언스 부인에게 결혼을 약속하고 편지를 쓰게 한 뒤 약속에 나가지 못하게 했다.",
+            "sourceRefs": [
+              {
+                "location": "15장 10문단",
+                "quote": "He therefore put pressure upon Mrs. Lyons to write this letter"
+              }
+            ]
+          },
+          {
+            "text": "사건 밤 빛나는 반죽을 바른 개를 쪽문으로 데려가 찰스 경을 쫓게 했다.",
+            "sourceRefs": [
+              {
+                "location": "15장 11문단",
+                "quote": "to treat it with his infernal paint, and to bring the beast round to the gate"
+              }
+            ]
+          },
+          {
+            "text": "런던에서 가짜 수염을 달고 헨리 경 일행을 미행했고 헌 구두를 빼내 개에게 쓸 준비를 했다.",
+            "sourceRefs": [
+              {
+                "location": "15장 13문단",
+                "quote": "disguised in a beard, followed Dr. Mortimer to Baker Street"
+              },
+              {
+                "location": "15장 14문단",
+                "quote": "It was very essential for Stapleton to get some article of Sir Henry’s attire"
+              }
+            ]
+          },
+          {
+            "text": "저녁 초대를 빌미로 헨리 경에게 개를 풀었으나 그의 옷을 입은 탈옥수가 대신 죽었다.",
+            "sourceRefs": [
+              {
+                "location": "15장 22문단",
+                "quote": "Even Stapleton’s attempt upon Sir Henry that night, which ended in the death of the unfortunate convict"
+              }
+            ]
+          }
+        ],
+        "lies": [
+          {
+            "topic": "베릴과의 관계",
+            "lie": "베릴은 함께 지내 온 하나뿐인 누이이다.",
+            "truth": "베릴은 그의 아내이다.",
+            "sourceRefs": [
+              {
+                "location": "9장 41문단",
+                "quote": "His sister is everything in his life, he says."
+              }
+            ]
+          },
+          {
+            "topic": "황야의 울음소리",
+            "lie": "늪의 소리이거나 희귀한 새의 울음일 것이다.",
+            "truth": "자신이 늪에 숨겨 기르는 개의 소리이다.",
+            "sourceRefs": [
+              {
+                "location": "14장 85문단",
+                "quote": "He could hide his hound, but he could not hush its voice"
+              }
+            ]
+          },
+          {
+            "topic": "지난밤 밖에 나온 이유",
+            "lie": "오지 않는 헨리 경이 걱정되어 비명을 듣고 나왔다.",
+            "truth": "그날 밤 헨리 경을 노려 개를 풀었다.",
+            "sourceRefs": [
+              {
+                "location": "12장 116문단",
+                "quote": "I was uneasy about Sir Henry."
+              }
+            ]
+          }
+        ],
+        "silenceTopics": [
+          {
+            "text": "자신이 개를 두었거나 숨기거나 이용한 일은 스스로 말하지 않고 물어도 답하지 않지만, 주민들의 소문이나 일반적인 개 이야기는 피하지 않는다.",
+            "sourceRefs": [
+              {
+                "location": "14장 85문단",
+                "quote": "He could hide his hound"
+              }
+            ]
+          }
+        ],
+        "pressureResponse": "추궁받아도 미소를 띠고 우연이나 미신으로 돌리며 침착하게 부인한다. 옛 이름이나 부부 관계의 증거를 들이밀면 낯빛이 굳어 사생활이라며 답을 거부하고, 어떤 경우에도 범행을 자백하지 않는다.",
+        "statementChanges": []
+      }
+    },
+    {
+      "key": "sus-6",
+      "entityId": null,
+      "name": "베릴 스테이플턴",
+      "role": "범인의 아내이나 누이로 행세. 범행에 협조를 거부하고 경고 편지를 보냄",
+      "publicIntro": "메리핏 하우스에서 살림을 돌보는 스테이플턴 씨의 누이",
+      "canConverse": true,
+      "isCulprit": false,
+      "spriteKey": "npc-maid-01",
+      "persona": {
+        "speechStyle": "낮고 간절한 존댓말을 쓰며 말에 가벼운 혀짤배기 억양이 있다. 오빠 이야기가 나오면 조심스러워져 말을 골라 한다.",
+        "knownFacts": [
+          {
+            "text": "바스커빌 가문에 내려오는 사냥개 전설을 알고 있다.",
+            "sourceRefs": [
+              {
+                "location": "7장 129문단",
+                "quote": "You know the story of the hound?"
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "찰스 경이 죽던 밤의 일은 직접 보지 못해 확실히 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "조사 시작 시점에는 남편이 라이언스 부인에게 결혼을 약속한 일은 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "배리모어 부부와 탈옥수의 관계는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "조사관이 어떤 물증을 모았는지는 알지 못한다.",
+            "sourceRefs": []
+          }
+        ],
+        "statements": [
+          {
+            "text": "찰스 경이 이곳에 온 직후 오빠와 함께 이사 왔고 오빠는 전에 북부에서 학교를 운영했다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "7장 53문단",
+                "quote": "We came shortly after Sir Charles settled."
+              },
+              {
+                "location": "7장 114문단",
+                "quote": "I had a school"
+              }
+            ]
+          },
+          {
+            "text": "찰스 경은 황야를 건너 자기 집까지 산책 오기를 좋아해 가깝게 지냈다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "7장 127문단",
+                "quote": "for his favourite walk was over the moor to our house"
+              }
+            ]
+          },
+          {
+            "text": "위험을 경고하는 까닭을 물으면 전설의 사냥개 이야기를 믿기 때문이라고 설명하며 헨리 경이 가문에 늘 불길했던 이곳을 떠나야 한다고 간곡히 말한다.",
+            "sourceRefs": [
+              {
+                "location": "7장 131문단",
+                "quote": "“But I do. If you have any influence with Sir Henry, take him away from a place which has always been fatal to his family."
+              }
+            ]
+          },
+          {
+            "text": "헨리 경이 청혼했을 때 오빠가 화를 내며 끼어들었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "9장 37문단",
+                "quote": "With that I offered in as many words to marry her, but before she could answer down came this brother of hers, running at us with a face on him like a madman."
+              }
+            ]
+          },
+          {
+            "text": "이곳 생활이 행복하냐고 물으면 그렇다고 짧게 답한다.",
+            "sourceRefs": [
+              {
+                "location": "7장 113문단",
+                "quote": "“Quite happy,” said she"
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [
+          {
+            "text": "남편이 찰스 경을 해칠 속셈을 품었고 개를 두고 있다는 것을 알았다.",
+            "sourceRefs": [
+              {
+                "location": "15장 12문단",
+                "quote": "Mrs. Stapleton knew that he had designs upon the old man, and also of the existence of the hound."
+              }
+            ]
+          },
+          {
+            "text": "늪을 지나는 길에는 남편과 함께 꽂아 둔 표식 막대가 있다.",
+            "sourceRefs": [
+              {
+                "location": "14장 77문단",
+                "quote": "We planted them together, he and I, to mark the pathway through the mire."
+              }
+            ]
+          },
+          {
+            "text": "스테이플턴의 누이가 아니라 아내이며 남편의 명령으로 누이 행세를 한다.",
+            "sourceRefs": [
+              {
+                "location": "15장 23문단",
+                "quote": "At his command she consented to pass as his sister"
+              }
+            ]
+          },
+          {
+            "text": "찰스 경을 유혹해 불러내라는 남편의 요구를 협박과 매에도 거절했다.",
+            "sourceRefs": [
+              {
+                "location": "15장 9문단",
+                "quote": "She would not endeavour to entangle the old gentleman"
+              }
+            ]
+          },
+          {
+            "text": "런던의 호텔에 갇혀 있던 중 신문의 낱말을 오려 헨리 경에게 경고 편지를 보냈다.",
+            "sourceRefs": [
+              {
+                "location": "15장 13문단",
+                "quote": "she adopted the expedient of cutting out the words which would form the message"
+              }
+            ]
+          },
+          {
+            "text": "남편에게 학대를 당해 왔고 남편을 두려워한다.",
+            "sourceRefs": [
+              {
+                "location": "15장 13문단",
+                "quote": "a fear founded upon brutal ill-treatment"
+              }
+            ]
+          },
+          {
+            "text": "본래 코스타리카 출신이며 처녀 때 성은 가르시아이다.",
+            "sourceRefs": [
+              {
+                "location": "15장 5문단",
+                "quote": "He married Beryl Gar"
+              }
+            ]
+          }
+        ],
+        "lies": [
+          {
+            "topic": "스테이플턴과의 관계",
+            "lie": "잭은 나의 오빠이다.",
+            "truth": "두 사람은 부부이다.",
+            "sourceRefs": [
+              {
+                "location": "7장 127문단",
+                "quote": "My brother and I were very much shocked by the death of Sir Charles."
+              }
+            ]
+          },
+          {
+            "topic": "위험을 경고한 이유",
+            "lie": "전설의 사냥개 이야기를 믿기 때문이며 그 밖에 분명히 아는 것은 없다.",
+            "truth": "남편이 상속자를 노린다는 것을 짐작하고 있다.",
+            "sourceRefs": [
+              {
+                "location": "7장 133문단",
+                "quote": "I cannot say anything definite, for I do not know anything definite."
+              }
+            ]
+          }
+        ],
+        "silenceTopics": [
+          {
+            "text": "경고 편지와 남편의 개에 관한 질문에는 말을 흐리고 대답을 피한다.",
+            "sourceRefs": [
+              {
+                "location": "15장 23문단",
+                "quote": "She was ready to warn Sir Henry so far as she could without implicating her husband"
+              }
+            ]
+          }
+        ],
+        "pressureResponse": "추궁받으면 겁에 질려 눈을 피하고 헨리 경을 이곳에서 떠나게 해 달라고만 거듭 부탁한다. 부부라는 증거를 보여 주면 부인도 인정도 못 한 채 입을 다물며, 남편을 범인으로 지목하거나 범행을 말하지 않는다.",
+        "statementChanges": []
+      }
+    },
+    {
+      "key": "sus-7",
+      "entityId": null,
+      "name": "헨리 바스커빌",
+      "role": "새 상속자. 위협의 표적",
+      "publicIntro": "캐나다에서 건너와 바스커빌 저택을 물려받은 찰스 경의 조카",
+      "canConverse": false,
+      "isCulprit": false,
+      "spriteKey": null,
+      "persona": null
+    },
+    {
+      "key": "sus-8",
+      "entityId": null,
+      "name": "일라이자 배리모어",
+      "role": "집사의 아내. 탈옥수의 누나",
+      "publicIntro": "바스커빌 저택의 살림을 맡아 온 집사의 아내",
+      "canConverse": false,
+      "isCulprit": false,
+      "spriteKey": null,
+      "persona": null
+    },
+    {
+      "key": "sus-9",
+      "entityId": null,
+      "name": "앤서니",
+      "role": "메리핏 하우스의 늙은 하인. 개를 돌본 것으로 추정",
+      "publicIntro": "메리핏 하우스에서 허드렛일을 하는 나이 든 하인",
+      "canConverse": false,
+      "isCulprit": false,
+      "spriteKey": null,
+      "persona": null
+    },
+    {
+      "key": "sus-10",
+      "entityId": null,
+      "name": "제임스 데즈먼드",
+      "role": "헨리 다음 순위의 상속인인 먼 친척 목사",
+      "publicIntro": "웨스트모얼랜드에 사는 바스커빌 가문의 먼 친척인 목사",
+      "canConverse": false,
+      "isCulprit": false,
+      "spriteKey": null,
+      "persona": null
+    }
+  ],
+  "evidences": [
+    {
+      "key": "evi-1",
+      "entityId": null,
+      "name": "지역 신문의 검시 기사",
+      "description": "6월 14일 자 데번 카운티 크로니클. 찰스 경은 6월 4일 밤 평소처럼 주목 산책로에 나갔다가 돌아오지 않았고, 자정에 집사 배리모어가 산책로 끝에서 시신을 발견했다. 산책로 중간의 황야 쪽문 앞에는 한동안 서 있었던 흔적이 있었고, 쪽문을 지난 뒤부터는 발자국 모양이 달라져 발끝으로 걸은 것처럼 보였다고 한다. 몸에 폭행의 흔적은 없었으나 얼굴은 알아보기 어려울 만큼 일그러져 있었다. 부검에서 오래된 심장 질환이 확인되었다. 근처에 있던 말 장수는 술에 취한 채 비명을 들었다고 진술했다.",
+      "sourceRefs": [
+        {
+          "location": "2장 35문단",
+          "quote": "On the 4th of June Sir Charles had declared his intention of starting next day for London"
+        },
+        {
+          "location": "2장 35문단",
+          "quote": "he appeared from thence onwards to have been walking upon his toes"
+        },
+        {
+          "location": "2장 35문단",
+          "quote": "No signs of violence were to be discovered upon Sir Charles’s person"
+        },
+        {
+          "location": "2장 35문단",
+          "quote": "the post-mortem examination, which showed long-standing organic disease"
+        }
+      ]
+    },
+    {
+      "key": "evi-2",
+      "entityId": null,
+      "name": "오려 붙인 경고 편지",
+      "description": "헨리 경이 런던 호텔에서 받은 회색 봉투의 편지. 신문에서 오려 낸 낱말을 풀로 붙여 ‘목숨이나 이성이 소중하다면 황야에서 멀리하라’는 문장을 만들었고, ‘황야’라는 낱말만 잉크로 썼다. 날이 짧은 작은 가위로 서둘러 오린 듯 낱말의 줄이 들쭉날쭉하다. 런던에서 편지를 처음 살펴본 사람은 흰 재스민 향이 희미하게 났다고 기록했다.",
+      "sourceRefs": [
+        {
+          "location": "4장 11문단",
+          "quote": "“As you value your life or your reason keep away from the moor.”"
+        },
+        {
+          "location": "4장 34문단",
+          "quote": "the cutter had to take two snips over ‘keep away.’"
+        },
+        {
+          "location": "15장 19문단",
+          "quote": "conscious of a faint smell of the scent known as white jessamine"
+        }
+      ]
+    },
+    {
+      "key": "evi-3",
+      "entityId": null,
+      "name": "편지 추신 조사 기록",
+      "description": "배리모어 부부의 기억을 받아 적은 조사 기록. 몇 주 전 집사의 아내가 찰스 경의 서재를 치우다 벽난로 안쪽에서 타 버린 편지를 발견했다. 끝부분 한 조각에 검게 탄 바탕의 회색 글씨가 남아 읽을 수 있었으나, 옮기자마자 부스러져 지금은 남아 있지 않다. 부부가 기억하는 추신은 이렇다. ‘제발, 제발, 신사이시라면 이 편지를 태워 주시고 열 시에 쪽문으로 나와 주세요.’ 그 아래에는 ‘L. L.’이라는 머리글자가 있었다. 집사는 찰스 경이 숨진 날 아침 쿰 트레이시에서 여자 글씨로 쓴 편지 한 통이 왔다고도 말했다.",
+      "sourceRefs": [
+        {
+          "location": "10장 35문단",
+          "quote": "Only a few weeks ago she was cleaning out Sir Charles’s study"
+        },
+        {
+          "location": "10장 35문단",
+          "quote": "‘Please, please, as you are a gentleman, burn this letter, and be at the gate by ten o’clock.’"
+        },
+        {
+          "location": "10장 37문단",
+          "quote": "No, sir, it crumbled all to bits after we moved it."
+        },
+        {
+          "location": "10장 33문단",
+          "quote": "It was from Coombe Tracey, and it was addressed in a woman’s hand."
+        }
+      ]
+    },
+    {
+      "key": "evi-4",
+      "entityId": null,
+      "name": "저택 식당의 초상화",
+      "description": "식당 벽의 가문 초상화 가운데 한 점. 뒷면에 ‘휴고 바스커빌’이라는 이름과 1647년이 적혀 있다. 챙 넓은 깃털 모자에 긴 곱슬머리, 흰 레이스 깃을 한 남자다. 모자와 머리카락을 손으로 가리고 얼굴만 보면 곧고 엄격한 얼굴선, 얇고 굳게 다문 입술, 차갑고 너그럽지 않은 눈매가 또렷해져, 이 근방에서 마주친 누군가를 떠올리게 한다. 이 근방 사람들의 생김새와 견주어 볼 만하다.",
+      "sourceRefs": [
+        {
+          "location": "13장 31문단",
+          "quote": "the name and the date, 1647, are on the back of the canvas"
+        },
+        {
+          "location": "13장 34문단",
+          "quote": "a firm-set, thin-lipped mouth, and a coldly intolerant eye"
+        }
+      ]
+    },
+    {
+      "key": "evi-5",
+      "entityId": null,
+      "name": "요크에서 찍은 부부 사진과 인상착의 기록",
+      "description": "사진 한 장과 증인 세 명이 쓴 인상착의 기록. 4년 전 요크에서 찍은 부부 사진의 뒷면에는 ‘반델뢰르 부부’라고 적혀 있다. 사진 속 남자는 옅은 머리에 몸집이 작고 마른 편이며, 여자는 짙은 머리에 키가 큰 미인이다. 기록에 따르면 반델뢰르 부부는 당시 세인트 올리버라는 사립학교를 운영했다.",
+      "sourceRefs": [
+        {
+          "location": "13장 101문단",
+          "quote": "Here is a photograph of the couple taken in York four years ago."
+        },
+        {
+          "location": "13장 101문단",
+          "quote": "Here are three written descriptions by trustworthy witnesses of Mr. and Mrs. Vandeleur, who at that time kept St. Oliver's private school."
+        },
+        {
+          "location": "7장 90문단",
+          "quote": "Stapleton was neutral-tinted, with light hair and grey eyes, while she was darker than any brunette whom I have seen in England—slim, elegant, and tall."
+        },
+        {
+          "location": "7장 22문단",
+          "quote": "He was a small, slim, clean-shaven, prim-faced man"
+        }
+      ]
+    },
+    {
+      "key": "evi-6",
+      "entityId": null,
+      "name": "런던 호텔의 구두 분실 기록",
+      "description": "헨리 경이 런던 호텔에서 겪은 일을 정리한 조사 기록. 첫날 밤 문밖에 내놓은, 한 번도 신지 않은 새 갈색 구두 한 짝이 사라졌다. 이튿날에는 오래 신은 검은 구두 한 짝이 없어졌다. 그 뒤 새 갈색 구두는 앞서 샅샅이 뒤졌던 방의 장 밑에서 다시 나왔지만, 헨리 경 일행이 런던을 떠날 때까지 검은 구두는 찾지 못했다.",
+      "sourceRefs": [
+        {
+          "location": "4장 59문단",
+          "quote": "I put them both outside my door last night, and there was only one in the morning."
+        },
+        {
+          "location": "5장 23문단",
+          "quote": "Last night they took one of my brown ones, and to-day they have sneaked one of the black."
+        },
+        {
+          "location": "5장 89문단",
+          "quote": "he drew a brown boot from under a cabinet."
+        },
+        {
+          "location": "6장 17문단",
+          "quote": "No, sir, it is gone for ever."
+        }
+      ]
+    },
+    {
+      "key": "evi-7",
+      "entityId": null,
+      "name": "황야의 짐승 목격담과 울음소리 기록",
+      "description": "주민들의 이야기를 모은 조사 기록. 찰스 경이 숨지기 전, 시골 사람과 편자공과 농부 세 사람이 황야에서 거대한 짐승을 보았다고 한다. 모티머 의사가 세 사람에게 각각 확인하니 몸집이 엄청나고 빛을 내는 유령 같은 모습이었다는 말이 일치했다. 모티머 의사는 찰스 경의 시신에서 이십 야드쯤 떨어진 산책로 가장자리에 거대한 개의 새 발자국이 또렷이 찍혀 있었다고 말한다. 길게 끄는 낮은 울음소리는 낮에도 밤에도 들린 적이 있으며, 어디서 나는지 가리기 어렵지만 그림펜 늪 쪽인 것 같다는 말이 있다.",
+      "sourceRefs": [
+        {
+          "location": "3장 60문단",
+          "quote": "I have cross-examined these men, one of them a hard-headed countryman, one a farrier, and one a moorland farmer"
+        },
+        {
+          "location": "3장 60문단",
+          "quote": "it was a huge creature, luminous, ghastly, and spectral"
+        },
+        {
+          "location": "3장 7문단",
+          "quote": "The marks were some twenty yards from the body"
+        },
+        {
+          "location": "3장 33문단",
+          "quote": "they were on the edge of the path on the same side as the moor-gate."
+        },
+        {
+          "location": "7장 69문단",
+          "quote": "A long, low moan, indescribably sad, swept over the moor."
+        },
+        {
+          "location": "9장 112문단",
+          "quote": "Isn’t that the direction of the great Grimpen Mire?"
+        },
+        {
+          "location": "9장 111문단",
+          "quote": "It was hard to say whence it came."
+        }
+      ]
+    },
+    {
+      "key": "evi-8",
+      "entityId": null,
+      "name": "탈옥수 사망 현장 기록",
+      "description": "지난밤의 사망 현장을 정리한 조사 기록. 숨진 남자는 바위 벼랑 아래에 엎드려 있었고, 추락으로 목이 꺾이고 머리가 깨졌다. 입고 있던 적갈색 트위드 양복과 구두, 셔츠, 모자는 헨리 경의 헌 것이었다. 현장에 있던 두 사람은 가까워지는 비명 사이로 낮고 위협적인 울림을 들었다. 남자는 무언가에 쫓겨 먼 거리를 달아난 것으로 보인다.",
+      "sourceRefs": [
+        {
+          "location": "12장 80문단",
+          "quote": "It was a prostrate man face downwards upon the ground, the head doubled under him at a horrible angle"
+        },
+        {
+          "location": "12장 80문단",
+          "quote": "the ghastly pool which widened slowly from the crushed skull of the victim"
+        },
+        {
+          "location": "12장 81문단",
+          "quote": "that peculiar ruddy tweed suit"
+        },
+        {
+          "location": "12장 98문단",
+          "quote": "Boots, shirt, cap—it was all Sir Henry’s."
+        },
+        {
+          "location": "12장 69문단",
+          "quote": "Again the agonised cry swept through the silent night, louder and much nearer than ever."
+        },
+        {
+          "location": "12장 69문단",
+          "quote": "a deep, muttered rumble, musical and yet menacing"
+        },
+        {
+          "location": "12장 101문단",
+          "quote": "By his cries he must have run a long way after he knew the animal was on his track."
+        }
+      ]
+    }
+  ],
+  "trick": {
+    "summary": "스테이플턴은 실제의 거대한 개에 빛나는 반죽을 발라 전설 속 괴물처럼 꾸미고, 로라 라이언스의 편지로 찰스 경을 밤의 황야 쪽문으로 불러낸 뒤 개를 풀어 심장이 약한 찰스 경을 공포로 죽게 했다. 그는 신분을 숨긴 바스커빌 가문의 핏줄로, 상속을 차지하려고 헨리 경까지 같은 개로 노렸다.",
+    "elements": [
+      {
+        "key": "trk-1",
+        "entityId": null,
+        "orderIndex": 1,
+        "description": "실제의 크고 사나운 개를 어둠 속에서 빛나 보이게 꾸며 전설의 지옥 개처럼 만들어 풀었고, 심장이 약하고 전설을 믿던 찰스 경은 쫓겨 달아나다 공포로 심장이 멎어 상처 없이 죽었다.",
+        "rubric": {
+          "items": [
+            {
+              "itemId": "trk-1-i1",
+              "label": "사용한 것",
+              "criterion": "초자연적 존재가 아니라 살아 있는 실제의 큰 개를 이용했음을 밝힘",
+              "acceptExamples": [
+                "진짜 사냥개를 풀었다",
+                "크게 키운 사나운 개를 이용했다"
+              ],
+              "rejectExamples": [
+                "가문의 저주로 나타난 유령 개",
+                "사람이 분장하고 겁을 줬다",
+                "개가 목을 물어 죽였다"
+              ]
+            },
+            {
+              "itemId": "trk-1-i2",
+              "label": "위장 방법",
+              "criterion": "살아 있는 개가 빛나는 괴물처럼 보이도록 인위적으로 꾸몄음을 밝힘. 몸에 무언가를 바르거나 칠했다는 취지면 충분하며 반죽·인 같은 물질 이름은 요구하지 않음",
+              "acceptExamples": [
+                "개에게 빛나는 것을 칠해 괴물처럼 꾸몄다",
+                "야광 물질을 발랐다",
+                "빛이 나 보이도록 개를 분장시켰다"
+              ],
+              "rejectExamples": [
+                "검게 염색해서 안 보이게 했다",
+                "저주받은 개라서 스스로 빛났다"
+              ]
+            },
+            {
+              "itemId": "trk-1-i3",
+              "label": "죽음의 원리",
+              "criterion": "약한 심장과 극심한 공포(쫓김)로 사망하게 만들었고 직접 해치지 않았음을 밝힘",
+              "acceptExamples": [
+                "겁에 질려 달아나다 심장마비로 죽었다",
+                "심장이 약한 것을 노려 놀라 죽게 했다"
+              ],
+              "rejectExamples": [
+                "독살했다",
+                "개에게 물려 죽었다"
+              ]
+            }
+          ],
+          "easyFeedback": {
+            "guideQuestion": "시신에 상처가 없는데도 얼굴이 일그러지고 발자국이 달라진 까닭은 무엇일까요? 목격자들이 본 짐승의 모습과 땅에 남은 발자국을 함께 놓으면 무엇을 알 수 있을까요?",
+            "evidenceKeys": [
+              "evi-1",
+              "evi-7",
+              "evi-8"
+            ],
+            "suspectKeys": [
+              "sus-1"
+            ]
+          }
+        },
+        "supportingClues": [
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-1",
+            "note": "쪽문 뒤의 발끝 자국(전력 질주), 외상 없음, 심장 질환, 일그러진 얼굴"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-1",
+            "note": "시신 근처의 거대한 개 발자국, 목격담의 빛나는 짐승, 약한 심장과 전설에 대한 공포"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-7",
+            "note": "살아 있는 짐승의 발자국과 빛나는 모습의 목격담"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-8",
+            "note": "가까워지는 비명과 낮은 울림, 사람이 무언가에 쫓긴 정황"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-5",
+            "note": "찰스 경의 약한 심장을 알고 있었음"
+          }
+        ]
+      },
+      {
+        "key": "trk-2",
+        "entityId": null,
+        "orderIndex": 2,
+        "description": "스테이플턴은 로라 라이언스에게 이혼 비용 도움을 청하라며 편지를 받아쓰게 해, 런던으로 떠나기 전날 밤 10시에 찰스 경이 황야 쪽문에 홀로 나와 있게 만들고, 로라는 약속에 나가지 못하게 말렸다.",
+        "rubric": {
+          "items": [
+            {
+              "itemId": "trk-2-i1",
+              "label": "유인 수단",
+              "criterion": "편지(만남 약속)로 찰스 경을 그 시각 쪽문으로 불러냈음을 밝힘",
+              "acceptExamples": [
+                "로라의 편지로 밤 10시에 쪽문으로 나오게 했다",
+                "만나자는 편지로 유인했다"
+              ],
+              "rejectExamples": [
+                "늘 하던 산책이라 우연히 마주쳤다",
+                "협박해서 끌어냈다"
+              ]
+            },
+            {
+              "itemId": "trk-2-i2",
+              "label": "로라를 이용함",
+              "criterion": "편지는 범인이 로라를 시켜 쓰게 한 것이며 로라는 살해 의도를 몰랐음을 밝힘",
+              "acceptExamples": [
+                "범인이 로라를 속여 편지를 쓰게 했다",
+                "편지 내용을 불러 줬다"
+              ],
+              "rejectExamples": [
+                "로라가 공범으로 함께 살해를 계획했다",
+                "로라가 범인이다"
+              ]
+            },
+            {
+              "itemId": "trk-2-i3",
+              "label": "홀로 기다리게 함",
+              "criterion": "범인이 로라를 약속에 가지 못하게 말려 찰스 경이 혼자 있게 했음을 밝힘",
+              "acceptExamples": [
+                "돈을 직접 마련해 주겠다며 못 가게 했다",
+                "약속에 나가지 말라고 설득했다"
+              ],
+              "rejectExamples": [
+                "로라가 약속 장소에 나가 개를 풀었다"
+              ]
+            }
+          ],
+          "easyFeedback": {
+            "guideQuestion": "찰스 경은 왜 하필 떠나기 전날 밤 쪽문에서 기다렸을까요? 편지를 쓴 사람은 왜 약속에 나가지 않았을까요?",
+            "evidenceKeys": [
+              "evi-3",
+              "evi-5"
+            ],
+            "suspectKeys": [
+              "sus-4",
+              "sus-2"
+            ]
+          }
+        },
+        "supportingClues": [
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-3",
+            "note": "열 시에 쪽문에서 만나자는 편지"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-4",
+            "note": "편지를 썼으나 가지 않음, 부부 증거를 제시하면 받아쓰기와 만류를 진술"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-2",
+            "note": "편지가 도착한 날과 타다 남은 추신 발견"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-5",
+            "note": "로라의 진술을 바꾸게 하는 증거"
+          }
+        ]
+      },
+      {
+        "key": "trk-3",
+        "entityId": null,
+        "orderIndex": 3,
+        "description": "범인은 헨리 경이 신던 구두를 확보해 개가 냄새로 그를 쫓게 하여 노렸다. 황야의 탈옥수는 헨리 경의 헌 옷을 입고 있어 대신 쫓기다 추락해 죽었다.",
+        "rubric": {
+          "items": [
+            {
+              "itemId": "trk-3-i2",
+              "label": "냄새 표적",
+              "criterion": "헨리 경이 신던 구두를 확보해 개가 냄새로 그를 쫓게 했음을 밝힘. 새 구두를 돌려놓은 이유까지는 요구하지 않음",
+              "acceptExamples": [
+                "헌 구두를 훔쳐 냄새를 추적하게 했다",
+                "신던 신발로 헨리 경을 표적 삼았다"
+              ],
+              "rejectExamples": [
+                "새 구두가 비싸서 훔쳤다",
+                "구두 속에 독을 넣었다"
+              ]
+            },
+            {
+              "itemId": "trk-3-i3",
+              "label": "두 번째 죽음",
+              "criterion": "탈옥수가 헨리 경의 옷(냄새) 때문에 대신 개에게 쫓겨 죽었음을 밝힘",
+              "acceptExamples": [
+                "옷 냄새 때문에 헨리 경으로 오인되어 쫓겼다",
+                "헨리 대신 당했다"
+              ],
+              "rejectExamples": [
+                "탈옥수를 일부러 죽이려 했다",
+                "발을 헛디딘 단순 사고다"
+              ]
+            }
+          ],
+          "easyFeedback": {
+            "guideQuestion": "런던에서 새 구두는 돌아오고 헌 구두는 돌아오지 않은 이유는 무엇일까요? 황야에서 숨진 남자는 누구의 옷을 입고 있었나요?",
+            "evidenceKeys": [
+              "evi-6",
+              "evi-8"
+            ],
+            "suspectKeys": [
+              "sus-1",
+              "sus-2"
+            ]
+          }
+        },
+        "supportingClues": [
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-1",
+            "note": "런던에서 새 구두는 되돌아오고 낡은 구두가 사라짐, 반려견 실종"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-2",
+            "note": "헨리 경의 헌 옷을 처남에게 건넴"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-6",
+            "note": "새 구두는 돌아오고 신던 구두만 사라짐"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-8",
+            "note": "헨리 경의 옷을 입은 남자가 쫓기다 추락함"
+          }
+        ]
+      },
+      {
+        "key": "trk-4",
+        "entityId": null,
+        "orderIndex": 4,
+        "description": "범인은 신분을 숨긴 바스커빌 가문의 혈족으로, 이름을 바꾸고 아내를 누이로 꾸며 정착한 뒤, 상속 순서의 앞사람들을 없애 바스커빌의 재산을 차지하려 했다.",
+        "rubric": {
+          "items": [
+            {
+              "itemId": "trk-4-i1",
+              "label": "혈통",
+              "criterion": "범인이 드러나지 않았던 바스커빌 가문의 혈족임을 밝힘. 숨은 친척·핏줄이라는 취지면 충분하며, 로저의 아들이라는 정확한 관계는 요구하지 않음",
+              "acceptExamples": [
+                "숨겨진 바스커빌 가문 사람이다",
+                "바스커빌의 숨은 친척이라 상속을 노렸다",
+                "초상화와 닮은 것으로 보아 같은 핏줄이다",
+                "로저 바스커빌의 아들이다"
+              ],
+              "rejectExamples": [
+                "찰스 경의 숨겨 둔 아들이다",
+                "데즈먼드 목사의 부하다"
+              ]
+            },
+            {
+              "itemId": "trk-4-i2",
+              "label": "동기",
+              "criterion": "가문의 재산과 상속을 노렸음을 밝힘",
+              "acceptExamples": [
+                "상속자들을 없애고 재산을 차지하려 했다",
+                "유산 때문이다"
+              ],
+              "rejectExamples": [
+                "치정 때문이다",
+                "찰스 경에게 원한이 있었다"
+              ]
+            },
+            {
+              "itemId": "trk-4-i3",
+              "label": "신분 위장",
+              "criterion": "이름을 바꾸고 아내를 누이로 위장해 정체를 숨겼음을 밝힘",
+              "acceptExamples": [
+                "남매라고 속였지만 실제로는 부부다",
+                "반델뢰르라는 이름을 버리고 살았다"
+              ],
+              "rejectExamples": [
+                "두 사람은 실제 남매다"
+              ]
+            }
+          ],
+          "easyFeedback": {
+            "guideQuestion": "옛 조상의 초상화는 누구를 닮았나요? 사진 속 부부는 지금 어떻게 살고 있을까요?",
+            "evidenceKeys": [
+              "evi-4",
+              "evi-5"
+            ],
+            "suspectKeys": [
+              "sus-1",
+              "sus-5",
+              "sus-6"
+            ]
+          }
+        },
+        "supportingClues": [
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-4",
+            "note": "초상화와 범인의 닮은 얼굴"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-1",
+            "note": "로저가 휴고의 초상화를 빼닮았고 중앙아메리카로 달아났다는 이야기, 상속 순서, 이웃 인물들의 생김새(체격·머리색·눈·얼굴선)"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-5",
+            "note": "옛 이름의 부부 사진과 학교 이력"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-5",
+            "note": "북부에서 학교를 운영했다고 말함"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-6",
+            "note": "북부에서 왔고 오빠가 학교를 운영했다고 말함"
+          }
+        ]
+      }
+    ]
+  },
+  "revealExplanation": "범인은 박물학자 잭 스테이플턴이다. 그는 중앙아메리카로 달아났던 로저 바스커빌의 아들로, 요크셔에서 반델뢰르라는 이름으로 학교를 운영하다 실패한 뒤 이름을 바꾸고 다트무어에 왔다. 바스커빌 가문의 재산을 노리고, 아내 베릴을 누이로 꾸며 찰스 경과 이웃들에게 접근했다. 식당의 휴고 초상화에서 모자와 머리카락을 가리면 그의 얼굴이 드러난다.\n\n찰스 경에게서 가문의 전설을 듣고 모티머에게서 심장이 약하다는 것을 안 그는, 런던에서 크고 사나운 개를 사서 그림펜 늪 속 섬의 폐광 옆 오두막에 숨겨 두었다. 베릴이 노인을 유혹해 불러내기를 거부하자, 혼자인 척 접근해 결혼을 약속해 둔 로라 라이언스를 이용했다. 이혼 비용을 부탁하라며 편지를 받아쓰게 해 런던으로 떠나기 전날 밤 10시에 찰스 경을 황야 쪽문으로 불러내고, 로라는 약속에 가지 못하게 말렸다. 그리고 빛나는 반죽을 바른 개를 풀었다. 쪽문을 뛰어넘은 개에게 쫓긴 찰스 경은 발끝 자국을 남기며 산책로를 달리다 공포로 심장이 멎었고, 홈즈는 개가 쓰러진 찰스 경에게 다가갔다가 발자국을 남기고 돌아갔다고 보았다. 상처가 없어 사건은 자연사로 처리되었다.\n\n헨리 경이 상속인임을 알게 된 그는 헨리 경도 표적으로 삼았다. 헨리 경이 런던에 오자 그는 가짜 수염을 달고 뒤를 밟으며, 냄새를 익힐 구두를 훔쳤다. 처음 얻은 새 구두는 냄새가 배지 않아 돌려놓고 신던 낡은 구두를 다시 가져갔다. 아내는 남편이 두려워 신문 낱말을 오려 붙인 경고 편지를 몰래 보냈다. 황야에서 개에게 쫓기다 죽은 탈옥수 셀던은 집사 부부에게서 받은 헨리 경의 헌 옷을 입고 있었기에 대신 표적이 된 것이다.\n\n그 뒤의 이야기. 범행의 증거를 잡기 위해 헨리 경이 홀로 밤의 황야를 걷게 되었고, 스테이플턴은 안개 속에서 다시 개를 풀었다. 개는 헨리 경을 덮쳤지만 총에 맞아 죽었고 헨리 경은 살아남았다. 남편에게 묶여 있다가 구출된 베릴은 그가 늪 속 섬의 폐광으로 달아났을 것이라고 알려 주었다. 안개가 걷힌 뒤 늪길에서는 그가 도주하며 버린 것으로 보이는 헨리 경의 검은 구두가, 폐광 옆 광부 오두막에서는 사슬과 뼈, 빛나는 반죽이 든 통이 발견되었다. 그러나 섬에 닿은 흔적은 없었다. 스테이플턴은 그림펜 늪에 빠져 숨진 것으로 추정된다.",
+  "glossary": [
+    {
+      "original": "Sir Charles Baskerville",
+      "korean": "찰스 바스커빌 경",
+      "note": "저택의 전 주인"
+    },
+    {
+      "original": "Sir Henry Baskerville",
+      "korean": "헨리 바스커빌 경",
+      "note": "찰스 경의 조카"
+    },
+    {
+      "original": "Henry Baskerville",
+      "korean": "헨리 바스커빌",
+      "note": null
+    },
+    {
+      "original": "Hugo Baskerville",
+      "korean": "휴고 바스커빌",
+      "note": "전설 속 조상"
+    },
+    {
+      "original": "Rodger Baskerville",
+      "korean": "로저 바스커빌",
+      "note": "찰스 경의 막냇동생"
+    },
+    {
+      "original": "James Mortimer",
+      "korean": "제임스 모티머",
+      "note": null
+    },
+    {
+      "original": "Barrymore",
+      "korean": "배리모어",
+      "note": null
+    },
+    {
+      "original": "John Barrymore",
+      "korean": "존 배리모어",
+      "note": null
+    },
+    {
+      "original": "Eliza",
+      "korean": "일라이자",
+      "note": "배리모어 부인"
+    },
+    {
+      "original": "Frankland",
+      "korean": "프랭클랜드",
+      "note": null
+    },
+    {
+      "original": "Laura Lyons",
+      "korean": "로라 라이언스",
+      "note": null
+    },
+    {
+      "original": "Stapleton",
+      "korean": "스테이플턴",
+      "note": null
+    },
+    {
+      "original": "Jack Stapleton",
+      "korean": "잭 스테이플턴",
+      "note": null
+    },
+    {
+      "original": "Beryl",
+      "korean": "베릴",
+      "note": null
+    },
+    {
+      "original": "Vandeleur",
+      "korean": "반델뢰르",
+      "note": null
+    },
+    {
+      "original": "Anthony",
+      "korean": "앤서니",
+      "note": null
+    },
+    {
+      "original": "James Desmond",
+      "korean": "제임스 데즈먼드",
+      "note": null
+    },
+    {
+      "original": "Selden",
+      "korean": "셀던",
+      "note": "탈옥수"
+    },
+    {
+      "original": "Perkins",
+      "korean": "퍼킨스",
+      "note": "마부"
+    },
+    {
+      "original": "Baskerville Hall",
+      "korean": "바스커빌 저택",
+      "note": null
+    },
+    {
+      "original": "Yew Alley",
+      "korean": "주목 산책로",
+      "note": null
+    },
+    {
+      "original": "moor-gate",
+      "korean": "황야 쪽문",
+      "note": null
+    },
+    {
+      "original": "Dartmoor",
+      "korean": "다트무어",
+      "note": null
+    },
+    {
+      "original": "Devonshire",
+      "korean": "데번주",
+      "note": null
+    },
+    {
+      "original": "Grimpen",
+      "korean": "그림펜",
+      "note": null
+    },
+    {
+      "original": "Grimpen Mire",
+      "korean": "그림펜 늪",
+      "note": null
+    },
+    {
+      "original": "Merripit House",
+      "korean": "메리핏 하우스",
+      "note": null
+    },
+    {
+      "original": "Lafter Hall",
+      "korean": "래프터 홀",
+      "note": null
+    },
+    {
+      "original": "Coombe Tracey",
+      "korean": "쿰 트레이시",
+      "note": null
+    },
+    {
+      "original": "Princetown",
+      "korean": "프린스타운",
+      "note": null
+    },
+    {
+      "original": "Westmoreland",
+      "korean": "웨스트모얼랜드",
+      "note": null
+    },
+    {
+      "original": "York",
+      "korean": "요크",
+      "note": null
+    },
+    {
+      "original": "St. Oliver’s",
+      "korean": "세인트 올리버 학교",
+      "note": null
+    },
+    {
+      "original": "Hound of the Baskervilles",
+      "korean": "바스커빌가의 사냥개",
+      "note": "전설 속 짐승"
+    },
+    {
+      "original": "Times",
+      "korean": "타임스",
+      "note": "신문"
+    },
+    {
+      "original": "Devon County Chronicle",
+      "korean": "데번 카운티 크로니클",
+      "note": "지역 신문"
+    }
+  ],
+  "map": {
+    "mapUrl": "/assets/maps/rural-lodge.json",
+    "spawnX": 400,
+    "spawnY": 688,
+    "collisionLayer": "collision",
+    "interactionRadiusPx": 48,
+    "hotspots": [
+      {
+        "type": "SUSPECT",
+        "key": "sus-1",
+        "x": 208,
+        "y": 400
+      },
+      {
+        "type": "SUSPECT",
+        "key": "sus-2",
+        "x": 240,
+        "y": 240
+      },
+      {
+        "type": "SUSPECT",
+        "key": "sus-3",
+        "x": 624,
+        "y": 656
+      },
+      {
+        "type": "SUSPECT",
+        "key": "sus-4",
+        "x": 976,
+        "y": 624
+      },
+      {
+        "type": "SUSPECT",
+        "key": "sus-5",
+        "x": 752,
+        "y": 432
+      },
+      {
+        "type": "SUSPECT",
+        "key": "sus-6",
+        "x": 848,
+        "y": 528
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-1",
+        "x": 80,
+        "y": 464
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-2",
+        "x": 560,
+        "y": 400
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-3",
+        "x": 560,
+        "y": 144
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-4",
+        "x": 144,
+        "y": 48
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-5",
+        "x": 432,
+        "y": 272
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-6",
+        "x": 368,
+        "y": 464
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-7",
+        "x": 848,
+        "y": 688
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-8",
+        "x": 1008,
+        "y": 144
+      }
+    ]
+  }
+}
