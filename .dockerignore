@@ -1,0 +1,18 @@
+# 저장소 루트를 빌드 컨텍스트로 쓰는 이미지(backend/Dockerfile)용.
+# 필요한 것만 넣는다: 백엔드 빌드 파일·소스(dev-data 시드 포함)와 표지 이미지.
+# (웹 이미지는 컨텍스트가 frontend/이므로 frontend/.dockerignore를 따른다)
+*
+!backend/gradlew
+!backend/settings.gradle
+!backend/build.gradle
+!backend/gradle/
+!backend/src/
+!frontend/public/assets/covers/
+
+# 위에서 넣은 폴더 안에서도 비밀 값·로컬 산출물은 다시 뺀다
+**/.env
+**/.env.*
+**/build/
+**/.gradle/
+**/node_modules/
+**/.DS_Store

@@ -1,0 +1,14 @@
+# 웹 이미지 빌드 컨텍스트에서 제외 (비밀 값·로컬 산출물)
+node_modules
+dist
+dist-ssr
+coverage
+.env
+.env.*
+*.local
+.vscode
+.idea
+.DS_Store
+*.log
+Dockerfile
+.dockerignore
