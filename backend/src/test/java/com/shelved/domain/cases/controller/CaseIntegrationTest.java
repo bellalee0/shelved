@@ -61,7 +61,7 @@ class CaseIntegrationTest extends IntegrationTestSupport {
                 .andExpect(jsonPath("$.data[?(@.caseId == %d)].displayTitle", publishedId)
                         .value(ClocktowerCaseFixture.DISPLAY_TITLE))
                 .andExpect(jsonPath("$.data[?(@.caseId == %d)].difficulty", publishedId).value("EASY"))
-                .andExpect(jsonPath("$.data[?(@.caseId == %d)].timeLimitSec", publishedId).value(1200))
+                .andExpect(jsonPath("$.data[?(@.caseId == %d)].timeLimitSec", publishedId).value(1800))
                 .andExpect(jsonPath("$.data[?(@.caseId == %d)].hintLimit", publishedId).value(5))
                 .andExpect(jsonPath("$.data[?(@.caseId == %d)].accusationLimit", publishedId).value(3))
                 .andExpect(jsonPath("$.data[?(@.caseId == %d)]", draftId).isEmpty());

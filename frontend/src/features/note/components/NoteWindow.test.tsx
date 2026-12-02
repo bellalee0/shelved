@@ -7,6 +7,7 @@ import { findMockRoom, setMockClock } from '../../../mocks/roomDb';
 import { loginMockUser, resetLoginState } from '../../../mocks/testing/loginMockUser';
 import { createRoom, startRoom } from '../../room/api';
 import { createDraftStore } from '../draft';
+import { NOTE_WINDOW_SIZE_KEY } from '../windowSize';
 import { useNote } from '../hooks/useNote';
 import { NoteWindow } from './NoteWindow';
 
@@ -164,5 +165,98 @@ describe('NoteWindow', () => {
     // then
     await waitFor(() => expect(room.note.content).toBe('내 내용'));
     expect(room.note.revision).toBe(6);
+  });
+});
+
+describe('NoteWindow 창 크기 조절', () => {
+  function getWindow() {
+    return screen.getByRole('region', { name: '개인 노트' });
+  }
+
+  it('저장된 크기가 없으면 기본 크기로 열고, 크기 조절이 가능하다', async () => {
+    // given / when
+    renderNote();
+    await findTextarea();
+
+    // then
+    const noteWindow = getWindow();
+    expect(noteWindow.style.width).toBe('');
+    expect(noteWindow).toHaveClass('resize');
+  });
+
+  it('기억해 둔 크기가 있으면 그 크기로 연다', async () => {
+    // given
+    localStorage.setItem(NOTE_WINDOW_SIZE_KEY, JSON.stringify({ width: 520, height: 640 }));
+
+    // when
+    renderNote();
+    await findTextarea();
+
+    // then
+    expect(getWindow().style.width).toBe('520px');
+    expect(getWindow().style.height).toBe('640px');
+  });
+
+  it('기억해 둔 값이 깨져 있으면 무시하고 기본 크기로 연다', async () => {
+    // given
+    localStorage.setItem(NOTE_WINDOW_SIZE_KEY, '{"width":"wide"}');
+
+    // when
+    renderNote();
+    await findTextarea();
+
+    // then
+    expect(getWindow().style.width).toBe('');
+  });
+
+  it('모서리를 끌어 크기를 바꾸고 손을 떼면 그 크기를 기억한다', async () => {
+    // given
+    renderNote();
+    await findTextarea();
+    const noteWindow = getWindow();
+
+    // when: 브라우저 기본 크기 조절은 끈 결과를 인라인 width·height로 적는다
+    fireEvent.pointerDown(noteWindow);
+    noteWindow.style.width = '600.4px';
+    noteWindow.style.height = '700px';
+    fireEvent.pointerUp(window);
+
+    // then
+    expect(JSON.parse(localStorage.getItem(NOTE_WINDOW_SIZE_KEY)!)).toEqual({
+      width: 600,
+      height: 700,
+    });
+  });
+
+  it('크기를 바꾼 채 창을 닫아도 그 크기를 기억한다', async () => {
+    // given
+    const { unmount } = renderNote();
+    await findTextarea();
+    const noteWindow = getWindow();
+    noteWindow.style.width = '450px';
+    noteWindow.style.height = '500px';
+
+    // when
+    unmount();
+
+    // then
+    expect(JSON.parse(localStorage.getItem(NOTE_WINDOW_SIZE_KEY)!)).toEqual({
+      width: 450,
+      height: 500,
+    });
+  });
+
+  it('크기를 바꾸지 않았으면 아무것도 기억하지 않는다', async () => {
+    // given
+    const { unmount } = renderNote();
+    await findTextarea();
+
+    // when
+    fireEvent.pointerDown(getWindow());
+    fireEvent.pointerUp(window);
+    unmount();
+
+    // then
+    expect(localStorage.getItem(NOTE_WINDOW_SIZE_KEY)).toBeNull();
   });
 });

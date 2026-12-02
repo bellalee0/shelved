@@ -207,9 +207,10 @@ function GameScreen({ roomId, userId }: GameScreenProps) {
               </Suspense>
             </div>
           )}
-          {/* 노트 창은 맵 위에 떠서 오른쪽 패널과 동시에 열 수 있고, 열어 둔 채 이동할 수 있다 */}
+          {/* 노트 창은 맵 위에 떠서 오른쪽 패널과 동시에 열 수 있고, 열어 둔 채 이동할 수 있다.
+              이 틀은 노트 창이 커질 수 있는 최대 범위(맵 영역 안쪽)만 정하고, 클릭은 맵으로 그대로 통과시킨다 */}
           {windows.noteOpen && (
-            <div className="absolute top-4 left-4 z-10 max-h-[calc(100%-2rem)] overflow-y-auto">
+            <div className="pointer-events-none absolute inset-4 z-10">
               <NoteWindow note={note} onClose={windows.closeNote} />
             </div>
           )}

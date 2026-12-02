@@ -52,9 +52,9 @@ class ConfigurationIntegrationTest extends IntegrationTestSupport {
         // given & when: application.yml의 shelved.* 값이 바인딩된 상태
 
         // then
-        assertThat(gameProperties.timeLimit().easy()).isEqualTo(Duration.ofMinutes(20));
-        assertThat(gameProperties.timeLimit().normal()).isEqualTo(Duration.ofMinutes(25));
-        assertThat(gameProperties.timeLimit().hard()).isEqualTo(Duration.ofMinutes(35));
+        assertThat(gameProperties.timeLimit().easy()).isEqualTo(Duration.ofMinutes(30));
+        assertThat(gameProperties.timeLimit().normal()).isEqualTo(Duration.ofMinutes(40));
+        assertThat(gameProperties.timeLimit().hard()).isEqualTo(Duration.ofMinutes(55));
         assertThat(gameProperties.hintLimit().easy()).isEqualTo(5);
         assertThat(gameProperties.hintLimit().normal()).isEqualTo(3);
         assertThat(gameProperties.hintLimit().hard()).isEqualTo(1);

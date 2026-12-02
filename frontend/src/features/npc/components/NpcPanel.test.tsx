@@ -78,7 +78,7 @@ describe('NpcPanel', () => {
     expect(bubbles).toHaveLength(2);
     expect(bubbles[0]).toHaveTextContent(QUESTION);
     expect(bubbles[1]).toHaveTextContent('톰');
-    expect(screen.queryByText('답변 생성 중…')).not.toBeInTheDocument();
+    expect(screen.queryByText('톰의 대답을 기다리는 중…')).not.toBeInTheDocument();
   });
 
   it('답변이 오면 입력 영역까지 스크롤한다', async () => {
@@ -154,7 +154,7 @@ describe('NpcPanel', () => {
     expect(screen.queryByRole('button', { name: '다시 보내기' })).not.toBeInTheDocument();
   });
 
-  it('처리 중인 질문이 있으면 창을 열 때 답변 생성 중으로 복원하고, 완료되면 답변을 보여 준다', async () => {
+  it('처리 중인 질문이 있으면 창을 열 때 대답 대기 중으로 복원하고, 완료되면 답변을 보여 준다', async () => {
     // given 창을 닫은 사이 처리 중인 질문 (npcSlow: 상태 조회 두 번째에 완료)
     setScenario('npcSlow', true);
     await askNpc(roomId, TOM.suspectId, {
@@ -167,7 +167,7 @@ describe('NpcPanel', () => {
     const { onAnswered } = renderPanel();
 
     // then
-    expect(await screen.findByText('답변 생성 중…')).toBeInTheDocument();
+    expect(await screen.findByText('톰의 대답을 기다리는 중…')).toBeInTheDocument();
     expect(within(conversation()).getByText(QUESTION)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '보내기' })).toBeDisabled();
 
@@ -176,7 +176,7 @@ describe('NpcPanel', () => {
 
     // then
     expect(within(conversation()).getAllByRole('listitem')).toHaveLength(2);
-    expect(screen.queryByText('답변 생성 중…')).not.toBeInTheDocument();
+    expect(screen.queryByText('톰의 대답을 기다리는 중…')).not.toBeInTheDocument();
   });
 
   it('실패한 질문이 있으면 창을 열 때 다시 보내기로 복원한다', async () => {
