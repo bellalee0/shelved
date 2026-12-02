@@ -1,0 +1,1810 @@
+{
+  "schemaVersion": 1,
+  "card": {
+    "displayTitle": "새벽 네 시의 총성",
+    "difficulty": "EASY",
+    "keywordTags": [
+      "저택",
+      "폐허",
+      "새벽",
+      "도주자"
+    ]
+  },
+  "source": {
+    "novelTitle": "기암성 (L'Aiguille creuse)",
+    "novelAuthor": "모리스 르블랑",
+    "novelIntro": "1908~1909년 프랑스 잡지 「주 세 투(Je sais tout)」에 연재된 뒤 1909년 단행본으로 나온 아르센 뤼팽 시리즈의 장편이다. 열일곱 살 고등학생 이지도르 보트를레가 노르망디의 한 성에서 벌어진 사건을 추리로 풀어 가며 괴도 뤼팽과 맞선다. 이 사건은 소설 첫머리 두 장(「총성」, 「고등학생 이지도르 보트를레」)을 바탕으로 했다."
+  },
+  "briefing": {
+    "introduction": "노르망디 해안 가까이에 있는 앙브뤼메지 성. 새벽 네 시쯤, 성주 제브르 백작의 딸 쉬잔과 조카 레몽드가 아래층의 수상한 소리에 잠을 깼다. 창밖으로 짐을 든 남자 둘이 정원을 가로질러 달아나는 것이 보였고, 곧 아래층에서 몸싸움 소리와 신음이 들렸다. 두 사람이 응접실로 뛰어 내려가자 랜턴을 든 세 번째 남자가 그들에게 깊이 인사하고 발코니로 사라졌다. 옆 내실에서는 백작이 쓰러져 있었고, 백작의 비서 장 다발이 칼에 찔려 숨져 있었다. 레몽드는 응접실 벽의 총을 들어 발코니에서 회랑 쪽으로 달아나던 남자를 쏘았고, 남자는 수도원 폐허 쪽에서 쓰러졌다가 기어서 사라졌다. 그로부터 며칠이 지났지만 그 남자는 아직 찾지 못했다. 백작은 없어진 물건이 하나도 없다고 말한다.",
+    "investigationGoal": "장 다발을 죽인 범인을 지목하고, 그날 밤 성에서 실제로 무슨 일이 있었는지(무엇을 도둑맞았는지, 총에 맞은 남자는 어디에 있는지 포함) 밝혀라.",
+    "backgroundKnowledge": "시대는 20세기 초, 장소는 프랑스 노르망디 디에프 근처의 앙브뤼메지 성이다. 성은 옛 수도원 건물을 고친 것으로, 정원 안에 무너진 회랑과 기둥, 묘석, 작은 예배당이 남은 수도원 폐허가 있다. 폐허 왼쪽 담에는 바깥 움푹한 길로 통하는 작은 문이 하나 있고, 폐허 오른쪽은 탁 트인 잔디밭이다.\n\n성에는 성주 제브르 백작, 딸 쉬잔, 2년 전 부모를 잃고 이곳에 온 조카 레몽드 드 생베랑이 산다. 장 다발은 20년 동안 백작의 재산과 영지 관리를 도운 비서였다. 하인으로는 빅토르와 알베르가 있다. 2층 응접실에는 백작이 외삼촌에게서 물려받은 플랑드르 태피스트리와, 루벤스의 작품으로 알려진 그림 네 점이 걸려 있고, 응접실과 백작의 침실 사이에 작은 내실이 있다.\n\n사건 이후 알려진 일: ① 사건 이튿날 아침 수사 관계자를 디에프에서 태워 온 마부가 점심을 먹고 하인의 자전거를 빌려 달아났다. ② 그날 밤 헛간에 불이 난 사이 폐허를 지키던 헌병 두 명이 묶인 채 발견되었다. ③ 파리의 유명 외과의 들라트르가 극장에서 가짜 경찰에게 끌려가 어느 환자를 수술하고 돌아왔다는 신문 기사가 났다. 경찰은 성 근처 여관을 모두 뒤졌지만 환자를 찾지 못했다.\n\n조사 요령: 인물들의 증언은 서로 어긋날 수 있다. 누가 무엇을 '직접 보았는지'와 '나중에 들었는지'를 나눠서 물어보자. 물증의 작은 차이(옷차림, 시각, 주소)가 단서가 된다."
+  },
+  "suspects": [
+    {
+      "key": "sus-1",
+      "entityId": null,
+      "name": "제브르 백작",
+      "role": "앙브뤼메지 성의 성주. 키가 크고 머리가 희끗한 부유한 귀족. 비서 다발이 도둑 일당과 내통해 칼을 들고 덤비자 칼을 빼앗아 그를 찔렀다(정당방위). 20년을 함께한 비서의 배신을 감추려고 침입자에게 맞아 기절했다고만 진술하고, 그림이 가짜로 바뀐 것도 알면서 숨겼다.",
+      "publicIntro": "앙브뤼메지 성의 성주로, 딸 쉬잔과 조카 레몽드를 데리고 산다.",
+      "canConverse": true,
+      "isCulprit": true,
+      "spriteKey": "npc-gentleman-01",
+      "persona": {
+        "speechStyle": "기품 있고 침착한 귀족의 말투로, 짧고 단정하게 말한다. 비서 다발 이야기가 나오면 말이 조금 무거워지고, 곤란한 질문에는 정중하지만 단호하게 화제를 돌린다.",
+        "knownFacts": [
+          {
+            "text": "다발은 20년 동안 비서로 일하며 재산과 영지 관리를 도왔다.",
+            "sourceRefs": [
+              {
+                "location": "1장 152행",
+                "quote": "He was very rich, managed his fortune himself and looked after his extensive estates with the assistance of his secretary, Jean Daval."
+              }
+            ]
+          },
+          {
+            "text": "다발을 찌른 칼은 응접실 벽의 무기 장식에서 나온 것으로, 레몽드가 총을 꺼낸 바로 그 장식이다.",
+            "sourceRefs": [
+              {
+                "location": "1장 180행",
+                "quote": "It comes from the same trophy in the drawing room from which my niece, Mlle. de Saint-Véran, snatched the gun."
+              }
+            ]
+          },
+          {
+            "text": "응접실의 루벤스 그림 네 점은 외삼촌 보바디야 후작에게서 태피스트리와 함께 물려받은 것이다.",
+            "sourceRefs": [
+              {
+                "location": "1장 156행",
+                "quote": "These were the famous pictures by Rubens which had been left to the Comte de Gesvres, together with the Flemish tapestries, by his maternal uncle, the Marqués de Bobadilla, a Spanish grandee."
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "총에 맞은 남자가 지금 어디에 있는지, 살아 있는지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "달아난 마부의 정체와 그가 어디로 갔는지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "외과의 들라트르가 누구를 어디서 수술했는지는 신문에 난 것 말고는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "헛간에 불을 지르고 헌병을 묶은 사람들이 누구인지는 알지 못한다.",
+            "sourceRefs": []
+          }
+        ],
+        "statements": [
+          {
+            "text": "그날 밤 잠을 설치던 중 촛불을 든 다발이 침대 발치에서 깨우며 응접실에 누가 있다고 속삭였다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 184행",
+                "quote": "I saw Daval standing at the foot of my bed, with his candle in his hand and fully dressed"
+              }
+            ]
+          },
+          {
+            "text": "내실 문을 살짝 밀자 응접실 쪽 문이 열리며 한 남자가 달려들어 관자놀이를 쳤고, 그 뒤로는 기절해 아무것도 모른다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 184행",
+                "quote": "a man appeared who leaped at me and stunned me with a blow on the temple."
+              }
+            ]
+          },
+          {
+            "text": "정신을 차렸을 때 다발이 옆에 치명상을 입고 쓰러져 있었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 188행",
+                "quote": "When I came to, Daval lay stretched by my side, mortally wounded."
+              }
+            ]
+          },
+          {
+            "text": "자신에게도 다발에게도 원수는 없으며, 다발은 누구에게나 사랑받던 더없이 좋은 사람이었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 200행",
+                "quote": "He was the best creature that ever lived."
+              }
+            ]
+          },
+          {
+            "text": "이번 일은 단순한 강도 짓이라고 본다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 204행",
+                "quote": "The motive? Why, it was robbery pure and simple."
+              }
+            ]
+          },
+          {
+            "text": "딸과 조카가 짐을 든 남자 둘을 보았다고 하니 무언가를 가져가긴 했을 것이라고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 212행",
+                "quote": "if they have stolen nothing and if nothing is missing, they at least took something away."
+              }
+            ]
+          },
+          {
+            "text": "응접실에 걸린 칼과 함께 발견된 가죽 모자는 범인의 것이 분명하다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 180행",
+                "quote": "As for the chauffeur’s cap, that evidently belongs to the murderer."
+              }
+            ]
+          },
+          {
+            "text": "1년쯤 전 샤르프네라는 젊은 화가가 루벤스 그림을 베끼게 해 달라고 청해 허락했고, 그는 다섯 달 동안 날마다 응접실에서 작업했다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "2장 821행",
+                "quote": "M. de Gesvres gave him permission."
+              },
+              {
+                "location": "2장 821행",
+                "quote": "Every day for five months Charpenais worked in this room from morning till dusk."
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [
+          {
+            "text": "응접실에서 소리가 나 내실 문을 열었을 때, 자신을 알아본 다발이 칼을 들고 달려들었다.",
+            "sourceRefs": [
+              {
+                "location": "2장 927행",
+                "quote": "Recognizing M. de Gesvres, he rushed at him, armed with the knife."
+              }
+            ]
+          },
+          {
+            "text": "다발에게서 칼을 빼앗아 그를 찌른 뒤, 응접실의 남자에게 맞아 쓰러졌다.",
+            "sourceRefs": [
+              {
+                "location": "2장 927행",
+                "quote": "M. de Gesvres succeeded in snatching the knife from him, struck him with it and himself fell, on receiving a blow from the man whom the two girls were to see a few minutes after."
+              }
+            ]
+          },
+          {
+            "text": "다발이 죽은 직후 그의 지갑에서 공범들에게 보내려던 편지 초안 두 장을 꺼내 가지고 있다.",
+            "sourceRefs": [
+              {
+                "location": "2장 953행",
+                "quote": "Here are two rough drafts of letters written by him to his accomplices. I took them from his pocketbook, a few minutes after his death."
+              }
+            ]
+          },
+          {
+            "text": "다발이 2년 전 알게 된 디에프의 베르디에 부인에게 돈을 대려고 도둑질에 가담했다는 것을 안다.",
+            "sourceRefs": [
+              {
+                "location": "2장 957행",
+                "quote": "It was for this woman, whom he got to know two years ago, and to supply her constant need of money that Daval turned thief."
+              }
+            ]
+          },
+          {
+            "text": "응접실의 루벤스 그림 네 점이 가짜로 바뀌었다는 것을 처음부터 알고 있었다.",
+            "sourceRefs": [
+              {
+                "location": "2장 845행",
+                "quote": "I have no hesitation in declaring that the four pictures are false."
+              }
+            ]
+          },
+          {
+            "text": "도둑들을 놀라게 하지 않고 그림을 되사려고 신문 광고란에 '그림을 되살 용의가 있음'이라는 광고를 냈다.",
+            "sourceRefs": [
+              {
+                "location": "2장 867행",
+                "quote": "Am prepared to buy back the pictures."
+              }
+            ]
+          },
+          {
+            "text": "샤르프네는 다발이 소개하고 추천해서 성에 들인 화가였다.",
+            "sourceRefs": [
+              {
+                "location": "2장 905행",
+                "quote": "Charpenais the painter, the man who copied the Rubens pictures, had been introduced and recommended to the Comte de Gesvres by Jean Daval himself."
+              }
+            ]
+          }
+        ],
+        "lies": [
+          {
+            "topic": "다발이 죽은 경위",
+            "lie": "침입자에게 맞아 기절해 있었기 때문에 누가 다발을 찔렀는지 모른다.",
+            "truth": "다발이 칼을 들고 덤벼 백작이 칼을 빼앗아 그를 찔렀고, 그 직후 침입자에게 맞아 쓰러졌다.",
+            "sourceRefs": [
+              {
+                "location": "1장 188행",
+                "quote": "After that, I don’t know﻿—I fainted."
+              }
+            ]
+          },
+          {
+            "topic": "다발이 새벽에 옷을 다 입고 있던 이유",
+            "lie": "다발은 밤늦게까지 일하는 일이 많아서 옷을 입은 채 깨어 있었다.",
+            "truth": "다발은 평소 일찍 잠자리에 들었고, 그날 밤은 도둑 일당을 들이려고 옷과 장화를 갖춰 입고 있었다.",
+            "sourceRefs": [
+              {
+                "location": "1장 184행",
+                "quote": "for he often worked late into the night."
+              }
+            ]
+          },
+          {
+            "topic": "도둑맞은 물건",
+            "lie": "없어진 물건은 하나도 없다.",
+            "truth": "루벤스 그림 네 점이 진품에서 모작으로 바뀌었다는 것을 알고 있다.",
+            "sourceRefs": [
+              {
+                "location": "1장 208행",
+                "quote": "No, nothing."
+              }
+            ]
+          }
+        ],
+        "silenceTopics": [
+          {
+            "text": "다발이 도둑 일당과 관련이 있었는지 물으면 고인을 욕되게 하고 싶지 않다며 답을 피한다.",
+            "sourceRefs": [
+              {
+                "location": "2장 945행",
+                "quote": "I was, at least, unwilling, for the sake of the past, that his treachery should become known."
+              }
+            ]
+          },
+          {
+            "text": "루벤스 그림이 진품인지 확인해 달라고 하면 그림 쪽으로 가 보지도 않은 채 불쾌한 기색으로 화제를 돌린다.",
+            "sourceRefs": [
+              {
+                "location": "2장 843행",
+                "quote": "The count appeared to suppress a movement of annoyance"
+              }
+            ]
+          }
+        ],
+        "pressureResponse": "막연한 의심에는 정중하게 같은 진술을 되풀이한다. 다발이 공범이었다는 근거나 자기 진술의 모순(기절해 있었는데 깨어나자마자 칼을 언급한 일)을 함께 들이밀면 한동안 침묵한 뒤 사실대로 인정하고, 다발의 배신을 감추려 했을 뿐이며 죽음으로 충분히 벌을 받았다고 말한다.",
+        "statementChanges": [
+          {
+            "condition": "다발이 도둑 일당의 공범이었다는 근거(옷차림·장화, 압지의 주소 등)와 백작이 깨어나자마자 '칼'을 물었다는 모순을 함께 지적받았을 때",
+            "change": "다발이 칼을 들고 덤벼 칼을 빼앗아 찔렀다는 것을 인정하고, 20년을 함께한 비서의 배신을 세상에 알리고 싶지 않아 숨겼다고 털어놓으며, 다발이 남긴 편지 초안과 베르디에 부인 이야기를 밝힌다.",
+            "sourceRefs": [
+              {
+                "location": "2장 939행",
+                "quote": "The version is correct in every particular."
+              }
+            ]
+          },
+          {
+            "condition": "루벤스 그림이 모작으로 바뀌었다는 추리를 근거와 함께 제시받았을 때",
+            "change": "그림 네 점이 가짜라는 것을 처음부터 알았다고 인정하고, 도둑들에게서 되사려고 신문 광고를 냈다고 밝힌다.",
+            "sourceRefs": [
+              {
+                "location": "2장 849행",
+                "quote": "From the beginning."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "sus-2",
+      "entityId": null,
+      "name": "레몽드 드 생베랑",
+      "role": "백작의 조카. 2년 전 부모를 잃고 성에 와서 산다. 갈색 눈의 대담하고 침착한 아가씨로, 사건 당일 달아나던 남자를 총으로 쏘았다.",
+      "publicIntro": "제브르 백작의 조카로, 2년 전부터 성에서 함께 지낸다.",
+      "canConverse": true,
+      "isCulprit": false,
+      "spriteKey": "npc-young-woman-01",
+      "persona": {
+        "speechStyle": "또렷하고 단호하게, 본 것을 차례대로 말한다. 겁을 내기보다 화가 난 듯한 기색이며, 확실하지 않은 일은 확실하지 않다고 분명히 덧붙인다.",
+        "knownFacts": [
+          {
+            "text": "응접실 벽의 무기 장식에서 총을 꺼내 발코니에서 쏘았다.",
+            "sourceRefs": [
+              {
+                "location": "1장 92행",
+                "quote": "took a gun that hung in a trophy of arms on the wall and went out on the balcony."
+              }
+            ]
+          },
+          {
+            "text": "총을 쏜 뒤 빅토르에게 작은 문을 지키게 하고 알베르에게 창가에서 지켜보게 했다.",
+            "sourceRefs": [
+              {
+                "location": "1장 254행",
+                "quote": "Victor ran down at once to guard the little door and I followed him, leaving the second footman, Albert, to keep watch here."
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "다발이 찔리는 순간은 2층에 있어서 직접 보지 못했다.",
+            "sourceRefs": [
+              {
+                "location": "1장 74행",
+                "quote": "And, suddenly, from the profound darkness below them, came the sound of a struggle"
+              }
+            ]
+          }
+        ],
+        "statements": [
+          {
+            "text": "새벽 네 시쯤 아래층 왼쪽 응접실 쪽에서 나는 소리를 두 번 듣고 일어났다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 22행",
+                "quote": "It was on the left and on the floor below her, in the living rooms, therefore, that occupied the left wing of the house."
+              }
+            ]
+          },
+          {
+            "text": "창밖으로 꽤 큰 짐을 옆구리에 낀 남자가 분수 근처를 지나 예배당 옆 담의 작은 문으로 사라지는 것을 보았다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 50행",
+                "quote": "They saw him pass near the old chapel and turn toward a little door in the wall."
+              }
+            ]
+          },
+          {
+            "text": "이어서 두 번째 남자도 무언가를 들고 발코니에 걸친 사다리로 내려가 같은 길로 달아났다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 56행",
+                "quote": "And another man, who was also carrying something, bestrode the baluster, slid down the ladder and ran away by the same road as the first."
+              }
+            ]
+          },
+          {
+            "text": "응접실 문 앞에서 랜턴을 든 세 번째 남자가 모자와 종잇조각, 지푸라기를 줍고 카펫의 발자국을 지운 뒤 인사하고 발코니로 나갔다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 80행",
+                "quote": "took his cap, picked up a scrap of paper and two bits of straw, removed some footmarks from the carpet, went to the balcony, turned to the girls, made them a deep bow and disappeared."
+              }
+            ]
+          },
+          {
+            "text": "세 번째 남자는 빈손이었고, 랜턴 빛 때문에 키가 크고 몸집이 컸다는 것밖에 모른다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 234행",
+                "quote": "All that I could say is that he is tall and heavily built."
+              }
+            ]
+          },
+          {
+            "text": "발코니에서 직접 총을 쏘았고, 남자가 회랑 왼쪽 가시덤불 속 묘석 근처에서 쓰러지는 것을 보았다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 250행",
+                "quote": "The man reached the tombstone which is almost buried under the brambles, to the left of the cloisters."
+              }
+            ]
+          },
+          {
+            "text": "남자가 반쯤 일어나는 것을 보고 빅토르를 작은 문으로 보낸 뒤 자신도 남은 총알 한 발이 든 총을 들고 내려갔다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 254행",
+                "quote": "Only half. Victor ran down at once to guard the little door and I followed him"
+              },
+              {
+                "location": "1장 112행",
+                "quote": "I have a cartridge left"
+              }
+            ]
+          },
+          {
+            "text": "내려간 뒤에는 남자의 퇴로를 막으려고 회랑을 돌아갔다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 118행",
+                "quote": "Raymonde went round the old cloisters, to cut off the man’s retreat"
+              }
+            ]
+          },
+          {
+            "text": "작은 문은 빅토르가, 오른쪽 잔디밭은 창가의 알베르가 지켜보고 있었으니 남자는 폐허 구역을 벗어나지 못했을 것이라고 자기 판단을 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 258행",
+                "quote": "the wounded man was not able to escape on the left, because your fellow-servant was watching the door, nor on the right, because you would have seen him cross the lawn."
+              }
+            ]
+          },
+          {
+            "text": "총을 쏜 뒤 담 밖에서 자동차 엔진 소리를 들은 것 같다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 282행",
+                "quote": "Raymonde and Victor remembered that, after the shot, they had seemed to hear the throb of a motorcar."
+              }
+            ]
+          },
+          {
+            "text": "사건 전날 오후 네 시쯤 숲 사이 움푹한 길에서 수염 난 젊은 남자가 숨으려는 듯한 모습을 보았지만 얼굴은 확실하지 않다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 542행",
+                "quote": "I met in the sunk road a young man of monsieur’s height, dressed like him and wearing a beard cut in the same way"
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [],
+        "lies": [],
+        "silenceTopics": [],
+        "pressureResponse": "의심받으면 기분 나빠하면서도 물러서지 않고, 자신이 본 것을 처음과 똑같이 다시 설명한다. 보지 못한 일은 끝까지 모른다고 한다.",
+        "statementChanges": []
+      }
+    },
+    {
+      "key": "sus-3",
+      "entityId": null,
+      "name": "쉬잔 드 제브르",
+      "role": "제브르 백작의 외동딸. 금발의 여리고 겁이 많은 아가씨. 내실에 가장 먼저 들어가 쓰러진 아버지가 깨어나며 한 말을 들었다.",
+      "publicIntro": "제브르 백작의 딸로, 아버지와 함께 성에서 산다.",
+      "canConverse": true,
+      "isCulprit": false,
+      "spriteKey": "npc-lady-01",
+      "persona": {
+        "speechStyle": "아직 충격이 가시지 않아 작고 떨리는 목소리로, 말을 자주 끊으며 이야기한다. 아버지를 깊이 믿고 걱정하며, 기억이 흐릿한 부분은 머뭇거리며 고쳐 말한다.",
+        "knownFacts": [
+          {
+            "text": "아버지의 침실은 내실 바로 옆이고, 다발의 방은 성의 반대쪽 끝에 있다.",
+            "sourceRefs": [
+              {
+                "location": "1장 44행",
+                "quote": "At the other end of the house. He could never hear."
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "누가 다발을 찔렀는지는 보지 못해 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "다발이 침입자들과 어떤 관계였는지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "응접실 그림이 진품인지 아닌지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "총에 맞은 남자가 누구인지, 지금 어디 있는지는 알지 못한다.",
+            "sourceRefs": []
+          }
+        ],
+        "statements": [
+          {
+            "text": "개 때문에 잠이 깬 것 같고, 새벽 네 시쯤 응접실에서 누가 걷는 소리를 들었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 32행",
+                "quote": "I suppose the dog woke me"
+              }
+            ]
+          },
+          {
+            "text": "창가에서 분수 근처를 지나 달아나는 남자를 처음 보았고, 이어 사다리로 내려가는 두 번째 남자를 보았는데 둘 다 무언가를 들고 있었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 50행",
+                "quote": "A man was walking away at a rapid pace. He carried under his arm a fairly large load"
+              }
+            ]
+          },
+          {
+            "text": "레몽드가 하인을 부르는 벨을 누른 뒤, 아래층에서 가구가 넘어지는 몸싸움 소리와 사람이 죽어 가는 듯한 신음을 들었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 74행",
+                "quote": "the sound of a struggle, a crash of furniture overturned, words, exclamations and then, horrible and ominous, a hoarse groan"
+              }
+            ]
+          },
+          {
+            "text": "응접실에서 본 랜턴을 든 남자는 보통 키에 마른 편이었던 것 같다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 238행",
+                "quote": "I thought he was about the middle height and slender."
+              }
+            ]
+          },
+          {
+            "text": "가장 먼저 내실로 달려가 보니 달빛 아래 아버지와 다발이 나란히 쓰러져 있었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 82행",
+                "quote": "By the slanting rays of the moon, she saw two apparently lifeless bodies lying close to each other on the floor."
+              }
+            ]
+          },
+          {
+            "text": "아버지는 잠시 뒤 정신을 차리고 '걱정 마라, 나는 다치지 않았다. 다발은? 살아 있니? 칼은? 칼은?' 하고 말했다고 증언한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 88행",
+                "quote": "Don’t be afraid﻿—I am not wounded﻿—Daval?﻿—Is he alive?﻿—The knife?﻿—The knife?"
+              }
+            ]
+          },
+          {
+            "text": "그 말을 들은 직후 하인 두 명이 촛불을 들고 왔고, 레몽드가 다발을 살폈다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 90행",
+                "quote": "Two menservants now arrived with candles."
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [],
+        "lies": [],
+        "silenceTopics": [],
+        "pressureResponse": "강하게 몰아붙이면 겁을 먹고 울먹이며 말이 짧아진다. 아버지를 의심하는 말에는 서운해하지만, 자신이 들은 아버지의 말 자체는 바꾸지 않는다.",
+        "statementChanges": []
+      }
+    },
+    {
+      "key": "sus-4",
+      "entityId": null,
+      "name": "빅토르",
+      "role": "성의 하인. 총소리 뒤 레몽드의 지시로 폐허 왼쪽 담의 작은 문을 지켰다. 도주자가 폐허 안에 있다고 굳게 믿는다.",
+      "publicIntro": "앙브뤼메지 성에서 일하는 하인이다.",
+      "canConverse": true,
+      "isCulprit": false,
+      "spriteKey": "npc-manservant-01",
+      "persona": {
+        "speechStyle": "공손하지만 혈기 있는 젊은 하인의 말투다. 자기가 지킨 문 이야기에는 자신만만하게 힘주어 말한다.",
+        "knownFacts": [
+          {
+            "text": "성의 하인들은 다발이 늘 아주 이른 시각에 잠자리에 들었다는 것을 안다.",
+            "sourceRefs": [
+              {
+                "location": "2장 901행",
+                "quote": "The servants say, on the contrary, that he went to bed regularly at a very early hour."
+              }
+            ]
+          },
+          {
+            "text": "총소리 뒤 들린 자동차 엔진 소리는 성 쪽이 아니라 폐허 옆 작은 문 밖, 담과 덤불 사이의 움푹한 길 쪽에서 났다. 나중에 그 길 먼지에서 미끄럼 방지 타이어 자국이 발견됐다.",
+            "sourceRefs": [
+              {
+                "location": "1장 282행",
+                "quote": "It opened on a sunk road running between the park wall and a copsewood containing some abandoned quarries."
+              },
+              {
+                "location": "1장 282행",
+                "quote": "the dust of the road bore marks of anti-skid pneumatic tires. Raymonde and Victor remembered that, after the shot, they had seemed to hear the throb of a motorcar."
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "내실 안에서 무슨 일이 있었는지, 누가 다발을 찔렀는지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "응접실 그림이 진품인지 아닌지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "총에 맞은 남자가 누구인지, 지금 폐허 어디에 있는지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "들라트르 외과의가 실제로 어디서 누구를 수술했는지는 알지 못한다.",
+            "sourceRefs": []
+          }
+        ],
+        "statements": [
+          {
+            "text": "벨 소리를 듣고 알베르와 함께 촛불을 들고 내려갔을 때 다발은 이미 죽어 가고 있었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 90행",
+                "quote": "Two menservants now arrived with candles."
+              }
+            ]
+          },
+          {
+            "text": "아가씨가 총을 쏜 뒤 지시를 받고 계단으로 내려가 담의 작은 문으로 곧장 달려갔다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 96행",
+                "quote": "You had better go down by the staircase and make straight for the little door in the wall."
+              }
+            ]
+          },
+          {
+            "text": "작은 문에 직접 가 보았고 그 문의 열쇠를 지금 가지고 있다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 126행",
+                "quote": "I’ve been there; here’s the key."
+              }
+            ]
+          },
+          {
+            "text": "그 뒤 아가씨와 함께 회랑 근처를 뒤졌지만 남자를 붙잡지 못했다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 118행",
+                "quote": "Thirty paces farther, he found Raymonde, who was searching with Victor."
+              },
+              {
+                "location": "1장 122행",
+                "quote": "There’s no laying one’s hands on him"
+              }
+            ]
+          },
+          {
+            "text": "자기가 작은 문 쪽으로 가는 동안 아가씨와 알베르가 남자를 보고 있었으니 문으로 나갔을 리 없다고 주장하지만, 그동안 남자를 직접 본 것은 아니다.",
+            "sourceRefs": [
+              {
+                "location": "1장 288행",
+                "quote": "I was here while mademoiselle and Albert still had him in view."
+              }
+            ]
+          },
+          {
+            "text": "총소리 뒤 담 밖에서 자동차 엔진 소리를 들은 것 같다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 282행",
+                "quote": "Raymonde and Victor remembered that, after the shot, they had seemed to hear the throb of a motorcar."
+              }
+            ]
+          },
+          {
+            "text": "나중에 농부 부자, 알베르, 아가씨와 함께 덤불과 담쟁이, 묘석 밑까지 뒤졌고 예배당이 잠겨 있고 유리창이 멀쩡한 것을 확인했다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 136행",
+                "quote": "They made sure that the chapel was properly locked and that none of the panes were broken."
+              }
+            ]
+          },
+          {
+            "text": "다발 씨는 늘 아주 일찍 잠자리에 드는 분이었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "2장 901행",
+                "quote": "The servants say, on the contrary, that he went to bed regularly at a very early hour."
+              }
+            ]
+          },
+          {
+            "text": "다발 씨가 자기 방에서 자주 편지를 썼고, 파리로 가는 편지를 부치는 일이 잦았다고 말한다. 받는 사람이 누구였는지는 보지 못했다.",
+            "sourceRefs": [
+              {
+                "location": "2장 913행",
+                "quote": "on one of the sheets of the blotting-pad on which he used to write"
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [],
+        "lies": [],
+        "silenceTopics": [],
+        "pressureResponse": "자기가 문을 제대로 지키지 않았다는 식으로 몰면 발끈하며 그 남자는 분명히 폐허 안에 있다고 거듭 주장한다. 보지 못한 일은 지어내지 않는다.",
+        "statementChanges": []
+      }
+    },
+    {
+      "key": "sus-5",
+      "entityId": null,
+      "name": "알베르",
+      "role": "성의 두 번째 하인. 총소리 뒤 창가에서 도주자를 지켜보다 회랑 뒤로 놓쳤다.",
+      "publicIntro": "앙브뤼메지 성에서 일하는 하인이다.",
+      "canConverse": true,
+      "isCulprit": false,
+      "spriteKey": "npc-workman-01",
+      "persona": {
+        "speechStyle": "말수가 적고 신중한 하인의 말투다. 본 것을 짧게 사실대로 말하고, 추측은 '제 생각에는' 하고 조심스럽게 덧붙인다.",
+        "knownFacts": [
+          {
+            "text": "성의 하인들은 다발이 늘 아주 이른 시각에 잠자리에 들었다는 것을 안다.",
+            "sourceRefs": [
+              {
+                "location": "2장 901행",
+                "quote": "The servants say, on the contrary, that he went to bed regularly at a very early hour."
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "내실 안에서 무슨 일이 있었는지, 누가 다발을 찔렀는지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "응접실 그림이 진품인지 아닌지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "총에 맞은 남자가 누구인지, 지금 폐허 어디에 있는지는 알지 못한다.",
+            "sourceRefs": []
+          }
+        ],
+        "statements": [
+          {
+            "text": "아가씨가 총을 쏜 뒤 창가에서 남자가 풀밭을 기어가는 것을 직접 보았다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 102행",
+                "quote": "Yes, he’s crawling in the grass."
+              }
+            ]
+          },
+          {
+            "text": "남자가 회랑 뒤로 몸을 끌고 들어간 뒤로는 창가에서 보이지 않게 되었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 116행",
+                "quote": "He’s dragged himself behind the cloister. I can’t see him."
+              }
+            ]
+          },
+          {
+            "text": "총을 들고 내려간 아가씨도 회랑을 돌아간 뒤로는 창가에서 보이지 않았다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 118행",
+                "quote": "Raymonde went round the old cloisters, to cut off the man’s retreat, and Albert soon lost sight of her."
+              }
+            ]
+          },
+          {
+            "text": "회랑 오른쪽은 탁 트인 잔디밭이라 그쪽으로 갔다면 창가에서 보였을 것이라고 자기 판단을 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 106행",
+                "quote": "There’s no way of escape for him. On the right of the ruins is the open lawn"
+              }
+            ]
+          },
+          {
+            "text": "몇 분이 지나도 아가씨가 돌아오지 않아 사다리로 내려가 보니, 서른 걸음쯤 떨어진 곳에서 아가씨가 빅토르와 함께 수색하고 있었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 118행",
+                "quote": "Thirty paces farther, he found Raymonde, who was searching with Victor."
+              }
+            ]
+          },
+          {
+            "text": "함께 수색하던 사람들이 남자가 쓰러졌던 자리에서 부드러운 담황색 가죽 운전사 모자 하나를 주웠다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 138행",
+                "quote": "they picked up a chauffeur’s cap, in very soft buff leather; besides that, nothing."
+              }
+            ]
+          },
+          {
+            "text": "총소리에 깨어 나온 농부 부자에게서 오는 길에 아무도 마주치지 않았다고 들었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 132행",
+                "quote": "They had met no one."
+              }
+            ]
+          },
+          {
+            "text": "다발 씨는 늘 아주 일찍 잠자리에 드는 분이었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "2장 901행",
+                "quote": "The servants say, on the contrary, that he went to bed regularly at a very early hour."
+              }
+            ]
+          },
+          {
+            "text": "다발 씨가 자기 방에서 자주 편지를 썼고, 파리로 가는 편지를 부치는 일이 잦았다고 말한다. 받는 사람이 누구였는지는 보지 못했다.",
+            "sourceRefs": [
+              {
+                "location": "2장 913행",
+                "quote": "on one of the sheets of the blotting-pad on which he used to write"
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [],
+        "lies": [],
+        "silenceTopics": [],
+        "pressureResponse": "추궁을 받으면 당황하지만 같은 내용을 차분히 되풀이한다. 모르는 것은 모른다고 하고, 보지 못한 일을 보았다고 하지 않는다.",
+        "statementChanges": []
+      }
+    },
+    {
+      "key": "sus-6",
+      "entityId": null,
+      "name": "케비용 경사",
+      "role": "우빌라리비에르 헌병대 경사. 사건 아침부터 정원 출입구를 지키며 수색을 지휘했다. 화재 날 밤 부하 둘이 묶인 일로 도주자를 일당이 데려갔다고 믿는다.",
+      "publicIntro": "우빌라리비에르 헌병대의 경사로, 사건 아침부터 성의 수색을 맡고 있다.",
+      "canConverse": true,
+      "isCulprit": false,
+      "spriteKey": "npc-uniform-man-01",
+      "persona": {
+        "speechStyle": "투박하고 우직한 헌병의 말투로, 보고하듯 또박또박 말한다. 일당에게 속은 이야기가 나오면 분해하며 목소리가 커진다.",
+        "knownFacts": [
+          {
+            "text": "사건 아침 여섯 시에 연락을 받고 출동해 정원의 모든 출구를 지키게 했다.",
+            "sourceRefs": [
+              {
+                "location": "1장 154행",
+                "quote": "every outlet of the park was held. Escape was impossible."
+              }
+            ]
+          }
+        ],
+        "unknownFacts": [
+          {
+            "text": "내실 안에서 무슨 일이 있었는지, 누가 다발을 찔렀는지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "응접실 그림이 진품인지 아닌지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "총에 맞은 남자가 누구인지, 지금 어디 있는지는 알지 못한다.",
+            "sourceRefs": []
+          },
+          {
+            "text": "다발이 누구와 편지를 주고받았는지는 알지 못한다.",
+            "sourceRefs": []
+          }
+        ],
+        "statements": [
+          {
+            "text": "디에프의 모자 가게 주인 메그레에게 부하를 보내 물어보니, 마지막 남은 노란 가죽 운전사 모자를 사건 이튿날 아침 여덟 시에 한 마부가 손님용이라며 사 갔다고 했다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 316행",
+                "quote": "The cap was bought this morning."
+              },
+              {
+                "location": "1장 304행",
+                "quote": "This was the only one left."
+              }
+            ]
+          },
+          {
+            "text": "달아난 마부는 하인의 자전거를 빌려 떠날 때 주머니에서 노란 가죽 모자를 꺼내 썼다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 342행",
+                "quote": "he took a cap from his pocket and put it on."
+              }
+            ]
+          },
+          {
+            "text": "수사 관계자를 태워 온 마부는 점심을 먹고 자전거를 빌려 달아났고, 남긴 외투 주머니에서 '그 아가씨가 두목을 죽였다면 가만두지 않겠다'는 연필 쪽지가 나왔다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 370행",
+                "quote": "Woe betide the young lady, if she has killed the governor!"
+              }
+            ]
+          },
+          {
+            "text": "그 마부는 아르크 숲까지 자전거로 가 도랑에 버리고 생니콜라 마을에서 파리로 전보를 쳤다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "2장 721행",
+                "quote": "after throwing his bicycle into a ditch, he had gone to the village of Saint-Nicolas, whence he had dispatched the following telegram:"
+              }
+            ]
+          },
+          {
+            "text": "폐허 풀밭에 누가 기어간 자국과 거무스름한 핏자국 두 군데가 있었지만 회랑 끝 모퉁이부터는 솔잎 바닥이라 흔적이 끊겼다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 280행",
+                "quote": "After the turn at the end of the cloisters, there was nothing more to be seen, as the nature of the ground, here covered with pine-needles, did not lend itself to the imprint of a body."
+              }
+            ]
+          },
+          {
+            "text": "작은 문 밖 길의 먼지에 미끄럼 방지 타이어 자국이 있었고, 나중에 보니 작은 문의 자물쇠가 억지로 열려 있었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 282행",
+                "quote": "the dust of the road bore marks of anti-skid pneumatic tires."
+              }
+            ]
+          },
+          {
+            "text": "그날 밤 열한 시 십 분에 총소리가 나 모두 달려갔더니 헛간에 불이 났고, 불을 끄고 오니 폐허에 남겨 둔 르카뉘와 포시에가 작은 문 근처에서 눈이 가려지고 묶인 채 쓰러져 있었다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 606행",
+                "quote": "The two men were lying full length on the ground, bound and gagged, with bandages over their eyes."
+              }
+            ]
+          },
+          {
+            "text": "총소리와 불은 헌병들을 따돌리려는 수작이었고, 그 사이 일당이 부상자를 데려갔다고 생각한다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "1장 616행",
+                "quote": "Carrying off the wounded man, of course!"
+              }
+            ]
+          },
+          {
+            "text": "들라트르 외과의가 여관 방에서 수술했다고 해서 반경 1500야드 안의 여관이란 여관은 다 뒤졌지만 아무도 찾지 못했다고 말한다.",
+            "sourceRefs": [
+              {
+                "location": "2장 735행",
+                "quote": "Within a circle of five hundred yards, of a thousand yards, of fifteen hundred yards, they visited and ransacked everything that could pass for an inn."
+              }
+            ]
+          },
+          {
+            "text": "전보의 받는 곳 'A. L. N., 파리 45 우체국'이 다발 씨 방 압지에 거꾸로 찍힌 주소와 같다는 것이 이튿날 확인됐다고 들었다고 말한다. 그것이 무슨 뜻인지는 자기 판단을 보태지 않는다.",
+            "sourceRefs": [
+              {
+                "location": "2장 913행",
+                "quote": "The next day, it was discovered that the telegram sent by the sham flyman from Saint-Nicolas bore the same address: ‘A. L. N., Post-office 45.’"
+              }
+            ]
+          }
+        ],
+        "hiddenFacts": [],
+        "lies": [],
+        "silenceTopics": [],
+        "pressureResponse": "수색이 허술했다고 몰아붙이면 분해하며 하루 종일 덤불 하나 빼놓지 않고 뒤졌다고 항변한다. 자기 판단(일당이 부상자를 데려갔다)은 쉽게 굽히지 않지만, 확인하지 못한 사실은 지어내지 않는다.",
+        "statementChanges": []
+      }
+    },
+    {
+      "key": "sus-7",
+      "entityId": null,
+      "name": "샤르프네",
+      "role": "1년쯤 전 다발의 소개로 성에 와 다섯 달 동안 루벤스 그림을 모사한 화가. 그 모작이 진품과 바꿔치기되었다. 현재 행방불명.",
+      "publicIntro": "1년쯤 전 다섯 달 동안 성에 드나들며 그림을 그리던 젊은 화가다.",
+      "canConverse": false,
+      "isCulprit": false,
+      "spriteKey": null,
+      "persona": null
+    },
+    {
+      "key": "sus-8",
+      "entityId": null,
+      "name": "달아난 마부",
+      "role": "도둑 일당의 한 사람. 마부로 변장해 수사 관계자를 성까지 태워 와 현장을 살피고, 진짜 모자를 새 모자로 바꿔 가지고 달아났다.",
+      "publicIntro": "사건 이튿날 수사 관계자를 디에프에서 성까지 태워 온 뒤 사라진 마부다.",
+      "canConverse": false,
+      "isCulprit": false,
+      "spriteKey": null,
+      "persona": null
+    },
+    {
+      "key": "sus-9",
+      "entityId": null,
+      "name": "총에 맞은 도주자",
+      "role": "도둑 일당의 두목(아르센 뤼팽). 레몽드의 총에 맞아 폐허 안 은신처로 숨어들었다. 다발을 죽이지는 않았다.",
+      "publicIntro": "사건 당일 새벽 응접실에서 랜턴을 들고 있다가 총에 맞고 사라진 남자다.",
+      "canConverse": false,
+      "isCulprit": false,
+      "spriteKey": null,
+      "persona": null
+    }
+  ],
+  "evidences": [
+    {
+      "key": "evi-1",
+      "entityId": null,
+      "name": "피 묻은 칼",
+      "description": "내실에서 주워 응접실 벽난로 선반에 올려 둔 칼. 날에 피가 말라붙어 있다. 응접실 벽의 무기 장식에서 빠진 칼로, 레몽드가 총을 꺼낸 바로 그 장식의 것이다.",
+      "sourceRefs": [
+        {
+          "location": "1장 180행",
+          "quote": "the knife was picked up here. It comes from the same trophy in the drawing room from which my niece, Mlle. de Saint-Véran, snatched the gun."
+        }
+      ]
+    },
+    {
+      "key": "evi-2",
+      "entityId": null,
+      "name": "노란 가죽 운전사 모자",
+      "description": "응접실 벽난로 선반에 칼과 함께 보관 중인 부드러운 노란 가죽 운전사 모자. 디에프 라바르 거리의 모자 가게 '메그레'에서 판 것이다. 수색 기록에는 새벽에 도주자가 쓰러졌던 자리에서 운전사 모자 하나를 주웠다고 적혀 있다.",
+      "sourceRefs": [
+        {
+          "location": "1장 274행",
+          "quote": "M. Filleul took the leather cap from the mantel, examined it"
+        },
+        {
+          "location": "1장 276행",
+          "quote": "Tell him to go to Maigret, the hatter, in the Rue de la Barre"
+        },
+        {
+          "location": "1장 138행",
+          "quote": "they picked up a chauffeur’s cap, in very soft buff leather; besides that, nothing."
+        }
+      ]
+    },
+    {
+      "key": "evi-3",
+      "entityId": null,
+      "name": "장 다발의 시신",
+      "description": "평소 입던 벨벳 양복에 징을 박은 외출용 장화를 신은 채 반듯이 누워 있다. 조끼와 멜빵까지 갖춰 입었고, 깃과 넥타이는 벗겨져 있고, 열린 셔츠 사이로 가슴에 난 큰 칼자국 하나가 보인다. 의사는 한 번 찔려 즉사했다고 한다.",
+      "sourceRefs": [
+        {
+          "location": "1장 174행",
+          "quote": "Jean Daval, dressed in his usual velvet suit, with a pair of nailed boots on his feet, lay stretched on his back, with one arm folded beneath him."
+        },
+        {
+          "location": "1장 174행",
+          "quote": "His collar and tie had been removed and his shirt opened, revealing a large wound in the chest."
+        },
+        {
+          "location": "1장 176행",
+          "quote": "One blow of the knife was enough."
+        }
+      ]
+    },
+    {
+      "key": "evi-4",
+      "entityId": null,
+      "name": "다발의 침대와 슬리퍼",
+      "description": "성 반대쪽 끝에 있는 다발의 침실. 이불이 누웠던 것처럼 흐트러져 있고, 침대 발치에 슬리퍼가 가지런히 놓여 있다.",
+      "sourceRefs": [
+        {
+          "location": "2장 901행",
+          "quote": "why did he disarrange his bedclothes, to make believe that he had gone to bed?"
+        },
+        {
+          "location": "2장 901행",
+          "quote": "his slippers were at the foot of the bed."
+        }
+      ]
+    },
+    {
+      "key": "evi-5",
+      "entityId": null,
+      "name": "다발의 압지",
+      "description": "다발의 방 책상에 있는 압지(잉크를 빨아들이는 종이) 묶음. 한 장에 뒤집힌 글씨가 찍혀 있어 거울에 비춰 보면 'A. L. N. 씨, 파리 45 우체국'(원문 표기: Monsieur A. L. N., Post-office 45, Paris)이라고 읽힌다.",
+      "sourceRefs": [
+        {
+          "location": "2장 913행",
+          "quote": "this address: ‘Monsieur A. L. N., Post-office 45, Paris.’ You will find it there still, traced the reverse way on the blotting-paper."
+        }
+      ]
+    },
+    {
+      "key": "evi-6",
+      "entityId": null,
+      "name": "생니콜라 우체국 전보 사본",
+      "description": "달아난 마부가 생니콜라 마을 우체국에서 보낸 전보의 사본. 받는 곳은 'A. L. N., 파리 45 우체국'. 내용: '상황 절망적. 수술 급히 필요. 명의를 국도 14호로 보낼 것.' 받는 곳의 표기가 성 안 어딘가에서 본 듯 낯익다.",
+      "sourceRefs": [
+        {
+          "location": "2장 723행",
+          "quote": "A. L. N., Post-office 45, Paris."
+        },
+        {
+          "location": "2장 727행",
+          "quote": "Situation desperate. Operation urgently necessary. Send celebrity by national road fourteen."
+        }
+      ]
+    },
+    {
+      "key": "evi-7",
+      "entityId": null,
+      "name": "마부 외투 속 쪽지",
+      "description": "달아난 마부가 두고 간 외투 주머니에서 나온, 네 번 접은 종이. 서툰 연필 글씨로 '그 아가씨가 두목을 죽였다면 가만두지 않겠다!'라고 적혀 있다.",
+      "sourceRefs": [
+        {
+          "location": "1장 370행",
+          "quote": "Woe betide the young lady, if she has killed the governor!"
+        }
+      ]
+    },
+    {
+      "key": "evi-8",
+      "entityId": null,
+      "name": "응접실에 걸린 그림 네 점",
+      "description": "창 맞은편 벽에 걸린, 신화 장면을 그린 그림 네 점. 당대의 액자에 들어 있으며, 백작이 외삼촌에게서 물려받은 루벤스의 작품으로 알려져 있다. 응접실의 가구와 장식은 하나도 빠짐없이 제자리에 있고, 양옆 벽의 태피스트리도 그대로다.",
+      "sourceRefs": [
+        {
+          "location": "1장 156행",
+          "quote": "On the panels of the wall facing the windows were four fine canvases, in contemporary frames, representing mythological scenes."
+        },
+        {
+          "location": "1장 156행",
+          "quote": "These were the famous pictures by Rubens which had been left to the Comte de Gesvres"
+        },
+        {
+          "location": "1장 156행",
+          "quote": "They at once remarked the perfect order that prevailed in the drawing room."
+        }
+      ]
+    },
+    {
+      "key": "evi-9",
+      "entityId": null,
+      "name": "신문 광고란",
+      "description": "「르 주르날」, 「에코 드 파리」, 「르 마탱」의 광고란에 같은 문구의 짧은 광고가 실려 있다. '그림을 되살 용의가 있음.' 광고를 낸 사람의 이름은 없다.",
+      "sourceRefs": [
+        {
+          "location": "2장 867행",
+          "quote": "The paragraph inserted in the agony column of the Journal, the Écho de Paris and the Matin runs, ‘Am prepared to buy back the pictures.’"
+        }
+      ]
+    },
+    {
+      "key": "evi-10",
+      "entityId": null,
+      "name": "외과의 납치 신문 기사",
+      "description": "「그랑 주르날」 기사 두 편. 파리의 외과의 들라트르는 아내, 딸과 함께 극장에 있다가 밤 열 시쯤 경찰을 사칭한 남자에게 이끌려 자동차로 떠났고, 이튿날 아침 아홉 시에 진료소로 돌아왔다. 의사가 기자에게 한 말: \"오가는 데 각각 네 시간쯤 걸렸습니다.\" \"즉시 수술해야 하는 환자였고, 수술은 잘됐지만 뒤탈이 위험할 수 있습니다.\" \"여관 방인 데다 제대로 돌볼 방법이 거의 없는, 아주 나쁜 형편입니다.\" \"맹세를 했고, 1만 프랑을 받았습니다. 입을 다물지 않으면 그 돈을 도로 빼앗긴다고 했습니다.\" 경찰이 계속 물었지만 환자와 지나간 길에 대해서는 더 말하지 않았다.",
+      "sourceRefs": [
+        {
+          "location": "2장 689행",
+          "quote": "About four hours and as long returning."
+        },
+        {
+          "location": "2장 693행",
+          "quote": "I was taken to see a patient whose condition rendered an immediate operation necessary."
+        },
+        {
+          "location": "2장 701행",
+          "quote": "A room in an inn"
+        },
+        {
+          "location": "2장 709행",
+          "quote": "In the first place, I have taken an oath; and, secondly, I have received a present of ten thousand francs for my free surgery."
+        },
+        {
+          "location": "2장 715행",
+          "quote": "has not yet succeeded in extracting any more precise particulars from him"
+        },
+        {
+          "location": "2장 651행",
+          "quote": "was present, with his wife and daughter, at the performance"
+        },
+        {
+          "location": "2장 681행",
+          "quote": "Dr. Delattre was brought back to 78, Rue Duret, at nine o’clock this morning"
+        },
+        {
+          "location": "2장 709행",
+          "quote": "If I do not keep silence, this sum will be taken from me."
+        }
+      ]
+    },
+    {
+      "key": "evi-11",
+      "entityId": null,
+      "name": "폐허의 핏자국",
+      "description": "레몽드가 남자를 쏜 묘석 근처에서 회랑 쪽으로 풀이 짓눌린 자국이 이어지고, 두 군데에 거무스름하게 마른 피가 있다. 회랑 끝 모퉁이를 돌면 솔잎이 깔린 바닥이라 흔적이 끊긴다. 근처의 작은 예배당은 잠겨 있고 유리창도 깨진 데가 없다.",
+      "sourceRefs": [
+        {
+          "location": "1장 280행",
+          "quote": "In two places, marks of blackened blood, now almost dried up, were observed."
+        },
+        {
+          "location": "1장 136행",
+          "quote": "They made sure that the chapel was properly locked and that none of the panes were broken."
+        }
+      ]
+    },
+    {
+      "key": "evi-12",
+      "entityId": null,
+      "name": "어지러운 내실",
+      "description": "응접실과 백작의 침실 사이의 작은 내실. 의자 두 개가 넘어지고 탁자 하나는 산산조각 났으며, 여행용 시계와 서류철, 편지지 상자가 바닥에 흩어져 있다. 흩어진 편지지 몇 장에 피가 묻어 있다. 바로 옆 응접실은 아무것도 흐트러지지 않았다.",
+      "sourceRefs": [
+        {
+          "location": "1장 172행",
+          "quote": "Two chairs were overturned, one of the tables smashed to pieces and several objects"
+        },
+        {
+          "location": "1장 172행",
+          "quote": "And there was blood on some of the scattered pieces of notepaper."
+        }
+      ]
+    }
+  ],
+  "trick": {
+    "summary": "비서 다발은 도둑 일당을 성에 끌어들인 공범이었고, 내실에서 마주친 백작과 맞붙어 싸우다 백작에게 찔려 죽었다. 일당은 미리 만들어 둔 모작으로 루벤스 그림 네 점을 바꿔치기해 가져갔으며, 총에 맞은 두목은 폐허 밖으로 나가지 못하고 그 안에 숨어 있었다(여관 이야기는 수색을 돌려놓은 거짓 정보였다).",
+    "elements": [
+      {
+        "key": "trk-1",
+        "entityId": null,
+        "orderIndex": 1,
+        "description": "비서 장 다발은 도둑 일당과 내통한 공범으로, 그날 밤 일당을 응접실로 들였다.",
+        "rubric": {
+          "items": [
+            {
+              "itemId": "trk-1-i1",
+              "label": "다발의 정체",
+              "criterion": "다발이 피해자이기만 한 것이 아니라 침입자(도둑 일당)와 한패였음을 밝힘",
+              "acceptExamples": [
+                "다발이 도둑들과 한패였다",
+                "비서가 내통해서 도둑을 성 안으로 들였다",
+                "다발은 일당의 끄나풀이었다"
+              ],
+              "rejectExamples": [
+                "다발은 도둑을 막으려다 살해당했다",
+                "다발은 우연히 깨어 있다가 휘말렸다"
+              ]
+            }
+          ],
+          "easyFeedback": {
+            "guideQuestion": "새벽 네 시에 깨어 있던 다발은 왜 장화까지 신고 있었을까요? 그의 책상에 남은 주소는 다른 어디에서 또 나왔나요?",
+            "evidenceKeys": [
+              "evi-3",
+              "evi-4",
+              "evi-5",
+              "evi-6"
+            ],
+            "suspectKeys": [
+              "sus-4",
+              "sus-5",
+              "sus-6"
+            ]
+          }
+        },
+        "supportingClues": [
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-3",
+            "note": "새벽 네 시인데 낮처럼 옷과 징 박은 장화를 다 갖춰 입고 있었다"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-4",
+            "note": "이불은 흐트러져 있지만 슬리퍼는 침대 발치에 그대로 있고, 다발은 장화를 신고 있었다"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-4",
+            "note": "하인들은 다발이 늘 일찍 잤다고 말해 백작의 '밤늦게 일했다'와 어긋난다"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-5",
+            "note": "압지의 A. L. N. 주소가 일당의 전보 수신처(evi-6)와 같다"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-6",
+            "note": "달아난 마부의 전보가 다발이 쓰던 주소로 보내졌다"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-6",
+            "note": "전보 수신처가 다발 방 압지의 주소와 같다는 것이 확인됐다고 들었다"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-4",
+            "note": "다발이 방에서 편지를 자주 썼고 파리로 부치는 일이 잦았다"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-5",
+            "note": "다발이 방에서 편지를 자주 썼고 파리로 부치는 일이 잦았다"
+          }
+        ]
+      },
+      {
+        "key": "trk-2",
+        "entityId": null,
+        "orderIndex": 2,
+        "description": "다발을 찔러 죽인 사람은 도주자가 아니라 제브르 백작이다. 백작은 내실에서 다발과 맞붙어 싸우다 방어하는 과정에서 그를 찔렀고, 이 사실을 숨겼다.",
+        "rubric": {
+          "items": [
+            {
+              "itemId": "trk-2-i1",
+              "label": "찌른 사람",
+              "criterion": "다발을 칼로 찌른 사람이 백작임을 밝히고, 도주한 침입자는 살인자가 아님을 구분함",
+              "acceptExamples": [
+                "백작이 다발을 찔렀다",
+                "살인자와 도망친 남자는 다른 사람이다. 찌른 건 백작이다"
+              ],
+              "rejectExamples": [
+                "총에 맞은 도주자가 다발을 찔렀다",
+                "다발은 스스로 찔렀다"
+              ]
+            },
+            {
+              "itemId": "trk-2-i2",
+              "label": "찌르게 된 정황",
+              "criterion": "백작이 일방적·계획적으로 죽인 것이 아니라, 내실에서 다발과 몸싸움을 벌이다 방어하는 과정에서 찔렀다는 취지를 밝힘. 누가 먼저 칼을 들었는지, 칼을 빼앗은 순서는 요구하지 않음",
+              "acceptExamples": [
+                "다발과 몸싸움을 하다가 백작이 찔렀다",
+                "공범인 다발과 맞닥뜨려 싸우는 중에 막으려다 찔렀다",
+                "정당방위였다",
+                "다발이 칼을 들고 덤벼서 백작이 빼앗아 찔렀다"
+              ],
+              "rejectExamples": [
+                "백작이 다발을 미리 계획해서 죽였다",
+                "백작이 그림 일을 숨기려고 다발의 입을 막으려 죽였다"
+              ]
+            }
+          ],
+          "easyFeedback": {
+            "guideQuestion": "백작은 침입자에게 맞아 기절했다고 했어요. 그런데 깨어나자마자 뭐라고 말했는지 들은 사람이 있나요? 기절한 사람이 그걸 어떻게 알았을까요?",
+            "evidenceKeys": [
+              "evi-1",
+              "evi-12",
+              "evi-3"
+            ],
+            "suspectKeys": [
+              "sus-1",
+              "sus-3"
+            ]
+          }
+        },
+        "supportingClues": [
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-3",
+            "note": "쉬잔은 아래층에서 가구가 넘어지는 몸싸움 소리를 들었고, 깨어난 백작이 '칼은?'이라고 묻는 것을 직접 들었다. 맞아서 기절했다는 백작의 진술과 어긋난다"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-1",
+            "note": "백작 진술: 남자가 관자놀이를 쳐서 기절했고 그 뒤는 모른다"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-12",
+            "note": "의자가 넘어지고 탁자가 부서진 몸싸움 흔적은 내실에만 있고 응접실은 멀쩡하다"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-1",
+            "note": "칼은 응접실 무기 장식에서 나온 것으로, 집 안에 있던 물건이다"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-2",
+            "note": "응접실의 세 번째 남자는 빈손으로 나갔다"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-3",
+            "note": "다발이 일당과 한패였다면(trk-1) 내실에서 마주친 백작과 다발은 적으로 맞붙은 것이다"
+          }
+        ]
+      },
+      {
+        "key": "trk-3",
+        "entityId": null,
+        "orderIndex": 3,
+        "description": "일당이 가져간 것은 응접실의 루벤스 그림 네 점이다. 1년 전 화가 샤르프네가 만든 모작을 대신 걸어, 아무것도 없어지지 않은 것처럼 보이게 했다.",
+        "rubric": {
+          "items": [
+            {
+              "itemId": "trk-3-i1",
+              "label": "도둑맞은 물건",
+              "criterion": "도둑맞은 것이 응접실의 루벤스 그림(네 점)임을 밝힘",
+              "acceptExamples": [
+                "루벤스 그림을 훔쳐 갔다",
+                "응접실 그림 네 점이 도둑맞았다"
+              ],
+              "rejectExamples": [
+                "태피스트리를 훔쳤다",
+                "아무것도 도둑맞지 않았다"
+              ]
+            },
+            {
+              "itemId": "trk-3-i2",
+              "label": "감춘 방법",
+              "criterion": "진품을 미리 만든 모작(복제품)으로 바꿔 걸어 없어진 것이 없어 보이게 했음을 밝힘",
+              "acceptExamples": [
+                "화가가 그린 복제품으로 바꿔치기했다",
+                "지금 걸린 그림은 가짜다"
+              ],
+              "rejectExamples": [
+                "그림을 떼어 갔다가 다시 돌려놓았다"
+              ]
+            }
+          ],
+          "easyFeedback": {
+            "guideQuestion": "두 남자는 분명 무언가를 들고 나갔는데 없어진 물건은 없다고 해요. 두 말이 모두 사실이려면 어떻게 되어야 할까요? 1년 전 응접실에서 오래 일한 사람은 누구였나요?",
+            "evidenceKeys": [
+              "evi-8",
+              "evi-9"
+            ],
+            "suspectKeys": [
+              "sus-1",
+              "sus-2",
+              "sus-3"
+            ]
+          }
+        },
+        "supportingClues": [
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-2",
+            "note": "레몽드는 짐을 든 남자 둘이 정원을 가로질러 달아나는 것을 직접 보았다"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-3",
+            "note": "쉬잔도 두 남자가 무언가를 들고 있는 것을 직접 보았다"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-1",
+            "note": "백작은 없어진 물건이 없다고 하면서, 1년 전 화가가 다섯 달 동안 응접실에서 그 그림들을 베꼈다고 말한다(직접 허락한 일)"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-8",
+            "note": "응접실은 흐트러진 것 없이 그림 네 점도 제자리에 걸려 있다"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-9",
+            "note": "누군가 '그림을 되살 용의가 있음'이라는 광고를 냈다"
+          }
+        ]
+      },
+      {
+        "key": "trk-4",
+        "entityId": null,
+        "orderIndex": 4,
+        "description": "총에 맞은 도주자(일당의 두목)는 폐허를 빠져나가지 못하고 그 안에 숨어 있다. 외과의가 말한 '여관'은 믿을 수 없는 정보로, 수색을 폐허 밖으로 돌려놓았다.",
+        "rubric": {
+          "items": [
+            {
+              "itemId": "trk-4-i1",
+              "label": "도주자의 위치",
+              "criterion": "도주자가 폐허(수도원 유적) 구역을 벗어나지 못했고 그 안에 숨어 있음을 밝힘",
+              "acceptExamples": [
+                "부상자는 아직 폐허 안에 숨어 있다",
+                "수도원 폐허 어딘가에 은신처가 있다"
+              ],
+              "rejectExamples": [
+                "근처 여관에 숨어 있다",
+                "화재 때 일당이 멀리 데려갔다",
+                "작은 문으로 이미 달아났다"
+              ]
+            },
+            {
+              "itemId": "trk-4-i2",
+              "label": "여관 진술",
+              "criterion": "외과의의 '여관' 진술을 그대로 믿을 수 없다고 보고, 그 진술 때문에 수색이 폐허 밖(근처 여관)으로 향했다는 점을 설명함. 누가 시켰는지, 어떻게 협박했는지는 요구하지 않음",
+              "acceptExamples": [
+                "여관 이야기는 믿을 수 없고, 그 말 때문에 경찰이 엉뚱하게 여관만 뒤졌다",
+                "여관은 거짓 정보라서 수색이 폐허 밖으로 빠졌다",
+                "의사가 시킨 대로 거짓말을 해서 경찰이 여관을 찾아다녔다"
+              ],
+              "rejectExamples": [
+                "의사가 말한 여관을 더 넓게 찾아야 한다",
+                "여관 이야기는 사실이고 일당이 부상자를 여관으로 옮겼다"
+              ]
+            }
+          ],
+          "easyFeedback": {
+            "guideQuestion": "남자가 회랑 뒤로 사라진 뒤 작은 문과 잔디밭 쪽은 각각 누가 보고 있었나요? 여관을 다 뒤져도 없었다면, 의사의 말을 그대로 믿어도 될까요?",
+            "evidenceKeys": [
+              "evi-10",
+              "evi-11",
+              "evi-6"
+            ],
+            "suspectKeys": [
+              "sus-2",
+              "sus-4",
+              "sus-5",
+              "sus-6"
+            ]
+          }
+        },
+        "supportingClues": [
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-5",
+            "note": "알베르는 남자가 회랑 뒤로 기어 들어가는 것까지 직접 보았고, 그 뒤로 시야가 끊겼다"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-4",
+            "note": "빅토르는 곧장 작은 문으로 가서 열쇠를 가지고 있다. 문으로 나갔을 리 없다는 것은 그의 판단이다"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-2",
+            "note": "레몽드는 남자가 묘석 근처에서 쓰러지는 것을 직접 보았고, 작은 문과 잔디밭이 지켜지고 있었으니 나갈 수 없었다고 판단한다"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-11",
+            "note": "핏자국이 회랑 쪽으로 이어지다 솔잎 바닥에서 끊겼다"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-6",
+            "note": "전보에 '상황 절망적, 수술 급히 필요'라고 적혀 있다. 멀리 옮기기 어려운 상태다"
+          },
+          {
+            "type": "EVIDENCE",
+            "refKey": "evi-10",
+            "note": "의사는 환자와 길에 대해서는 말하지 않았지만 '여관 방'이라는 장소는 말했다"
+          },
+          {
+            "type": "TESTIMONY",
+            "refKey": "sus-6",
+            "note": "아침부터 정원 출구를 지켰고, 반경 1500야드 안의 여관을 다 뒤졌지만 아무도 찾지 못했다"
+          }
+        ]
+      }
+    ]
+  },
+  "revealExplanation": "■ 원작에서 확인된 사실\n장 다발은 20년을 함께한 백작을 배신하고, 디에프의 베르디에 부인에게 돈을 대려고 도둑 일당과 손잡았다. 그날 밤 그는 이불을 흐트러뜨려 잠든 것처럼 꾸미고 옷과 장화를 갖춰 입은 채 일당을 응접실로 들였다. 내실에서 소리가 나 문을 열었다가 백작과 마주치자 다발은 칼을 들고 덤볐고, 백작은 칼을 빼앗아 그를 찔렀다. 그 순간 일당의 두목이 백작을 쳐서 쓰러뜨렸다. 깨어난 백작이 '칼은?' 하고 물은 것은 자기가 칼을 썼기 때문이었다. 백작은 비서의 배신을 알리고 싶지 않아 침입자가 한 일처럼 말했다. 고등학생 이지도르 보트를레가 이 경위를 짚자 백작은 '모든 점에서 맞다'고 인정하고 다발이 공범에게 쓴 편지 초안을 내놓았다.\n\n일당이 가져간 것은 루벤스 그림 네 점이었다. 1년 전 다발의 추천으로 온 화가 샤르프네가 다섯 달 동안 만든 모작이 대신 걸려 있었다. 백작은 그림이 가짜라는 것을 처음부터 알았다고 인정했고, 신문 광고로 그림을 되사려 했다.\n\n총에 맞은 두목은 폐허 밖으로 나가지 못했다. 이어지는 장에서 폐허의 예배당 밑에 숨겨진 지하실이 그 은신처였음이 밝혀진다.\n\n■ 등장인물의 추정\n의사가 말한 '여관'은 존재하지 않으며, 의사는 가족을 해치겠다는 위협 때문에 시키는 대로 말했고, 일당은 헛간 화재로 헌병을 따돌린 사이 의사를 폐허로 데려왔다는 것은 보트를레의 추리다. 모자 가게의 증언으로 처음 주운 모자와 지금 남은 모자가 같은 것이 아님이 드러났고, 차장검사는 가짜 마부가 진짜 모자를 쓰고 갔다고 보았다. 누가 모자를 바꿔 놓았는지는 첫 두 장에서 확정되지 않는다. 압지와 전보의 'A. L. N.'을 Arsène LupiN으로 읽어 두목을 괴도 아르센 뤼팽으로 지목한 것도 보트를레이며, 가니마르 경감이 이에 동의했다.",
+  "glossary": [
+    {
+      "original": "Comte de Gesvres",
+      "korean": "제브르 백작",
+      "note": "성주"
+    },
+    {
+      "original": "Raymonde de Saint-Véran",
+      "korean": "레몽드 드 생베랑",
+      "note": "백작의 조카"
+    },
+    {
+      "original": "Suzanne de Gesvres",
+      "korean": "쉬잔 드 제브르",
+      "note": "백작의 딸"
+    },
+    {
+      "original": "Jean Daval",
+      "korean": "장 다발",
+      "note": "백작의 비서"
+    },
+    {
+      "original": "Victor",
+      "korean": "빅토르",
+      "note": "하인"
+    },
+    {
+      "original": "Albert",
+      "korean": "알베르",
+      "note": "하인"
+    },
+    {
+      "original": "Quevillon",
+      "korean": "케비용",
+      "note": "헌병대 경사"
+    },
+    {
+      "original": "Lecanu",
+      "korean": "르카뉘",
+      "note": "헌병"
+    },
+    {
+      "original": "Fossier",
+      "korean": "포시에",
+      "note": "헌병"
+    },
+    {
+      "original": "Charpenais",
+      "korean": "샤르프네",
+      "note": "화가"
+    },
+    {
+      "original": "Delattre",
+      "korean": "들라트르",
+      "note": "파리의 외과의"
+    },
+    {
+      "original": "Filleul",
+      "korean": "필뢸",
+      "note": "예심판사"
+    },
+    {
+      "original": "Maigret",
+      "korean": "메그레",
+      "note": "디에프의 모자 가게 주인"
+    },
+    {
+      "original": "Mme. Verdier",
+      "korean": "베르디에 부인",
+      "note": "디에프에 사는 여성"
+    },
+    {
+      "original": "Marqués de Bobadilla",
+      "korean": "보바디야 후작",
+      "note": "백작의 외삼촌"
+    },
+    {
+      "original": "Rubens",
+      "korean": "루벤스",
+      "note": "화가"
+    },
+    {
+      "original": "Ambrumésy",
+      "korean": "앙브뤼메지",
+      "note": "성과 수도원 폐허가 있는 곳"
+    },
+    {
+      "original": "Dieppe",
+      "korean": "디에프",
+      "note": "지명"
+    },
+    {
+      "original": "Ouville-la-Rivière",
+      "korean": "우빌라리비에르",
+      "note": "헌병대가 있는 마을"
+    },
+    {
+      "original": "Saint-Nicolas",
+      "korean": "생니콜라",
+      "note": "전보를 보낸 마을"
+    },
+    {
+      "original": "Arques",
+      "korean": "아르크",
+      "note": "숲 이름"
+    },
+    {
+      "original": "Veules",
+      "korean": "뵐",
+      "note": "지명"
+    },
+    {
+      "original": "Rue de la Barre",
+      "korean": "라바르 거리",
+      "note": "디에프의 거리"
+    },
+    {
+      "original": "Grand Journal",
+      "korean": "그랑 주르날",
+      "note": "신문"
+    },
+    {
+      "original": "Arsène Lupin",
+      "korean": "아르센 뤼팽",
+      "note": "리빌 해설에만 쓴다"
+    }
+  ],
+  "map": {
+    "mapUrl": "/assets/maps/country-estate.json",
+    "spawnX": 528,
+    "spawnY": 400,
+    "collisionLayer": "collision",
+    "interactionRadiusPx": 48,
+    "hotspots": [
+      {
+        "type": "SUSPECT",
+        "key": "sus-1",
+        "x": 144,
+        "y": 144
+      },
+      {
+        "type": "SUSPECT",
+        "key": "sus-2",
+        "x": 624,
+        "y": 240
+      },
+      {
+        "type": "SUSPECT",
+        "key": "sus-3",
+        "x": 240,
+        "y": 176
+      },
+      {
+        "type": "SUSPECT",
+        "key": "sus-4",
+        "x": 464,
+        "y": 720
+      },
+      {
+        "type": "SUSPECT",
+        "key": "sus-5",
+        "x": 752,
+        "y": 528
+      },
+      {
+        "type": "SUSPECT",
+        "key": "sus-6",
+        "x": 688,
+        "y": 688
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-1",
+        "x": 656,
+        "y": 112
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-2",
+        "x": 560,
+        "y": 592
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-3",
+        "x": 432,
+        "y": 112
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-4",
+        "x": 944,
+        "y": 80
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-5",
+        "x": 848,
+        "y": 176
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-6",
+        "x": 688,
+        "y": 336
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-7",
+        "x": 784,
+        "y": 432
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-8",
+        "x": 528,
+        "y": 80
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-9",
+        "x": 912,
+        "y": 368
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-10",
+        "x": 912,
+        "y": 272
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-11",
+        "x": 368,
+        "y": 624
+      },
+      {
+        "type": "EVIDENCE",
+        "key": "evi-12",
+        "x": 336,
+        "y": 112
+      }
+    ]
+  }
+}
