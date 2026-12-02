@@ -52,7 +52,7 @@ class HintPromptBuilderTest {
                         "사건 소개: " + ClocktowerCaseFixture.INTRODUCTION,
                         "수사 목표: " + ClocktowerCaseFixture.INVESTIGATION_GOAL,
                         "- Harris → 해리스 (집사)",
-                        "- 해리스: 저택의 집사\n- 마거릿: 저택의 가정부\n- 엘리스",
+                        "- 해리스: 저택의 집사\n- 마거릿: 저택의 가정부\n- 엘리스 (대화 불가): 주치의\n- 톰\n",
                         "- 서재의 작은 상자: 책장 뒤에서",
                         "범인: 해리스\n범행 방법 요약: " + ClocktowerCaseFixture.TRICK_SUMMARY,
                         "범행 방법의 핵심 요소:\n- " + ClocktowerCaseFixture.TRICK_ELEMENT_DESCRIPTION,
@@ -60,8 +60,10 @@ class HintPromptBuilderTest {
                         "#### 대화 상대: 마거릿\n- 플레이어의 질문: 9시 15분에 뭘 들었나요?\n- 마거릿의 진술: 서재에서 주인님 목소리를 들었어요.",
                         "1. 질문: 누구부터 만나야 하나요?\n   답변: 저택 사람들의 행적부터 들어 보세요.",
                         "범인의 이름이나 범행 방법을 그대로 말하지 않는다",
-                        "확정된 사실처럼 말하지 않는다")
-                .doesNotContain("{{", "culprit", "isCulprit", QUESTION);
+                        "확정된 사실처럼 말하지 않는다",
+                        "물어보라고 안내하는 것은 대화할 수 있는 인물에게만 한다",
+                        "답변에서 어떤 인물이 대화할 수 있는지 없는지는 말하지 않는다")
+                .doesNotContain("{{", "culprit", "isCulprit", "canConverse", "해리스 (대화 불가)", "마거릿 (대화 불가)", "톰 (대화 불가)", QUESTION);
     }
 
     @Test
@@ -110,9 +112,10 @@ class HintPromptBuilderTest {
                 ClocktowerCaseFixture.INVESTIGATION_GOAL,
                 ClocktowerCaseFixture.BACKGROUND_KNOWLEDGE,
                 ClocktowerCaseFixture.GLOSSARY,
-                List.of(new HintContext.SuspectInfo("해리스", "저택의 집사"),
-                        new HintContext.SuspectInfo("마거릿", "저택의 가정부"),
-                        new HintContext.SuspectInfo("엘리스", null)),
+                List.of(new HintContext.SuspectInfo("해리스", "저택의 집사", true),
+                        new HintContext.SuspectInfo("마거릿", "저택의 가정부", true),
+                        new HintContext.SuspectInfo("엘리스", "주치의", false),
+                        new HintContext.SuspectInfo("톰", null, true)),
                 List.of(new HintContext.EvidenceInfo("서재의 작은 상자", "책장 뒤에서 발견된 손바닥만 한 나무 상자."),
                         new HintContext.EvidenceInfo("찢긴 메모", "'9시 15분'이라는 글자만 알아볼 수 있다.")),
                 "해리스",

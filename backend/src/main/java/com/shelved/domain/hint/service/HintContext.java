@@ -57,9 +57,13 @@ public record HintContext(
         }
     }
 
+    /**
+     * @param canConverse false면 플레이어가 대화할 수 없는 인물. 힌트가 이 인물에게 물어보라고 안내하지 않도록 표시한다
+     */
     public record SuspectInfo(
             String name,
-            String publicIntro
+            String publicIntro,
+            boolean canConverse
     ) {
     }
 

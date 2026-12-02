@@ -33,6 +33,7 @@ public class HintPromptBuilder {
     static final String HINT_TEMPLATE_NAME = "hint-system.txt";
     static final String FOLLOWUP_TEMPLATE_NAME = "hint-followup-system.txt";
     static final String NONE = "(없음)";
+    static final String CANNOT_CONVERSE_MARK = " (대화 불가)";
 
     private final PromptTemplateLoader promptTemplateLoader;
     private final LlmProperties llmProperties;
@@ -86,11 +87,13 @@ public class HintPromptBuilder {
         return lineList.isEmpty() ? NONE : String.join("\n", lineList);
     }
 
+    // 대화할 수 없는 인물은 이름 뒤에 표시한다 (예: "- 엘리스 (대화 불가): 주치의")
     private static String suspectsText(List<HintContext.SuspectInfo> suspectList) {
         return bulletsOrNone(suspectList.stream()
-                .map(suspect -> isBlank(suspect.publicIntro())
-                        ? suspect.name()
-                        : suspect.name() + ": " + suspect.publicIntro())
+                .map(suspect -> {
+                    String label = suspect.canConverse() ? suspect.name() : suspect.name() + CANNOT_CONVERSE_MARK;
+                    return isBlank(suspect.publicIntro()) ? label : label + ": " + suspect.publicIntro();
+                })
                 .toList());
     }
 

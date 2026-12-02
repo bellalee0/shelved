@@ -142,7 +142,8 @@ public class HintHandler implements AiRequestHandler<HintContext> {
                 mysteryCase.getBackgroundKnowledge(),
                 mysteryCase.getGlossary(),
                 suspectList.stream()
-                        .map(suspect -> new HintContext.SuspectInfo(suspect.getName(), suspect.getPublicIntro()))
+                        .map(suspect -> new HintContext.SuspectInfo(
+                                suspect.getName(), suspect.getPublicIntro(), suspect.isCanConverse()))
                         .toList(),
                 evidenceRepository.findAllByMysteryCaseIdOrderByIdAsc(caseId).stream()
                         .map(evidence -> new HintContext.EvidenceInfo(evidence.getName(), evidence.getDescription()))
