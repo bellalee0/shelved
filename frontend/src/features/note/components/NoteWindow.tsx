@@ -1,7 +1,16 @@
-import { useEffect, useId, type ReactNode } from 'react';
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type PointerEvent,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import { Button } from '../../../shared/components/Button';
 import type { NoteSaveStatus } from '../autosave';
 import type { NoteHandle } from '../hooks/useNote';
+import { readNoteWindowSize, writeNoteWindowSize, type NoteWindowSize } from '../windowSize';
 
 type NoteWindowProps = {
   note: NoteHandle;
@@ -20,6 +29,62 @@ const STATUS_LABELS: Record<NoteSaveStatus, string> = {
 };
 
 const READ_ONLY_REASON = '수사 진행 중에만 편집할 수 있습니다.';
+
+/**
+ * 브라우저 기본 크기 조절(오른쪽 아래 모서리를 끌기)로 바뀐 크기를 읽는다.
+ * 브라우저는 사용자가 끈 결과를 요소의 인라인 width·height(px)로 적으므로, 둘 다 있을 때만 크기로 본다
+ */
+function resizedSizeOf(element: HTMLElement): NoteWindowSize | null {
+  const width = Number.parseFloat(element.style.width);
+  const height = Number.parseFloat(element.style.height);
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    return null;
+  }
+  return { width: Math.round(width), height: Math.round(height) };
+}
+
+/**
+ * 노트 창 크기 조절. 처음에는 기억해 둔 크기(없으면 기본 크기)로 열고,
+ * 사용자가 모서리를 끌어 크기를 바꾸면 손을 뗄 때와 창이 닫힐 때 그 크기를 기억한다
+ */
+function useResizableWindow(ref: RefObject<HTMLElement | null>) {
+  const [initialSize] = useState(readNoteWindowSize);
+
+  const saveCurrentSize = (element: HTMLElement) => {
+    const size = resizedSizeOf(element);
+    if (size) {
+      writeNoteWindowSize(size);
+    }
+  };
+
+  // 창이 닫힐 때(언마운트) 마지막 크기를 기억한다
+  useEffect(() => {
+    const element = ref.current;
+    return () => {
+      if (element) {
+        saveCurrentSize(element);
+      }
+    };
+  }, [ref]);
+
+  // 모서리를 끄는 동안 포인터가 창 밖으로 나갈 수 있으므로, 손을 떼는 이벤트는 window에서 받는다
+  const onPointerDown = (event: PointerEvent<HTMLElement>) => {
+    const element = event.currentTarget;
+    const handleUp = () => {
+      window.removeEventListener('pointerup', handleUp);
+      window.removeEventListener('mouseup', handleUp);
+      saveCurrentSize(element);
+    };
+    window.addEventListener('pointerup', handleUp);
+    window.addEventListener('mouseup', handleUp);
+  };
+
+  const style = initialSize
+    ? { width: `${initialSize.width}px`, height: `${initialSize.height}px` }
+    : undefined;
+
+  return { style, onPointerDown };
+}
 
 /** 이 기기에서 복사하기. 클립보드가 막혀 있으면 조용히 넘어간다 */
 function copyToClipboard(text: string) {
@@ -53,6 +118,8 @@ function DraftBox({
 export function NoteWindow({ note, onClose }: NoteWindowProps) {
   const textareaId = useId();
   const { state, flush } = note;
+  const sectionRef = useRef<HTMLElement>(null);
+  const resizable = useResizableWindow(sectionRef);
 
   // 창이 어떤 경로로 닫혀도(Esc 포함) 미저장 내용을 저장 시도한다. 노트 상태는 창이 닫혀도 남아 있다
   useEffect(
@@ -72,11 +139,16 @@ export function NoteWindow({ note, onClose }: NoteWindowProps) {
   const overLimit = state.content.length > state.maxLength;
 
   return (
+    // resize: 오른쪽 아래 모서리를 끌어 가로·세로 크기를 바꿀 수 있다 (최소 크기 ~ 맵 영역 안쪽까지).
+    // 창 높이를 넘는 내용은 창 안에서 스크롤된다
     <section
+      ref={sectionRef}
       aria-label="개인 노트"
-      className="flex w-80 flex-col gap-3 rounded-md border border-line bg-surface p-4"
+      style={resizable.style}
+      onPointerDown={resizable.onPointerDown}
+      className="pointer-events-auto flex max-h-full min-h-64 w-80 max-w-full min-w-72 resize flex-col gap-3 overflow-auto rounded-md border border-line bg-surface p-4"
     >
-      <header className="flex items-center justify-between">
+      <header className="flex shrink-0 items-center justify-between">
         <h2 className="text-base font-semibold">개인 노트</h2>
         <Button variant="ghost" onClick={handleClose}>
           닫기
@@ -143,7 +215,8 @@ export function NoteWindow({ note, onClose }: NoteWindowProps) {
             </div>
           )}
 
-          <div className="flex flex-col gap-1">
+          {/* 입력창이 창의 남은 높이를 모두 채워서, 창을 키우면 입력창도 같이 커진다 */}
+          <div className="flex min-h-0 flex-1 flex-col gap-1">
             <label htmlFor={textareaId} className="sr-only">
               노트 내용
             </label>
@@ -154,9 +227,9 @@ export function NoteWindow({ note, onClose }: NoteWindowProps) {
               rows={10}
               aria-invalid={overLimit || undefined}
               onChange={(event) => note.setContent(event.target.value)}
-              className="resize-y rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-accent"
+              className="min-h-24 flex-1 resize-none rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-accent"
             />
-            <div className="flex items-center justify-between text-sm">
+            <div className="flex shrink-0 items-center justify-between text-sm">
               <span
                 aria-live="polite"
                 className={state.status === 'FAILED' ? 'text-danger' : 'text-muted'}
