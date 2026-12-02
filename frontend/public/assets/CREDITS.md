@@ -2,6 +2,7 @@
 
 `frontend/public/assets/` 안의 모든 외부 에셋의 출처·제작자·라이선스입니다. 이 폴더에 에셋을 추가하면 반드시 여기에 기록합니다(규칙: `docs/conventions/frontend.md` "에셋 관리").
 
+- `covers/`의 그림은 저작권 보호 기간이 끝난 퍼블릭 도메인(또는 CC0) 작품만 씁니다.
 - 라이선스를 여러 개 제시하는 에셋은 **허용 목록(CC0, CC-BY 3.0/4.0, OGA-BY 3.0, CC-BY-SA 3.0/4.0)** 에서 하나를 골라 적었습니다. GPL만 허용하는 에셋, 비상업(NC)·변경 금지(ND) 에셋, 라이선스를 확인할 수 없는 에셋은 쓰지 않았습니다.
 - 라이선스 원문: [CC0](https://creativecommons.org/publicdomain/zero/1.0/) · [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [OGA-BY 3.0](https://opengameart.org/content/oga-by-30-faq)
 - 제작자 전체 명단과 원본 크레딧 파일은 `licenses/`에 그대로 보관합니다. 일부 에셋은 "이 파일의 모든 정보를 포함해야 한다"는 조건이 있어 함께 배포합니다.
@@ -33,6 +34,18 @@
 | `townhouse-quarter.json`  | 프로젝트 자체 제작 Tiled 맵. `interior-floors`·`interior-walls`·`interior-furniture`·`outdoor-grass`·`outdoor-dirt`·`collision-marker` 타일을 배치한 것이며 타일 이미지를 수정하지 않았다. 각 타일셋의 조건은 위 표를 따른다.                                                                                                             |
 | `country-estate.json`     | 프로젝트 자체 제작 Tiled 맵. `interior-floors`·`interior-walls`·`interior-furniture`·`outdoor-grass`·`outdoor-dirt`·`outdoor-ruins`·`outdoor-trees`·`outdoor-shrubs`·`outdoor-props`·`outdoor-fences`·`exterior-stone-building`·`collision-marker` 타일을 배치한 것이며 타일 이미지를 수정하지 않았다. 각 타일셋의 조건은 위 표를 따른다. |
 | `rural-lodge.json`        | 프로젝트 자체 제작 Tiled 맵. `interior-floors`·`interior-walls`·`interior-furniture`·`outdoor-grass`·`outdoor-dirt`·`outdoor-ruins`·`outdoor-trees`·`outdoor-shrubs`·`outdoor-props`·`outdoor-fences`·`collision-marker` 타일을 배치한 것이며 타일 이미지를 수정하지 않았다. 각 타일셋의 조건은 위 표를 따른다.                           |
+
+## 표지 (`covers/`)
+
+사건 카드 표지(`case-*.webp`)입니다. 모두 저작권 보호 기간이 끝난 퍼블릭 도메인(또는 CC0) 작품이며, Wikimedia Commons의 파일 페이지에서 받았습니다(2026-12-02). 고지 의무는 없지만 출처를 밝혀 둡니다.
+
+원작 표지(`source-*.webp`)는 공개 도메인이며, 출처는 결과 화면 스포일러라 저장소의 `docs/assets/source-covers.md`에 따로 기록합니다.
+
+| 파일          | 원본                                                                                                                                                                                                                                                                   | 작가                   | 라이선스           | 수정                                                                 |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ------------------ | -------------------------------------------------------------------- |
+| `case-a.webp` | [Ruelle des Gobelins (actuelle rue Berbier-de-Mets), vue de nuit](<https://commons.wikimedia.org/wiki/File:Ruelle_des_Gobelins_(actuelle_rue_Berbier-de-Mets),_vue_de_nuit,_13%C3%A8me_arrondissement,_Paris._D.14971.jpg>) (1890년대, 파리 카르나발레 박물관 D.14971) | F. Abeillé             | CC0 (Paris Musées) | 판화 안쪽 일부를 16:9로 잘라냄, 1280×720으로 축소, WebP 변환         |
+| `case-b.webp` | [Knostrop Hall, Early Morning](https://commons.wikimedia.org/wiki/File:Knostrop-hall-early-morning.jpg) (1870)                                                                                                                                                         | John Atkinson Grimshaw | Public domain      | 16:9로 잘라냄, 1280×720으로 확대, WebP 변환                          |
+| `case-c.webp` | [Grimspound, Dartmoor](https://commons.wikimedia.org/wiki/File:Grimspound,_Dartmoor_-_Frederick_John_Widgery_-_77_1953_13.jpg) (1890~1896, 엑서터 Royal Albert Memorial Museum 77/1953/13)                                                                             | Frederick John Widgery | Public domain      | 16:9로 잘라냄(위쪽 하늘·가장자리 일부), 1280×720으로 축소, WebP 변환 |
 
 ## 캐릭터 스프라이트 (`sprites/`)
 

@@ -428,15 +428,16 @@ export type GameEventPayloads = {
 
 ## 에셋 관리
 
-- 게임 에셋은 `public/assets/` 하위에 종류별로 두고 빌드와 함께 배포한다. (`maps/`, `tilesets/`, `sprites/`)
+- 게임 에셋은 `public/assets/` 하위에 종류별로 두고 빌드와 함께 배포한다. (`maps/`, `tilesets/`, `sprites/`, `covers/`)
 - 파일명은 kebab-case 영어로 작성한다. (예: `mansion-interior.json`, `suspect-butler.png`)
 - NPC 스프라이트는 `sprite_key`로 참조한다. 사용 가능한 키와 파일 경로는 `public/assets/manifest.json` 한 곳에서 관리하고 `game/assets.ts`는 이 파일을 읽어 사용한다. 백엔드도 출시 검사에서 같은 파일로 키를 검증한다. 이미 사건 데이터에서 쓰는 키·경로를 제거하거나 호환되지 않게 바꾸면 Breaking Change로 표시한다. 호환되는 키 추가는 일반 변경으로 기록한다. 플레이어는 공통 스프라이트 한 종을 사용한다.
 - **`public/` 폴더의 파일은 누구나 내려받을 수 있다.** 맵 JSON·에셋 메타데이터에는 범인 여부, 정답, NPC 내부 설정, 물증 설명, 원작 제목을 넣지 않는다. 공개용 배치 식별자와 렌더링 정보만 넣는다.
+  - 예외: 결과 화면용 원작 책 표지 이미지(`covers/source-*.webp`)는 그림 안에 원작 제목이 보인다. 파일 이름·`CREDITS.md`에는 원작 이름을 적지 않고, 출처는 웹에 배포되지 않는 `docs/assets/source-covers.md`에 기록한다.
 - 외부 에셋을 추가하면 `public/assets/CREDITS.md`에 아래 항목을 반드시 기록한다. 라이선스나 사용 조건을 확인할 수 없는 에셋은 사용하지 않는다.
   - 원본 출처 URL, 제작자, 정확한 라이선스와 버전
   - 수정 여부, 필요한 고지와 배포 조건
   - LPC 캐릭터 생성기처럼 여러 부품을 합성한 경우 부품별 출처와 조건
-- 사건 카드 표지 이미지는 관리자가 업로드하여 백엔드가 제공하므로, 프론트엔드 저장소에 넣지 않는다.
+- 사건 카드 표지 이미지는 관리자 업로드 기능이 생기면 관리자가 올리고 백엔드가 제공한다. MVP(관리자 기능 제외)에서는 `public/assets/covers/`에 두고 개발용 시드의 `coverImagePath`(`covers/`로 시작하는 상대 경로)로 가리킨다. 결과 화면의 원작 책 표지도 같은 폴더에 둔다. 표지 파일 이름에는 사건 내용·원작 이름을 넣지 않는다. (예: `case-a.webp`, `source-a.webp`)
 - 지원 환경은 PC 웹 브라우저(키보드·마우스)다. 모바일 대응은 MVP에서 만들지 않는다.
 
 ### 맵 제작 규칙 (Tiled)
