@@ -1,4 +1,5 @@
 import axios, { AxiosError, CanceledError, type InternalAxiosRequestConfig } from 'axios';
+import { getApiBaseUrl } from '../config/runtimeConfig';
 import { ApiError, isApiError, NETWORK_ERROR_MESSAGE } from './apiError';
 
 declare module 'axios' {
@@ -87,7 +88,7 @@ export function getApiSessionId() {
  * FormData(파일 업로드)는 브라우저가 multipart 경계값을 붙이도록 둔다.
  */
 export const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
+  baseURL: getApiBaseUrl(),
 });
 
 apiClient.interceptors.request.use((config) => {
