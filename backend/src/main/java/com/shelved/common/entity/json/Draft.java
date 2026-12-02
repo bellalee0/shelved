@@ -1,5 +1,6 @@
 package com.shelved.common.entity.json;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.shelved.common.enums.ClueType;
 import com.shelved.common.enums.Difficulty;
 import java.util.List;
@@ -29,7 +30,7 @@ public record Draft(
         return new Draft(
                 CURRENT_SCHEMA_VERSION,
                 new Card(null, null, List.of()),
-                new Source(null, null, null),
+                new Source(null, null, null, null),
                 new Briefing(null, null, null),
                 List.of(),
                 List.of(),
@@ -47,12 +48,23 @@ public record Draft(
     ) {
     }
 
-    /** 원작 정보 */
+    /**
+     * 원작 정보
+     *
+     * @param coverImagePath 원작 책 표지 이미지. 정적 에셋 폴더 기준 상대 경로 (예: covers/source-sample.webp).
+     *                       MVP 개발용 시드 전용 선택 필드이며 관리자 제작 흐름에서는 쓰지 않는다
+     */
     public record Source(
             String novelTitle,
             String novelAuthor,
-            String novelIntro
+            String novelIntro,
+            // 관리자 초안 JSON 형식을 바꾸지 않도록 값이 없으면 키를 쓰지 않는다
+            @JsonInclude(JsonInclude.Include.NON_NULL) String coverImagePath
     ) {
+
+        public boolean hasCoverImage() {
+            return coverImagePath != null && !coverImagePath.isBlank();
+        }
     }
 
     /** 사전 정보 */

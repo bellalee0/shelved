@@ -32,6 +32,7 @@ public final class ClocktowerCaseFixture {
     public static final String SOURCE_NOVEL_TITLE = "The Last Chime";
     public static final String SOURCE_NOVEL_AUTHOR = "가상 작가";
     public static final String SOURCE_NOVEL_INTRO = "설명과 테스트를 위해 지어낸 가상의 원작입니다. 실제 소설과 관련이 없습니다.";
+    public static final String SOURCE_COVER_IMAGE_URL = "/assets/covers/source-clocktower-sample.webp";
 
     public static final String INTRODUCTION = "시계탑이 있는 저택에서 주인이 서재에서 숨진 채 발견되었다.";
     public static final String INVESTIGATION_GOAL = "범인과 범행 방법을 밝혀라.";
@@ -98,6 +99,7 @@ public final class ClocktowerCaseFixture {
         mysteryCase.updateCardInfo(DISPLAY_TITLE, Difficulty.EASY, KEYWORD_TAGS);
         mysteryCase.updateCoverImageUrl(COVER_IMAGE_URL);
         mysteryCase.updateSourceNovel(SOURCE_NOVEL_TITLE, SOURCE_NOVEL_AUTHOR, SOURCE_NOVEL_INTRO);
+        mysteryCase.updateSourceCoverImageUrl(SOURCE_COVER_IMAGE_URL);
         mysteryCase.updateBriefing(INTRODUCTION, INVESTIGATION_GOAL, BACKGROUND_KNOWLEDGE);
         mysteryCase.updateGlossary(GLOSSARY);
         entityManager.persist(mysteryCase);
@@ -223,7 +225,7 @@ public final class ClocktowerCaseFixture {
         return new Draft(
                 Draft.CURRENT_SCHEMA_VERSION,
                 new Draft.Card(DISPLAY_TITLE, Difficulty.EASY, KEYWORD_TAGS),
-                new Draft.Source(SOURCE_NOVEL_TITLE, SOURCE_NOVEL_AUTHOR, SOURCE_NOVEL_INTRO),
+                new Draft.Source(SOURCE_NOVEL_TITLE, SOURCE_NOVEL_AUTHOR, SOURCE_NOVEL_INTRO, null),
                 new Draft.Briefing(INTRODUCTION, INVESTIGATION_GOAL, BACKGROUND_KNOWLEDGE),
                 suspects,
                 evidences,

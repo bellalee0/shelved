@@ -170,6 +170,8 @@ export type RoomResultSource = {
   novelTitle: string;
   novelAuthor: string;
   novelIntro: string;
+  /** 원작 책 표지 URL (예: /assets/covers/source-sample.webp). 없으면 null */
+  coverImageUrl: string | null;
 };
 
 export type RoomResultCulprit = {

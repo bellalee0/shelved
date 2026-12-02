@@ -65,6 +65,10 @@ public class MysteryCase {
     @Column(name = "source_novel_intro", columnDefinition = "text")
     private String sourceNovelIntro;
 
+    // 원작 책 표지 URL (/assets/covers/...). 결과 응답에서만 쓴다
+    @Column(name = "source_cover_image_url")
+    private String sourceCoverImageUrl;
+
     // 정답 (정답 보호: 리빌 전 플레이어 응답에 포함하지 않음)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "culprit_suspect_id")
@@ -154,6 +158,10 @@ public class MysteryCase {
 
     public void updateCoverImageUrl(String coverImageUrl) {
         this.coverImageUrl = coverImageUrl;
+    }
+
+    public void updateSourceCoverImageUrl(String sourceCoverImageUrl) {
+        this.sourceCoverImageUrl = sourceCoverImageUrl;
     }
 
     /**

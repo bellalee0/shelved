@@ -401,7 +401,7 @@ Phaser의 `INTERACT_REQUESTED { type, targetId }`에서 `targetId`는 `suspectId
 | `durationSec` | number | `CLEARED`: 정답 접수 시점까지 누적 진행 시간, `FAILED`: 종료 시점까지, `EXPIRED`: 제한시간 |
 | `hintUsedCount` | number | |
 | `accusationCompletedCount` | number | 정상 채점 완료된 지목 수 |
-| `source` | object | `{ novelTitle: string, novelAuthor: string, novelIntro: string }` 원작 공개. 모두 null 불가 |
+| `source` | object | `{ novelTitle: string, novelAuthor: string, novelIntro: string, coverImageUrl: string \| null }` 원작 공개. `novelTitle`·`novelAuthor`·`novelIntro`는 null 불가. `coverImageUrl`은 원작 책 표지 URL(예: `/assets/covers/source-sample.webp`, 표지가 없으면 `null`)이며 **이 결과 응답에만** 있고 사건 목록·카드·브리핑·맵·상태 등 종료 전 응답에는 넣지 않는다 |
 | `culprit` | object | `{ suspectId: number, name: string }`. 모두 null 불가 |
 | `trickSummary` | string | 트릭 요약 |
 | `revealExplanation` | string | 리빌 해설 (제작 시 검수된 고정 텍스트) |
