@@ -35,7 +35,7 @@ const NOT_CONVERSABLE_MESSAGE = '이 인물과는 대화할 수 없습니다.';
 
 /**
  * NPC 대화창. 열 때 대화 기록을 불러오고, 질문을 보내 답변을 받는다.
- * 창을 닫아도 서버의 요청은 취소되지 않는다. 다시 열면 기록의 pendingRequests로 "답변 생성 중"·"다시 보내기"를 복원한다.
+ * 창을 닫아도 서버의 요청은 취소되지 않는다. 다시 열면 기록의 pendingRequests로 "대답을 기다리는 중"·"다시 보내기"를 복원한다.
  * Esc·창 여닫기는 게임 화면의 창 관리가 맡고, 입력창에 포커스가 있으면 Phaser는 키를 무시한다.
  */
 export function NpcPanel({
@@ -116,7 +116,9 @@ export function NpcPanel({
       {(state.phase === 'sending' || state.phase === 'processing') && (
         <LoadingIndicator
           label={
-            pendingQuestion === undefined ? '이전 질문의 답변을 기다리는 중…' : '답변 생성 중…'
+            pendingQuestion === undefined
+              ? '이전 질문의 답변을 기다리는 중…'
+              : `${suspect.name}의 대답을 기다리는 중…`
           }
         />
       )}
