@@ -96,7 +96,7 @@ function activeInput<T>(state: AiRequestState<T>): T | null {
 
 /**
  * 힌트 대화창. 열 때 힌트 기록·횟수를 불러오고(횟수를 차감하지 않는다), 새 힌트와 보충 질문(힌트당 1회, 횟수 차감 없음)을 보낸다.
- * 창을 닫아도 서버의 요청은 취소되지 않는다. 다시 열면 기록의 pendingRequests로 "답변 생성 중"·"다시 보내기"를 복원한다.
+ * 창을 닫아도 서버의 요청은 취소되지 않는다. 다시 열면 기록의 pendingRequests로 "힌트를 정리하는 중"·"다시 보내기"를 복원한다.
  *
  * 동시 요청은 단순하게 제한한다: AI 요청이 하나라도 처리 중이면 새 힌트·보충 질문 입력을 모두 막는다.
  */
@@ -152,7 +152,7 @@ export function HintPanel({
     footerRef.current?.scrollIntoView?.({ block: 'end' });
   }, [hints.length, hintRequest.state.phase]);
 
-  // 보충 질문은 그 힌트 바로 아래에 있으므로 입력창을 열 때·답변 생성 중·답변이 왔을 때 그 힌트가 보이게 한다
+  // 보충 질문은 그 힌트 바로 아래에 있으므로 입력창을 열 때·답변을 기다리는 중·답변이 왔을 때 그 힌트가 보이게 한다
   useEffect(() => {
     if (activeFollowupHintId !== null) {
       lastFollowupHintIdRef.current = activeFollowupHintId;
@@ -196,7 +196,7 @@ export function HintPanel({
         <>
           <QaPair kind="FOLLOWUP" question={pendingFollowupInput.question} pending />
           {followupRequest.isBusy ? (
-            <LoadingIndicator label="답변 생성 중…" />
+            <LoadingIndicator label="힌트를 정리하는 중…" />
           ) : (
             <FailureBlock
               message={FOLLOWUP_FAILED_MESSAGE}
@@ -297,7 +297,7 @@ export function HintPanel({
           <li className="flex flex-col gap-3">
             <QaPair kind="HINT" question={pendingHintInput.question} pending />
             {hintRequest.isBusy ? (
-              <LoadingIndicator label="답변 생성 중…" />
+              <LoadingIndicator label="힌트를 정리하는 중…" />
             ) : (
               <FailureBlock
                 message={HINT_FAILED_MESSAGE}

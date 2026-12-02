@@ -151,7 +151,7 @@ describe('HintPanel', () => {
     await waitFor(() =>
       expect(screen.getByLabelText('힌트 사용 현황')).toHaveTextContent('사용 1회 · 남은 4회'),
     );
-    expect(screen.queryByText('답변 생성 중…')).not.toBeInTheDocument();
+    expect(screen.queryByText('힌트를 정리하는 중…')).not.toBeInTheDocument();
   });
 
   it('처리 중에 연속으로 눌러도 한 번만 전송한다', async () => {
@@ -388,7 +388,7 @@ describe('HintPanel', () => {
     const { onCountChanged } = renderPanel();
 
     // then
-    expect(await screen.findByText('답변 생성 중…')).toBeInTheDocument();
+    expect(await screen.findByText('힌트를 정리하는 중…')).toBeInTheDocument();
     expect(within(records()).getByText(QUESTION)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '힌트 받기' })).toBeDisabled();
     expect(screen.getByRole('button', { name: /다시 묻기/ })).toBeDisabled();
@@ -400,7 +400,7 @@ describe('HintPanel', () => {
 
     // then
     await waitFor(() => expect(within(records()).getAllByRole('listitem')).toHaveLength(2));
-    expect(screen.queryByText('답변 생성 중…')).not.toBeInTheDocument();
+    expect(screen.queryByText('힌트를 정리하는 중…')).not.toBeInTheDocument();
   });
 
   it('실패한 힌트·보충 질문이 있으면 창을 열 때 다시 보내기로 복원한다', async () => {
@@ -463,7 +463,7 @@ describe('HintPanel', () => {
     view.rerenderWith({ resyncKey: 1 });
 
     // then
-    expect(await screen.findByText('답변 생성 중…')).toBeInTheDocument();
+    expect(await screen.findByText('힌트를 정리하는 중…')).toBeInTheDocument();
     expect(within(records()).getByText(QUESTION)).toBeInTheDocument();
   });
 });
