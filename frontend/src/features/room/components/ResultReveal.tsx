@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ROOM_STATUS_LABELS } from '../../../shared/constants/labels';
 import { formatDuration, formatServerDateTime } from '../../../shared/utils/formatTime';
 import type { RoomResultResponse } from '../types';
@@ -70,9 +70,14 @@ export function ResultReveal({ result, culpritSpriteKey, accusationRecords }: Re
       </header>
 
       <Section title="이 사건의 원작은">
-        <p className="text-lg font-bold break-words">{source.novelTitle}</p>
-        <p className="text-sm">{source.novelAuthor}</p>
-        <PlainText text={source.novelIntro} className="text-sm text-muted" />
+        <div className="flex items-start gap-4">
+          <SourceCover coverImageUrl={source.coverImageUrl} novelTitle={source.novelTitle} />
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <p className="text-lg font-bold break-words">{source.novelTitle}</p>
+            <p className="text-sm">{source.novelAuthor}</p>
+            <PlainText text={source.novelIntro} className="text-sm text-muted" />
+          </div>
+        </div>
       </Section>
 
       <Section title="범인">
@@ -107,6 +112,29 @@ export function ResultReveal({ result, culpritSpriteKey, accusationRecords }: Re
         )}
       </Section>
     </div>
+  );
+}
+
+/** 원작 책 표지. URL이 없거나 불러오지 못하면 아무것도 그리지 않아 글만 보인다 */
+function SourceCover({
+  coverImageUrl,
+  novelTitle,
+}: {
+  coverImageUrl: string | null;
+  novelTitle: string;
+}) {
+  const [hasLoadFailed, setHasLoadFailed] = useState(false);
+
+  if (!coverImageUrl || hasLoadFailed) {
+    return null;
+  }
+  return (
+    <img
+      src={coverImageUrl}
+      alt={`${novelTitle} 원작 표지`}
+      className="w-28 shrink-0 rounded-sm border border-line object-contain sm:w-36"
+      onError={() => setHasLoadFailed(true)}
+    />
   );
 }
 

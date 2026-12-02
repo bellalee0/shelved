@@ -113,6 +113,50 @@ describe('결과 화면', () => {
     expect(await screen.findByTestId('suspect-face-fallback')).toHaveTextContent('마');
   });
 
+  it('원작 표지 URL이 있으면 원작 정보 옆에 책 표지를 보여 준다', async () => {
+    // given
+    const user = await loginMockUser();
+    const room = seedMockRoom(user.userId, { caseId: 1, status: 'EXPIRED' });
+
+    // when
+    renderRoute(`/rooms/${room.roomId}/result`);
+
+    // then
+    const cover = await screen.findByRole('img', { name: '(가상) 마지막 종 원작 표지' });
+    expect(cover).toHaveAttribute('src', '/assets/covers/source-mock.webp');
+    expect(cover).toHaveClass('object-contain');
+  });
+
+  it('원작 표지 URL이 없으면 표지 없이 원작 글만 보여 준다', async () => {
+    // given
+    const user = await loginMockUser();
+    const room = seedMockRoom(user.userId, { caseId: 1, status: 'EXPIRED' });
+    overrideResult(room, { source: { ...findMockReveal(1)!.source, coverImageUrl: null } });
+
+    // when
+    renderRoute(`/rooms/${room.roomId}/result`);
+
+    // then
+    expect(await screen.findByText('(가상) 마지막 종')).toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: /원작 표지/ })).not.toBeInTheDocument();
+  });
+
+  it('원작 표지를 불러오지 못하면 표지 영역을 숨기고 원작 글은 그대로 보여 준다', async () => {
+    // given
+    const user = await loginMockUser();
+    const room = seedMockRoom(user.userId, { caseId: 1, status: 'EXPIRED' });
+    renderRoute(`/rooms/${room.roomId}/result`);
+    const cover = await screen.findByRole('img', { name: '(가상) 마지막 종 원작 표지' });
+
+    // when
+    fireEvent.error(cover);
+
+    // then
+    expect(screen.queryByRole('img', { name: /원작 표지/ })).not.toBeInTheDocument();
+    expect(screen.getByText('(가상) 마지막 종')).toBeInTheDocument();
+    expect(screen.getByText('(가상) 홍작가')).toBeInTheDocument();
+  });
+
   it('원작·해설의 HTML은 해석하지 않고 글자와 줄바꿈 그대로 보여 준다', async () => {
     // given
     const user = await loginMockUser();

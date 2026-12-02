@@ -14,6 +14,8 @@ const MOCK_REVEALS: Record<number, MockReveal> = {
       novelTitle: '(가상) 마지막 종',
       novelAuthor: '(가상) 홍작가',
       novelIntro: '화면 확인을 위해 지어낸 원작 소개입니다. 실제 작품이 아닙니다.',
+      // 가상 경로라 실제 파일이 없다. 목 화면에서는 로드 실패 → 표지 없이 글만 보인다
+      coverImageUrl: '/assets/covers/source-mock.webp',
     },
     culprit: { suspectId: 2, name: '마거릿' },
     trickSummary: '미리 녹음한 종소리로 시계의 시각을 착각하게 했다',
@@ -25,6 +27,7 @@ const MOCK_REVEALS: Record<number, MockReveal> = {
       novelTitle: '(가상) 안개의 의자',
       novelAuthor: '(가상) 김작가',
       novelIntro: '화면 확인을 위해 지어낸 원작 소개입니다. 실제 작품이 아닙니다.',
+      coverImageUrl: null,
     },
     culprit: { suspectId: 11, name: '보급선 선원' },
     trickSummary: '뱃고동을 종소리로 들리게 해 시계의 시각을 속였다',
