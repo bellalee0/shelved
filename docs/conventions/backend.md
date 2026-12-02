@@ -32,7 +32,7 @@
 - 스키마를 JPA가 자동 생성하므로, 엔티티의 필드·연관관계·제약 조건을 바꾸는 것이 곧 DB 스키마 변경이다. 이런 PR에는 데이터 영향과 적용 방법을 기록하고, 기존 호환성을 깨는 경우에만 [Breaking Change](common.md#breaking-change-기준)로 표시한다.
 - 기획서 ERD의 `string id`는 모두 `Long` ID로 구현한다. 단, 클라이언트가 생성해 보내는 요청 식별자(`request_id`)와 연결 식별자(`connection_id`)는 엔티티 ID가 아니므로 `String`으로 둔다.
 - Java·Spring Boot 버전, 실행 명령, 필수 환경 변수, DB 초기화 방법이 바뀌면 같은 PR에서 README를 함께 수정한다.
-- 실제 사건의 개발용 시드 데이터는 로컬 전용 경로(`src/main/resources/dev-data/`)에 두고 커밋하지 않는다. 저장소에 커밋하는 샘플·테스트 데이터는 가상의 사건만 사용한다. ([common.md](common.md#정답-정보-보호-공개-저장소) 참고)
+- 실제 사건의 개발용 시드 데이터는 `src/main/resources/dev-data/`에만 둔다(이 폴더만 정답 포함 커밋 예외). 그 밖에 저장소에 커밋하는 샘플·테스트 데이터는 가상의 사건만 사용한다. ([common.md](common.md#정답-정보-보호-공개-저장소) 참고)
 
 ### 환경별 스키마 관리
 
