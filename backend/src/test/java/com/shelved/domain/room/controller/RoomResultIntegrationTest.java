@@ -32,7 +32,8 @@ class RoomResultIntegrationTest extends AccusationIntegrationTestSupport {
 
     private static final String[] REVEAL_KEYS = {
             "\"source\"", "\"culprit\"", "\"trickSummary\"", "\"revealExplanation\"",
-            ClocktowerCaseFixture.SOURCE_NOVEL_TITLE, ClocktowerCaseFixture.TRICK_SUMMARY
+            ClocktowerCaseFixture.SOURCE_NOVEL_TITLE, ClocktowerCaseFixture.SOURCE_COVER_IMAGE_URL,
+            ClocktowerCaseFixture.TRICK_SUMMARY
     };
 
     // --- 종료 상태별 결과 ---
@@ -76,6 +77,7 @@ class RoomResultIntegrationTest extends AccusationIntegrationTestSupport {
                 .andExpect(jsonPath("$.data.source.novelTitle").value(ClocktowerCaseFixture.SOURCE_NOVEL_TITLE))
                 .andExpect(jsonPath("$.data.source.novelAuthor").value(ClocktowerCaseFixture.SOURCE_NOVEL_AUTHOR))
                 .andExpect(jsonPath("$.data.source.novelIntro").value(ClocktowerCaseFixture.SOURCE_NOVEL_INTRO))
+                .andExpect(jsonPath("$.data.source.coverImageUrl").value(ClocktowerCaseFixture.SOURCE_COVER_IMAGE_URL))
                 .andExpect(jsonPath("$.data.culprit.suspectId").value(sample.butler().getId()))
                 .andExpect(jsonPath("$.data.culprit.name").value(sample.butler().getName()))
                 .andExpect(jsonPath("$.data.trickSummary").value(ClocktowerCaseFixture.TRICK_SUMMARY))
@@ -222,6 +224,46 @@ class RoomResultIntegrationTest extends AccusationIntegrationTestSupport {
         assertThat(findRoom(roomId).getElapsedActiveMs()).isEqualTo(100_000L);
     }
 
+    // --- 원작 표지 ---
+
+    @Test
+    void getRoomResult_원작표지_종료전응답에는없고결과에만있음() throws Exception {
+
+        // given: 진행 중인 세션
+        assertThat(findRoom(roomId).getStatus()).isEqualTo(RoomStatus.IN_PROGRESS);
+
+        // when: 종료 전 응답(사건 목록·사전 정보·맵·상태)
+        String beforeEndBodies = String.join("\n",
+                bodyOf(mockMvc.perform(get("/api/cases"))),
+                bodyOf(mockMvc.perform(roomGet("briefing"))),
+                bodyOf(mockMvc.perform(roomGet("map"))),
+                bodyOf(mockMvc.perform(roomGet("state"))));
+        mockMvc.perform(accuseButler(newRequestId())).andExpect(status().isOk());
+        ResultActions result = mockMvc.perform(resultRequest(user, roomId));
+
+        // then
+        assertThat(beforeEndBodies).doesNotContain(ClocktowerCaseFixture.SOURCE_COVER_IMAGE_URL, "source-clocktower-sample");
+        result.andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.source.coverImageUrl").value(ClocktowerCaseFixture.SOURCE_COVER_IMAGE_URL));
+    }
+
+    @Test
+    void getRoomResult_원작표지없음_coverImageUrl은null() throws Exception {
+
+        // given
+        transactionTemplate.executeWithoutResult(transaction -> managedCase().updateSourceCoverImageUrl(null));
+        mockMvc.perform(accuseButler(newRequestId())).andExpect(status().isOk());
+
+        // when
+        ResultActions result = mockMvc.perform(resultRequest(user, roomId));
+
+        // then
+        result.andExpect(status().isOk());
+        JsonNode source = readData(result).get("source");
+        assertThat(source.has("coverImageUrl")).isTrue();
+        assertThat(source.get("coverImageUrl").isNull()).isTrue();
+    }
+
     // --- 접근 ---
 
     @Test
@@ -282,6 +324,10 @@ class RoomResultIntegrationTest extends AccusationIntegrationTestSupport {
 
     private MysteryCase managedCase() {
         return entityManager.find(MysteryCase.class, sample.mysteryCase().getId());
+    }
+
+    private MockHttpServletRequestBuilder roomGet(String resource) {
+        return get("/api/rooms/{roomId}/" + resource, roomId).header(HttpHeaders.AUTHORIZATION, bearer(user));
     }
 
     private MockHttpServletRequestBuilder resultRequest(User owner, Long targetRoomId) {

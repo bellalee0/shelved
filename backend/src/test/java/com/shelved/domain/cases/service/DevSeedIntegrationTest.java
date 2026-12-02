@@ -17,6 +17,7 @@ import com.shelved.common.entity.json.Draft;
 import com.shelved.common.entity.json.GradingRubric;
 import com.shelved.common.enums.CaseStatus;
 import com.shelved.common.enums.HotspotType;
+import com.shelved.domain.cases.dto.DevSeedFile;
 import com.shelved.domain.cases.service.DevSeedService.DevSeedLoadResult;
 import jakarta.persistence.EntityManager;
 import java.io.IOException;
@@ -94,6 +95,7 @@ class DevSeedIntegrationTest extends IntegrationTestSupport {
             assertThat(mysteryCase.getSourceNovelTitle()).isEqualTo("The Last Chime");
             assertThat(mysteryCase.getGlossary()).hasSize(4);
             assertThat(mysteryCase.getCoverImageUrl()).isNull();
+            assertThat(mysteryCase.getSourceCoverImageUrl()).isNull();
             assertThat(mysteryCase.getContentUpdatedAt()).isNotNull();
             assertThat(mysteryCase.getTestVerifiedAt()).isNotNull();
             assertThat(mysteryCase.getCulpritSuspect().getName()).isEqualTo("해리스");
@@ -320,6 +322,90 @@ class DevSeedIntegrationTest extends IntegrationTestSupport {
     }
 
     @Test
+    void loadAll_원작표지경로지정_사건표지와따로에셋URL로저장() throws IOException {
+
+        // given
+        Path assetsDir = createAssetsDir();
+        writeImage(assetsDir.resolve("covers/clocktower-sample.webp"), 16);
+        writeImage(assetsDir.resolve("covers/source-clocktower-sample.webp"), 16);
+        String title = writeSeed("source-cover.json", seed -> {
+            seed.put("coverImagePath", "covers/clocktower-sample.webp");
+            object(seed, "source").put("coverImagePath", "covers/source-clocktower-sample.webp");
+        });
+
+        // when
+        DevSeedLoadResult result = serviceWithAssets(assetsDir).loadAll(seedPath());
+
+        // then
+        assertThat(result).isEqualTo(new DevSeedLoadResult(1, 0, 0));
+        transactionTemplate.executeWithoutResult(status -> {
+            MysteryCase mysteryCase = findPublishedCases(title).getFirst();
+            assertThat(mysteryCase.getCoverImageUrl()).isEqualTo("/assets/covers/clocktower-sample.webp");
+            assertThat(mysteryCase.getSourceCoverImageUrl()).isEqualTo("/assets/covers/source-clocktower-sample.webp");
+        });
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "covers/../outside.webp",
+            "other/ok.webp",
+            "covers\\ok.webp",
+            "covers/ok.gif",
+            "covers/missing.webp",
+            "covers/too-large.webp"
+    })
+    void loadAll_허용하지않는원작표지경로_그파일만건너뜀(String sourceCoverImagePath) throws IOException {
+
+        // given: 사건 표지는 정상이고 원작 표지만 잘못됨
+        Path assetsDir = createAssetsDir();
+        writeImage(assetsDir.resolve("covers/ok.webp"), 16);
+        writeImage(assetsDir.resolve("covers/ok.gif"), 16);
+        writeImage(assetsDir.resolve("other/ok.webp"), 16);
+        writeImage(assetsDir.resolve("outside.webp"), 16);
+        writeImage(assetsDir.resolve("covers/too-large.webp"), maxCoverImageBytes() + 1);
+        String invalid = writeSeed("1-invalid.json", seed -> {
+            seed.put("coverImagePath", "covers/ok.webp");
+            object(seed, "source").put("coverImagePath", sourceCoverImagePath);
+        });
+        String valid = writeSeed("2-valid.json", seed -> object(seed, "source").put("coverImagePath", "covers/ok.webp"));
+
+        // when
+        DevSeedLoadResult result = serviceWithAssets(assetsDir).loadAll(seedPath());
+
+        // then
+        assertThat(result).isEqualTo(new DevSeedLoadResult(1, 0, 1));
+        transactionTemplate.executeWithoutResult(status -> {
+            assertThat(findPublishedCases(invalid)).isEmpty();
+            assertThat(findPublishedCases(valid).getFirst().getSourceCoverImageUrl())
+                    .isEqualTo("/assets/covers/ok.webp");
+        });
+    }
+
+    @Test
+    void 표지검사_실패사유에_어느필드인지구분() throws IOException {
+
+        // given: 원작 표지만 형식 위반, 파일 검사에서는 원작 표지 파일만 없음
+        Path assetsDir = createAssetsDir();
+        writeImage(assetsDir.resolve("covers/ok.webp"), 16);
+        ObjectNode badFormat = readSampleSeed();
+        badFormat.put("coverImagePath", "covers/ok.webp");
+        object(badFormat, "source").put("coverImagePath", "other/source.webp");
+        ObjectNode missingFile = readSampleSeed();
+        missingFile.put("coverImagePath", "covers/ok.webp");
+        object(missingFile, "source").put("coverImagePath", "covers/missing-source.webp");
+        DevSeedCoverImageChecker checker = new DevSeedCoverImageChecker(
+                new AssetsProperties(assetsDir.toString()), casebuilderProperties);
+
+        // when
+        List<String> formatReasons = DevSeedValidator.validate(JSON_MAPPER.treeToValue(badFormat, DevSeedFile.class));
+        List<String> fileReasons = checker.check(JSON_MAPPER.treeToValue(missingFile, DevSeedFile.class));
+
+        // then
+        assertThat(formatReasons).containsExactly("source.coverImagePath는 covers/로 시작하는 상대 경로여야 함");
+        assertThat(fileReasons).containsExactly("source.coverImagePath의 파일이 없음");
+    }
+
+    @Test
     void loadAll_폴더없음_반영없이종료() {
 
         // given
@@ -340,16 +426,19 @@ class DevSeedIntegrationTest extends IntegrationTestSupport {
      * @return 바꾼 표시명
      */
     private String writeSeed(String fileName, Consumer<ObjectNode> modifier) throws IOException {
-        ObjectNode seed;
-        try (InputStream inputStream = new ClassPathResource(SAMPLE_SEED).getInputStream()) {
-            seed = (ObjectNode) JSON_MAPPER.readTree(inputStream);
-        }
+        ObjectNode seed = readSampleSeed();
         String title = "시드 테스트 " + UUID.randomUUID();
         object(seed, "card").put("displayTitle", title);
         modifier.accept(seed);
         Files.writeString(seedDir.resolve(fileName), JSON_MAPPER.writeValueAsString(seed));
 
         return title;
+    }
+
+    private static ObjectNode readSampleSeed() throws IOException {
+        try (InputStream inputStream = new ClassPathResource(SAMPLE_SEED).getInputStream()) {
+            return (ObjectNode) JSON_MAPPER.readTree(inputStream);
+        }
     }
 
     // 공개 저장소의 frontend/public/assets를 건드리지 않도록 임시 폴더를 에셋 폴더로 쓴다

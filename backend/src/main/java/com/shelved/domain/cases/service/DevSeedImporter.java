@@ -70,6 +70,9 @@ public class DevSeedImporter {
         mysteryCase.updateCardInfo(card.displayTitle(), card.difficulty(), card.keywordTags());
         if (seed.source() != null) {
             mysteryCase.updateSourceNovel(seed.source().novelTitle(), seed.source().novelAuthor(), seed.source().novelIntro());
+            if (seed.source().hasCoverImage()) {
+                mysteryCase.updateSourceCoverImageUrl(ASSETS_URL_PREFIX + seed.source().coverImagePath());
+            }
         }
         Draft.Briefing briefing = seed.briefing();
         mysteryCase.updateBriefing(briefing.introduction(), briefing.investigationGoal(), briefing.backgroundKnowledge());

@@ -35,7 +35,7 @@
 | 항목 | 메모장 패널 영역 | 확정 시 반영 위치 |
 |---|---|---|
 | `card` | 카드 정보 | `CASES.display_title`, `difficulty`, `keyword_tags` |
-| `source` | 원작 정보 | `CASES.source_novel_title`, `source_novel_author`, `source_novel_intro` |
+| `source` | 원작 정보 | `CASES.source_novel_title`, `source_novel_author`, `source_novel_intro` (`coverImagePath`는 MVP 개발용 시드 전용 선택 필드로 `CASES.source_cover_image_url`에 저장하며, 관리자 제작 흐름에서는 쓰지 않는다) |
 | `briefing` | 사전 정보 | `CASES.introduction`, `investigation_goal`, `background_knowledge` |
 | `suspects` | 등장인물 / NPC 설정 | `SUSPECTS` (`publicIntro`는 `public_intro`, `persona`는 `persona_prompt`로 변환), `CASES.culprit_suspect_id` |
 | `evidences` | 물증 | `EVIDENCES` |
@@ -99,6 +99,7 @@
 | `novelTitle` | string \| null | |
 | `novelAuthor` | string \| null | |
 | `novelIntro` | string \| null | 리빌 화면의 원작 소개 (2~4문장, 발표 시기·작품 특징 등). 사건 해설은 `revealExplanation`에 따로 쓴다 |
+| `coverImagePath` | string \| null | **MVP 개발용 시드 전용 선택 필드.** 원작 책 표지 이미지의 정적 에셋 폴더 기준 상대 경로(규칙은 시드 최상위 `coverImagePath`와 같음). 관리자 제작 흐름은 MVP 제외라 쓰지 않는다 |
 
 ### briefing
 
