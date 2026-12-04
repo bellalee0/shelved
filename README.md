@@ -310,6 +310,7 @@ npm run lint && npm run typecheck && npm run test -- --run && npm run build
 
 | 문서 | 내용 |
 |---|---|
+| [기획서](project-spec.md) | 게임 설계 전반 (⚠️ 원작 정보 포함) |
 | [개발·운영 안내](docs/development.md) | 환경 변수 상세, 개발용 시드, 목(MSW) 모드, 관리자 계정, AI 사용량 집계, 이미지 배포 |
 | [API 명세](docs/api/README.md) | 공통 규칙과 도메인별 API |
 | [컨벤션](docs/conventions/common.md) | 공통 · [백엔드](docs/conventions/backend.md) · [프론트엔드](docs/conventions/frontend.md) |
